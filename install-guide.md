@@ -7,7 +7,7 @@ account, no gatekeeper, the same file for everyone.
 
 - **Free:** download `keepsake.zip` from the landing page:
   `https://keepsake-backup.github.io/keepsake.zip`
-- **Paid ($29 lifetime):** the same ZIP plus a license key,
+- **Paid ($29 founding lifetime, regular $39):** the same ZIP plus a license key,
   delivered through the SwapSS storefront after crypto payment.
   Checkout is opening soon; until the buy link is live on the
   [landing page](https://keepsake-backup.github.io/), the
@@ -153,7 +153,7 @@ If you sync before choosing a folder, the finished capture waits
 in the popup: choose a folder to save into, or click **Download
 ZIP instead**. Keepsake never starts a download on its own.
 
-## Upgrading to paid ($29 lifetime)
+## Upgrading to paid ($29 founding lifetime, regular $39)
 
 ![Free plan with the license key field](../assets/store/screenshot-4-private-by-design.png)
 
@@ -166,7 +166,7 @@ downloads into an `_attachments/` subfolder.
 1. Click **Upgrade to paid** in the popup's *Plan* section, or
    use the buy link on the
    [landing page](https://keepsake-backup.github.io/)
-   (checkout opening soon). Checkout is a one-time $29 payment
+   (checkout opening soon). Checkout is a one-time payment ($29 founding price for the first ~100 licenses, $39 regular after)
    in crypto through SwapSS; there is no account and no
    subscription.
 2. After payment, SwapSS delivers the ZIP and a license key that
