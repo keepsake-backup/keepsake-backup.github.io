@@ -46,13 +46,14 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
 <p class="small">Current version: 0.3.1. Verify the download against the <a href="keepsake.zip.sha256">SHA-256 checksum</a>. Step-by-step setup: <a href="https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md">install guide</a>.</p>
 <p class="small"><strong>Free:</strong> manual sync of the last 7 days, no account, no card. <strong>Paid, $29 founding price once</strong> (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today, and a license key simply unlocks the paid features in the same install. Want a note when checkout opens? Email <a href="mailto:slippery@muse.ai?subject=Keepsake%20checkout">slippery@muse.ai</a>. Paid license is a one-time payment in crypto via SwapSS, delivered as a key verified offline in the extension.</p>
 <p class="trust">No account. No server. No telemetry. Your chats never leave your machine.</p>
+<p><strong>File over app:</strong> Keepsake's job is to turn chats trapped in someone else's product into ordinary files in your folder — then get out of the way. The archive does not need Keepsake, a Keepsake account, or a Keepsake database to remain readable.</p>
 <p><video class="shot" controls preload="none" poster="keepsake-demo-poster.jpg" width="1280" height="720" aria-label="Keepsake demo: setup, folder pick, sync progress, and recently saved chats">
 <source src="keepsake-demo.mp4" type="video/mp4">
 Your browser does not support embedded video. <a href="keepsake-demo.mp4">Download the demo (MP4, 43 seconds)</a>.
 </video></p>
 <p class="small">43-second demo of the real extension, recorded in a test profile. Captions burned in; no sound needed.</p>
 <p><img class="shot" src="keepsake-sidebar-gemini.png" width="1600" height="947" alt="Gemini open in Chrome with the Keepsake sidebar beside it, showing folder, account, and plan setup"></p>
-<p class="small">Keepsake lives in Chrome's sidebar next to Gemini — so you can see exactly which account you are backing up. Account details blurred in this screenshot.</p>
+<p class="small">Keepsake lives in Chrome's sidebar next to Gemini — so you can see exactly which account you are backing up. Real Keepsake sidebar captured in a test profile beside a mock Gemini page; account details blurred.</p>
 <h2>What you actually get</h2>
 <p>Files like this, in your folder, readable in any text editor or Obsidian vault — no proprietary database, nothing to export later. This example is from a real test account: 3 conversations synced, 4 generated images downloaded into <code>_attachments/</code>.</p>
 <pre>Gemini chats/
@@ -73,15 +74,15 @@ Your browser does not support embedded video. <a href="keepsake-demo.mp4">Downlo
 <div class="pane-code"><h3>Markdown</h3><pre>---
 platform: gemini
 conversation_id: 20759fabdfac0bc2
-title: Generate an image of a blue corn taco with crispy cheese edges
+title: "Generate an image of a blue corn taco with crispy cheese ed…"
 url: https://gemini.google.com/app/20759fabdfac0bc2
-created_at: 2026-12-11T18:29:00Z
-updated_at: 2026-12-11T18:29:00Z
+created_at: 2026-12-11T18:30:00Z
+updated_at: 2026-12-11T18:30:00Z
 ---
 
-# Generate an image of a blue corn taco with crispy cheese edges
+# Generate an image of a blue corn taco with crispy cheese ed…
 
-## Turn · 2026-12-11 10:29:00
+## Turn · 2026-12-11 18:30:00
 
 **User**
 
@@ -89,7 +90,9 @@ Generate an image of a blue corn taco with crispy cheese edges.
 
 **Assistant**
 
-![Generated image](_attachments/watermarked_img_4988079294335931830-dd15ebea.jpg)</pre></div>
+http://googleusercontent.com/image_generation_content/0_1154
+
+![watermarked_img_13191231303996163995.jpg](_attachments/watermarked_img_13191231303996163995-55dec7bc.jpg)</pre></div>
 <div class="pane-preview"><h3>Preview</h3>
 <p><strong>Generate an image of a blue corn taco with crispy cheese edges</strong></p>
 <p><strong>User</strong><br>Generate an image of a blue corn taco with crispy cheese edges.</p>
@@ -101,14 +104,19 @@ Generate an image of a blue corn taco with crispy cheese edges.
 <script>
 (function(){var s=document.getElementById('md-split');if(!s)return;var btns=document.querySelectorAll('[data-setview]');btns.forEach(function(b){b.addEventListener('click',function(){s.dataset.view=b.dataset.setview;btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});})();
 </script>
-<p><img class="shot" src="screenshot-2-markdown-folder.png" width="1280" height="800" alt="A folder of Markdown files, one per Gemini conversation, with an attachments folder"></p>
+<p><img class="shot" src="screenshot-2-markdown-folder.png" width="1280" height="800" alt="Actual synced folder from a test account: three Markdown files and an attachments folder with four images, beside one conversation file as saved"></p>
+<p class="small">Not a mockup: the actual files from a real test-account sync (one filename redacted), listed on the left, one conversation file verbatim on the right.</p>
 
 <h2>Automatic. Yours. Complete.</h2>
 <div class="cols">
 <div class="box"><h3>Automatic</h3><p>On the paid plan, Keepsake syncs on a schedule — every 15 minutes, hourly, every 6 hours, or daily — while Chrome is open. Later syncs only fetch new or updated conversations, so frequent runs stay cheap. A backup that depends on remembering to click is not a backup.</p></div>
-<div class="box"><h3>Yours</h3><p>Plain <code>.md</code> files in your folder. No cloud copy held by us, no proprietary database, no lock-in. If Keepsake disappeared tomorrow, your archive would still be readable in any text editor. Your chats never leave your machine.</p></div>
+<div class="box"><h3>Yours</h3><p>Plain <code>.md</code> files in your folder. No cloud copy held by us, no proprietary database, no lock-in. Search them with Obsidian, grep, git, your backup tool, or whatever you use next. If Keepsake disappeared tomorrow, your archive would still be readable in any text editor.</p></div>
 </div>
 <p><strong>Complete:</strong> backfill your full history once on the paid plan, then stay current — including attachments and generated media saved alongside your chats, and including old conversations you resume later, which move up the list and are refetched. Honest caveat: Keepsake is early — attachment downloads and very large histories are still gaining real-world mileage, and a failed attachment stays linked to its original URL so a later sync can retry it.</p>
+
+<h2>File over app, on purpose</h2>
+<p>Apps and companies are temporary; useful files should not have to be. That is the idea behind Steph Ango's <a href="https://stephango.com/file-over-app">“File over app”</a> philosophy, and it is the whole design constraint here. A Keepsake archive is not a library inside Keepsake. It is one plain-text Markdown file per conversation, with ordinary attachment files beside it, in a folder you control.</p>
+<p>That choice has practical consequences. You can open the archive in Obsidian or any editor, search it with grep, version it with git, sync or back it up with tools you already trust, and point your own scripts at it. There is no database to migrate and no export step when you leave. If Keepsake stops being maintained — or a provider breaks sync — the files already saved remain exactly where they are, readable without us. Markdown is not magic, and no format can preserve a file you never back up, but plain text gives your chats a chance to outlive the app that created them and the tool that saved them.</p>
 
 <h2>Free vs. paid</h2>
 <table>
