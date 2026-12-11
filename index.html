@@ -18,6 +18,8 @@ a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:
 .box{border:1px solid #000;padding:16px}.btn{display:inline-block;border:2px solid #000;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}
 .btn.secondary{background:#fff;color:#000}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:top}
 code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
+img.shot{max-width:100%;height:auto;border:1px solid #000}pre{background:#f2f2f2;border:1px solid #000;padding:14px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.trust{border-top:1px solid #000;border-bottom:1px solid #000;padding:10px 0;font-weight:700}
 </style>
 </head>
 <body>
@@ -33,20 +35,45 @@ code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-
 </header>
 <main>
 <h1>Auto-backup your Gemini chats to a Markdown folder.</h1>
-<p class="lede">Keepsake is a Chrome extension that saves your Gemini conversations as plain Markdown files — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents. Set it up once, and it keeps the archive current on its own.</p>
+<p class="lede">If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own.</p>
 <p>
 <a class="btn" href="keepsake.zip" download>Download free ZIP</a>
 <a class="btn secondary" data-checkout-cta href="faq.html">Get a lifetime license — $29 (checkout opening soon)</a>
 </p>
 <p class="small">Current version: 0.1.2. Verify the download against the <a href="keepsake.zip.sha256">SHA-256 checksum</a>. Step-by-step setup: <a href="https://github.com/geodeo42/keepsake-site/blob/main/install-guide.md">install guide</a>.</p>
-<p class="small">Free to start, direct download — no browser store. Paid license is a one-time $29 payment in crypto via SwapSS, delivered as the same ZIP plus a key verified offline in the extension. No account, no server, no telemetry.</p>
+<p class="small"><strong>Free:</strong> manual sync of the last 7 days, no account, no card. <strong>Paid, $29 once:</strong> scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today, and a license key simply unlocks the paid features in the same install. Want a note when checkout opens? Email <a href="mailto:slippery@muse.ai?subject=Keepsake%20checkout">slippery@muse.ai</a>. Paid license is a one-time $29 payment in crypto via SwapSS, delivered as a key verified offline in the extension.</p>
+<p class="trust">No account. No server. No telemetry. Your chats never leave your machine.</p>
+<p><img class="shot" src="screenshot-1-auto-backup.png" width="1280" height="800" alt="Keepsake popup showing sync status and a folder of backed-up Gemini conversations"></p>
+<h2>What you actually get</h2>
+<p>Files like this, in your folder, readable in any text editor or Obsidian vault — no proprietary database, nothing to export later:</p>
+<pre>2026-12-10 Trip planning for Kyoto (a1b2c3d4e5f6).md
+2026-12-09 Cover letter draft (…).md
+_attachments/2026-12-10-trip-planning-…-image.png</pre>
+<pre>---
+platform: gemini
+title: Trip planning for Kyoto
+created_at: 2026-12-10T18:04:00Z
+---
+
+# Trip planning for Kyoto
+
+## Turn · 2026-12-10 10:04:00
+
+**User**
+
+Three days in Kyoto in April — where should we stay?
+
+**Assistant**
+
+…</pre>
+<p><img class="shot" src="screenshot-2-markdown-folder.png" width="1280" height="800" alt="A folder of Markdown files, one per Gemini conversation, with an attachments folder"></p>
 
 <h2>Automatic. Yours. Complete.</h2>
 <div class="cols">
 <div class="box"><h3>Automatic</h3><p>On the paid plan, Keepsake syncs on a schedule — every 15 minutes, hourly, every 6 hours, or daily — while Chrome is open. Later syncs only fetch new or updated conversations, so frequent runs stay cheap. A backup that depends on remembering to click is not a backup.</p></div>
 <div class="box"><h3>Yours</h3><p>Plain <code>.md</code> files in your folder. No cloud copy held by us, no proprietary database, no lock-in. If Keepsake disappeared tomorrow, your archive would still be readable in any text editor. Your chats never leave your machine.</p></div>
 </div>
-<p><strong>Complete:</strong> backfill your full history once on the paid plan, then stay current — including attachments and generated media saved alongside your chats, and including old conversations you resume later, which move up the list and are refetched.</p>
+<p><strong>Complete:</strong> backfill your full history once on the paid plan, then stay current — including attachments and generated media saved alongside your chats, and including old conversations you resume later, which move up the list and are refetched. Honest caveat: Keepsake is early — attachment downloads and very large histories are still gaining real-world mileage, and a failed attachment stays linked to its original URL so a later sync can retry it.</p>
 
 <h2>Free vs. paid</h2>
 <table>
@@ -60,6 +87,7 @@ code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-
 <p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html">Buy a lifetime license — $29 in crypto (checkout opening soon)</a></p>
 
 <h2>Install in a few minutes</h2>
+<p>Keepsake is distributed directly as a ZIP, not through the Chrome Web Store — that is what lets it work with no account and no server. The trade-off is one unfamiliar step below (<strong>Developer mode</strong> + <strong>Load unpacked</strong>); it takes about two minutes, needs no admin rights, and Chrome may occasionally remind you about developer-mode extensions. Tested in Chrome; Edge, Brave, and Arc use the same extension system and should work.</p>
 <ol>
 <li>Download the free ZIP above and unzip it somewhere you will not delete it (Documents works). Keepsake is distributed directly, not through a browser store.</li>
 <li>Open your extensions page — <code>chrome://extensions</code>, <code>edge://extensions</code>, <code>brave://extensions</code>, or Arc's extensions page — turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the unzipped folder. Pin Keepsake to the toolbar.</li>
@@ -76,6 +104,10 @@ code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-
 <p><strong>Does Keepsake upload my chats anywhere?</strong> No. It uses your existing signed-in Gemini session in your browser and writes only to the folder you pick. See the <a href="privacy.html">privacy policy</a>.</p>
 <p><strong>What if Google changes something and sync breaks?</strong> Keepsake reads Gemini through the same internal web API the Gemini site itself uses, and Google can change that at any time. We will not promise permanence we cannot control. What we can promise is the files: everything already saved stays saved, in plain Markdown, whatever happens. More in the <a href="faq.html">FAQ</a>.</p>
 <p><strong>Why crypto?</strong> It lets a one-time lifetime license work with no account, no card on file, and no license server. Your key is a signed code verified offline. See <a href="faq.html">refunds and crypto in the FAQ</a>.</p>
+<p><strong>What if it doesn't work for me?</strong> The free tier runs on your real chats before you pay anything. Paid licenses have a 14-day refund policy — details in the <a href="faq.html">FAQ</a>.</p>
+<p><strong>Can I use my key on another computer?</strong> Yes. There is no seat limit and no activation server; paste the same key into another install. Keep a copy somewhere safe — with no account, a lost key cannot be looked up for you.</p>
+<p><strong>Who do I ask for help?</strong> Email <a href="mailto:slippery@muse.ai">slippery@muse.ai</a>. One person reads it.</p>
+<p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html">Get a lifetime license — $29 (checkout opening soon)</a></p>
 </main>
 <footer>
 <p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
