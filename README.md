@@ -1,6 +1,8 @@
 # Keepsake
 
 Auto-backup your Gemini chats to a Markdown folder on your own computer.
+Grok, ChatGPT, and Claude chats back up the same way, each into
+its own subfolder; Gemini is the default provider.
 
 This repository hosts the public Keepsake website and the downloadable
 extension package only. The extension source code is not published here.
@@ -15,7 +17,7 @@ extension package only. The extension source code is not published here.
 
 ## Current package
 
-- Version: 0.2.0
+- Version: 0.3.0
 - Packaged: 2026-12-11
 - File: `keepsake.zip`
 - SHA256: `ca5fd281a0967004fbbf696985116f1619ac6ca69804b212babd66c57903fc9b`
