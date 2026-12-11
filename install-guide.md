@@ -6,11 +6,11 @@ no Chrome Web Store listing, and that is deliberate: no store
 account, no gatekeeper, the same file for everyone.
 
 - **Free:** download `keepsake.zip` from the landing page:
-  `https://geodeo42.github.io/keepsake-site/keepsake.zip`
+  `https://keepsake-backup.github.io/keepsake.zip`
 - **Paid ($29 lifetime):** the same ZIP plus a license key,
   delivered through the SwapSS storefront after crypto payment.
   Checkout is opening soon; until the buy link is live on the
-  [landing page](https://geodeo42.github.io/keepsake-site/), the
+  [landing page](https://keepsake-backup.github.io/), the
   free version is the way in. If you already installed the free
   version, you do not need to reinstall — just paste the key
   into the popup (see [Upgrading](#upgrading-to-paid-29-lifetime)).
@@ -27,7 +27,7 @@ nothing about you) and shows an ↑ badge and popup panel when a
 newer version exists — download from the panel, replace the
 folder's contents, click reload. The landing page shows the current
 version (0.1.2) next to the download, with a
-[SHA-256 checksum](https://geodeo42.github.io/keepsake-site/keepsake.zip.sha256)
+[SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256)
 so you can verify the file you got.
 
 ![Keepsake popup and the Markdown folder it fills](../assets/store/screenshot-1-auto-backup.png)
@@ -49,7 +49,7 @@ so you can verify the file you got.
 ## Install (Load unpacked)
 
 1. Download `keepsake.zip` — free from the landing page
-   (`https://geodeo42.github.io/keepsake-site/keepsake.zip`), or from your SwapSS delivery if you
+   (`https://keepsake-backup.github.io/keepsake.zip`), or from your SwapSS delivery if you
    bought the paid license. Optionally verify the checksum
    published next to the download.
 2. Unzip it somewhere you won't delete it — for example, a
@@ -160,7 +160,7 @@ downloads into an `_attachments/` subfolder.
 
 1. Click **Upgrade to paid** in the popup's *Plan* section, or
    use the buy link on the
-   [landing page](https://geodeo42.github.io/keepsake-site/)
+   [landing page](https://keepsake-backup.github.io/)
    (checkout opening soon). Checkout is a one-time $29 payment
    in crypto through SwapSS; there is no account and no
    subscription.
@@ -272,7 +272,7 @@ address you want the refund sent to (an address you control, not
 an exchange deposit address). Crypto refunds are manual, not
 automatic; the amount and address are confirmed with you before
 sending. Full policy in the
-[FAQ](https://geodeo42.github.io/keepsake-site/faq.html).
+[FAQ](https://keepsake-backup.github.io/faq.html).
 
 ---
 
