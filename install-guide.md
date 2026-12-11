@@ -8,8 +8,8 @@ account, no gatekeeper, the same file for everyone.
 - **Free:** download `keepsake.zip` from the landing page:
   <https://geodeo42.github.io/keepsake-site/keepsake.zip>
 - **Paid ($29 lifetime):** the same ZIP plus a license key,
-  delivered through the Getly storefront after crypto payment:
-  `[GETLY_CHECKOUT_URL]`. If you already installed the free
+  delivered through the SwapSS storefront after crypto payment:
+  `[SWAPSS_CHECKOUT_URL]`. If you already installed the free
   version, you do not need to reinstall — just paste the key
   into the popup (see [Upgrading](#upgrading-to-paid-29-lifetime)).
 
@@ -40,7 +40,7 @@ download so you can verify the file you got.
 ## Install (Load unpacked)
 
 1. Download `keepsake.zip` — free from the landing page
-   (<https://geodeo42.github.io/keepsake-site/keepsake.zip>), or from your Getly delivery if you
+   (<https://geodeo42.github.io/keepsake-site/keepsake.zip>), or from your SwapSS delivery if you
    bought the paid license. Optionally verify the checksum
    published next to the download.
 2. Unzip it somewhere you won't delete it — for example, a
@@ -120,10 +120,10 @@ full-history ranges (30 days, 90 days, *All available*, and
 downloads into an `_attachments/` subfolder.
 
 1. Click **Upgrade to paid** in the popup's *Plan* section (or
-   open the Getly checkout: `[GETLY_CHECKOUT_URL]`). Checkout is
+   open the SwapSS checkout: `[SWAPSS_CHECKOUT_URL]`). Checkout is
    a one-time $29 payment in crypto; there is no account and no
    subscription.
-2. After payment, Getly delivers the ZIP and a license key that
+2. After payment, SwapSS delivers the ZIP and a license key that
    starts with `KEEP-`. Save the key somewhere safe — it's your
    only proof of purchase, and it can't be looked up later. If
    you already installed the free version, keep that install;

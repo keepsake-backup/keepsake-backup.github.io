@@ -12,12 +12,12 @@ extension package only. The extension source code is not published here.
 
 ## Current package
 
-- Version: 0.1.0
+- Version: 0.1.1
 - Packaged: 2026-12-10
 - File: `keepsake.zip`
-- SHA256: `56e170053add918824d8d91ef03e741855f095a863543fd118da791727aa2ffd`
+- SHA256: `0020dbb8170128e4eda29ab3078e9b6bee1f69a1cdef4ad8f7e4d199e3dfe218`
 
-This is the current package; an obfuscated build will swap in to replace
+This is the current package; This package is the obfuscated build (license gate in WebAssembly).
 it, at which point the version, date, and checksum above will be updated.
 
 Verify a download with:
