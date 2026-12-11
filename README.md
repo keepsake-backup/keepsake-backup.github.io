@@ -17,10 +17,10 @@ extension package only. The extension source code is not published here.
 
 ## Current package
 
-- Version: 0.3.0
+- Version: 0.3.1
 - Packaged: 2026-12-11
 - File: `keepsake.zip`
-- SHA256: `ca5fd281a0967004fbbf696985116f1619ac6ca69804b212babd66c57903fc9b`
+- SHA256: `32b50a37fa7ad90c6c023f4f7589daacf2109d29352bb4fa428abc088dec7453`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
