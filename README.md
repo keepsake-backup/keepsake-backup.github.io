@@ -36,6 +36,11 @@ Free manual sync of the last 7 days; a $29 founding one-time lifetime license (r
 scheduled auto-sync, full-history backfill, and attachment downloads.
 No account, no server, no telemetry.
 
+Keepsake follows a "file over app" approach: one plain-text Markdown
+file per conversation in a folder you control, readable with Obsidian,
+any editor, grep, git, or your own tools — including if Keepsake
+itself goes away. No Keepsake database, account, or export step.
+
 Support: slippery@muse.ai. Refund policy (14 days, manual crypto
 refund) is in the [FAQ](https://keepsake-backup.github.io/faq.html).
 
