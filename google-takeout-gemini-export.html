@@ -50,13 +50,13 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 <p><a href="index.html">Keepsake</a> is built for the living-archive job:</p>
 <table>
 <tr><th></th><th>Google Takeout</th><th>Keepsake</th></tr>
-<tr><td>Trigger</td><td>You request, wait, download</td><td>Auto-sync on a schedule while Chrome is open (paid)</td></tr>
+<tr><td>Trigger</td><td>You request, wait, download</td><td>Auto-sync of every configured account on a schedule while Chrome is open (paid)</td></tr>
 <tr><td>Freshness</td><td>Snapshot of request day</td><td>Kept current; only new/updated chats fetched</td></tr>
 <tr><td>Format</td><td>Activity-record bundle</td><td>One readable Markdown file per conversation</td></tr>
 <tr><td>Attachments</td><td>Not beside the text</td><td>Downloaded to <code>_attachments/</code>, linked locally (paid)</td></tr>
 <tr><td>Where it lives</td><td>Downloaded bundle you file away</td><td>A folder you choose, e.g. Dropbox or an <a href="gemini-chats-in-obsidian.html">Obsidian vault</a></td></tr>
 </table>
-<p>Keepsake's file conventions are deliberately Takeout-shaped, so the two sit beside each other cleanly: keep your existing Takeout snapshot untouched as the historical record, and let Keepsake maintain the current, readable archive next to it. The free plan syncs the last 7 days manually so you can compare formats on your own chats; the $29 founding one-time lifetime license (regular $39) adds full-history backfill, auto-sync, and attachment downloads. No account, no server, no telemetry; keys verify offline.</p>
+<p>Keepsake's file conventions are deliberately Takeout-shaped, so the two sit beside each other cleanly: keep your existing Takeout snapshot untouched as the historical record, and let Keepsake maintain the current, readable archive next to it. The free plan syncs the last 7 days manually so you can compare formats on your own chats; the $29 founding one-time lifetime license (regular $39) adds full-history backfill, auto-sync of every configured account, and attachment downloads. Notebook/Gem chats archive into <code>projects/</code> folders (new in 0.4.0, not yet live-proven) and your own notes in a file survive resyncs. No account, no server, no telemetry; keys verify offline.</p>
 
 <h2>The free route, step by step</h2>
 <p>Takeout for history, our free <a href="takeout-to-markdown.py" download>converter script</a> for Markdown, free Keepsake weekly for new chats: <a href="free-backup-guide.html">Back up your AI chats for free</a>.</p>

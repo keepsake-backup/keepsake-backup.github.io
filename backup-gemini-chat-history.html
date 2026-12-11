@@ -51,9 +51,10 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 <p>This is what <a href="index.html">Keepsake</a> does, and it is the only shape that solves the actual problem:</p>
 <ul>
 <li><strong>Complete once:</strong> backfill your full history — every conversation still in your account — as one Markdown file per conversation.</li>
-<li><strong>Current without you:</strong> scheduled auto-sync fetches only new or updated conversations, including old chats you resume later.</li>
+<li><strong>Current without you:</strong> scheduled auto-sync covers every account you have synced or included, one at a time, and fetches only new or updated conversations, including old chats you resume later.</li>
 <li><strong>Yours:</strong> plain <code>.md</code> files in a folder you choose (Dropbox, iCloud Drive, Documents, an Obsidian vault). No account, no server, no telemetry; your chats never leave your machine.</li>
 <li><strong>Attachments included</strong> on the paid plan, downloaded into an <code>_attachments/</code> folder and linked locally, so the archive does not depend on Google URLs that can expire.</li>
+<li><strong>Notebooks, Gems, and your notes:</strong> Gemini notebook chats and chats with your own Gems archive into <code>projects/&lt;Name&gt; (&lt;id&gt;)/</code> folders with a <code>_project.md</code> bundle (new in 0.4.0, not yet live-proven; knowledge-file originals are not downloaded yet), and a <strong>Your notes</strong> section at the end of each conversation file is kept verbatim across resyncs.</li>
 </ul>
 <table>
 <tr><th></th><th>Takeout</th><th>One-click exporter</th><th>Keepsake</th></tr>
@@ -67,7 +68,7 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 <ol>
 <li>Download the free ZIP, unzip it somewhere permanent, then in Chrome, Edge, Brave, or Arc turn on Developer mode on the extensions page and click <strong>Load unpacked</strong>. Pin Keepsake to the toolbar. The free plan syncs manually, covering the last 7 days — enough to see your real chats land in your folder before paying anything.</li>
 <li>Sign in to Gemini in that Chrome profile, click the Keepsake icon, choose your archive folder, and click <strong>Sync</strong>.</li>
-<li>For the full backup, get the $29 founding one-time lifetime license (regular $39), paste the key in the popup, choose <em>Full sync once, then since last sync</em>, and set auto-sync to hourly. The first run can take a while if you have thousands of chats; after that, runs only fetch what changed.</li>
+<li>For the full backup, get the $29 founding one-time lifetime license (regular $39), paste the key in the popup's <em>Plan</em> row (or the setup page's <em>Plan</em> step), choose <em>Full sync once, then since last sync</em>, and set auto-sync to hourly. The first run can take a while if you have thousands of chats; after that, runs only fetch what changed.</li>
 </ol>
 <p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p><p class="small">Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.</p>
 <p>Keeping your notes in Obsidian? The archive folder can live inside your vault: <a href="gemini-chats-in-obsidian.html">Gemini chats in Obsidian</a>. Setting this up for a family member instead? <a href="set-it-up-for-a-parent.html">Set it up for a parent</a>.</p>

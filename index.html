@@ -38,7 +38,7 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
 </header>
 <main>
 <h1>Auto-backup your Gemini chats to a Markdown folder.</h1>
-<p class="lede">If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own. Gemini is the headline; Grok, ChatGPT, and Claude chats back up the same way from the provider picker in the side panel or popup, each into its own subfolder so archives never mix.</p>
+<p class="lede">If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own. Gemini is the headline; Grok, ChatGPT, and Claude chats back up the same way from their account cards on the setup page, each into its own subfolder so archives never mix.</p>
 <p>
 <a class="btn" href="keepsake.zip" download>Download free ZIP</a>
 <a class="btn secondary" data-checkout-cta href="faq.html">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a>
@@ -48,13 +48,15 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
 <p class="trust">No account. No server. No telemetry. Your chats never leave your machine.</p>
 <p class="box"><strong>Using Gemini Gems?</strong> Google removes Gems from personal accounts on December 17, 2026 and recreates them as skills — but some knowledge files will not carry over, and after that date they cannot be downloaded from the Gem. Copy your instructions and download your files first, free: <a href="gemini-gems-rescue.html">Save your Gemini Gems before December 17</a>.</p>
 <p><strong>File over app:</strong> Keepsake's job is to turn chats trapped in someone else's product into ordinary files in your folder — then get out of the way. The archive does not need Keepsake, a Keepsake account, or a Keepsake database to remain readable.</p>
-<p><video class="shot" controls preload="none" poster="keepsake-demo-poster.jpg" width="1280" height="720" aria-label="Keepsake demo: setup, folder pick, sync progress, and recently saved chats">
+<p><video class="shot" controls preload="none" poster="keepsake-demo-poster.jpg" width="1280" height="720" aria-label="Keepsake demo: setup, folder pick, sync progress, account cards, and recently saved chats">
 <source src="keepsake-demo.mp4" type="video/mp4">
-Your browser does not support embedded video. <a href="keepsake-demo.mp4">Download the demo (MP4, 43 seconds)</a>.
+Your browser does not support embedded video. <a href="keepsake-demo.mp4">Download the demo (MP4, 48 seconds)</a>.
 </video></p>
-<p class="small">43-second demo of the real extension, recorded in a test profile. Captions burned in; no sound needed.</p>
-<p><img class="shot" src="keepsake-sidebar-gemini.png" width="1600" height="947" alt="Gemini open in Chrome with the Keepsake sidebar beside it, showing folder, account, and plan setup"></p>
+<p class="small">48-second demo of the real extension (v0.4.0), recorded in a test profile. Captions burned in; no sound needed.</p>
+<p><img class="shot" src="keepsake-sidebar-gemini.png" width="1600" height="947" alt="Gemini open in Chrome with the Keepsake sidebar beside it, showing account cards for Gemini, Grok, ChatGPT, and Claude with sync status and auto-sync switches"></p>
 <p class="small">Keepsake lives in Chrome's sidebar next to Gemini — so you can see exactly which account you are backing up. Real Keepsake sidebar captured in a test profile beside a mock Gemini page; account details blurred.</p>
+<p><img class="shot" src="keepsake-accounts.png" width="1140" height="2088" style="max-width:560px" alt="Keepsake accounts view: a synced Gemini card showing 6 of 6 conversations saved with auto-sync included, above Grok, ChatGPT, and Claude cards not yet synced, each with its own folder and auto-sync switch"></p>
+<p class="small">Every account in one place, each with its own folder, saved count, and auto-sync switch — scheduled auto-sync captures every included account, one at a time. Real Keepsake accounts view captured in a test profile (mocked Gemini data; the other providers were not signed in there); account details blurred.</p>
 <h2>What you actually get</h2>
 <p>Files like this, in your folder, readable in any text editor or Obsidian vault — no proprietary database, nothing to export later. This example is from a real test account: 3 conversations synced, 4 generated images downloaded into <code>_attachments/</code>.</p>
 <pre>Gemini chats/
@@ -139,7 +141,7 @@ http://googleusercontent.com/image_generation_content/0_1154
 <li>Open your extensions page — <code>chrome://extensions</code>, <code>edge://extensions</code>, <code>brave://extensions</code>, or Arc's extensions page — turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the unzipped folder. Pin Keepsake to the toolbar.</li>
 <li>Make sure you are signed in to Gemini in that Chrome profile (or to Grok, ChatGPT, or Claude, if you pick one of those providers).</li>
 <li>Click the Keepsake icon, choose the folder where your archive should live, and click <strong>Sync</strong>. Each conversation is written to your folder as it downloads.</li>
-<li>Optional, paid: paste your license key in the popup's Plan section, pick <em>Full sync once, then since last sync</em>, and set auto-sync to hourly. After that, you can stop thinking about it.</li>
+<li>Optional, paid: paste your license key in the popup's <em>Plan</em> row, pick <em>Full sync once, then since last sync</em>, and set auto-sync to hourly. After that, you can stop thinking about it.</li>
 </ol>
 <p>Setting this up for someone else? See <a href="set-it-up-for-a-parent.html">Set it up for a parent</a>.</p>
 
@@ -152,7 +154,7 @@ http://googleusercontent.com/image_generation_content/0_1154
 <p>Checked December 11, 2026 against public vendor pages. Plenty of tools export a chat; fewer keep a whole archive current in a folder you own.</p>
 <div style="overflow-x:auto"><table>
 <tr><th>Tool</th><th>Automatic folder backup</th><th>Providers</th><th>Price</th><th>Honest note</th></tr>
-<tr><td><strong>Keepsake</strong></td><td>Yes, paid, scheduled</td><td>Gemini, Grok, ChatGPT, Claude</td><td>Free tier; $29 founding lifetime, then $39</td><td>No account/server/telemetry — but direct-ZIP install and crypto checkout</td></tr>
+<tr><td><strong>Keepsake</strong></td><td>Yes, paid, scheduled, every configured account</td><td>Gemini, Grok, ChatGPT, Claude</td><td>Free tier; $29 founding lifetime, then $39</td><td>No account/server/telemetry — but direct-ZIP install and crypto checkout</td></tr>
 <tr><td><a href="carry-alternative.html">Carry</a></td><td>Yes, ~every 2 hours</td><td>All four</td><td>$79 once, trial only</td><td>Closest match; store install, stronger attachments, no permanent free tier</td></tr>
 <tr><td><a href="chat-to-markdown-alternative.html">Chat to Markdown</a></td><td>Yes, scheduled</td><td>All four</td><td>$59 once; free capped at 10 chats</td><td>Store install; Pro needs sign-in</td></tr>
 <tr><td><a href="chatarchivr-alternative.html">ChatArchivr</a></td><td>No, manual saving</td><td>All four</td><td>Free; $49/$99 lifetime</td><td>Generous free exporter; no whole-account backup, no uploaded files</td></tr>
@@ -165,7 +167,7 @@ http://googleusercontent.com/image_generation_content/0_1154
 
 <h2>Questions, briefly</h2>
 <p><strong>Does Keepsake upload my chats anywhere?</strong> No. It uses your existing signed-in session in your browser — Gemini by default, or Grok, ChatGPT, or Claude if you select one — and writes only to the folder you pick. Opening Keepsake contacts only the selected provider; scheduled auto-sync (paid) contacts each account you have synced or included, one at a time, and you can switch any account out of auto-sync. See the <a href="privacy.html">privacy policy</a>.</p>
-<p><strong>Which chats can it back up?</strong> Gemini first, including multiple signed-in Google accounts (each archives separately). The provider picker also offers Grok, ChatGPT, and Claude, each with its own subfolder and sync history inside your chosen folder. The same free/paid plan applies to every provider.</p>
+<p><strong>Which chats can it back up?</strong> Gemini first, including multiple signed-in Google accounts (each archives separately). The setup page's <strong>Accounts</strong> list also has Grok, ChatGPT, and Claude cards, each with its own subfolder and sync history inside your chosen folder. The same free/paid plan applies to every provider.</p>
 <p><strong>What if a provider changes something and sync breaks?</strong> Keepsake reads chats through the same internal web API each provider's own site uses, and Google, xAI, OpenAI, or Anthropic can change or block that at any time. We will make a best-effort attempt to fix it, but we will not promise permanence we cannot control. What we can promise is the files: everything already saved stays saved, in plain Markdown, whatever happens. More in the <a href="faq.html">FAQ</a> and <a href="terms.html">license terms</a>.</p>
 <p><strong>Why crypto?</strong> It lets a one-time lifetime license work with no account, no card on file, and no license server. Your key is a signed code verified offline. See <a href="faq.html">refunds and crypto in the FAQ</a>.</p>
 <p><strong>What if it doesn't work for me?</strong> The free tier runs on your real chats before you pay anything. Paid licenses have a 14-day refund policy — details in the <a href="faq.html">FAQ</a>.</p>

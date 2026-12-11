@@ -43,7 +43,8 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 <li>Every conversation becomes one Markdown file in a folder you choose — Dropbox, iCloud Drive, Documents, or inside an <a href="gemini-chats-in-obsidian.html">Obsidian vault</a>.</li>
 <li>Free plan: manual sync covering the last 7 days, attachments linked to their Google URLs. Enough to verify the format on your real chats.</li>
 <li>Paid plan ($29 founding one-time lifetime license, regular $39): full-history backfill, scheduled auto-sync while Chrome is open, and attachments downloaded into <code>_attachments/</code> and linked locally.</li>
-<li>Later syncs only fetch new or updated conversations — including old chats you resume — so the folder stays current without re-exporting everything.</li>
+<li>Later syncs only fetch new or updated conversations — including old chats you resume — so the folder stays current without re-exporting everything. Scheduled auto-sync covers every account you have synced or included, not just the one on screen.</li>
+<li>Gemini notebook chats and chats with your own Gems archive into <code>projects/&lt;Name&gt; (&lt;id&gt;)/</code> folders with a <code>_project.md</code> bundle — new in 0.4.0, not yet live-proven, knowledge-file originals not downloaded yet. And a <strong>Your notes</strong> section at the end of each file is kept verbatim when a resync rewrites the conversation above it.</li>
 <li>No account, no server, no telemetry. Your chats are read through your signed-in Gemini session and written only to your folder. License keys verify offline.</li>
 </ul>
 <table>
@@ -55,7 +56,7 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 </table>
 
 <h2>What the Markdown looks like</h2>
-<p>Plain, readable Markdown: the conversation title up front, your turns and Gemini's turns as headed sections with local times, code blocks and lists preserved as Markdown rather than flattened text, and stable filenames so re-syncs update the same file instead of piling up copies. The convention is shaped to sit beside a Google Takeout archive if you keep one — see <a href="google-takeout-gemini-export.html">Google Takeout Gemini export, explained</a>. Because it is just text files, the archive is greppable, diffable, and readable with no special software, including if Keepsake itself goes away.</p>
+<p>Plain, readable Markdown: the conversation title up front, your turns and Gemini's turns as headed sections with local times, code blocks and lists preserved as Markdown rather than flattened text, and stable filenames so re-syncs update the same file instead of piling up copies, and a <strong>Your notes</strong> section at the end that resyncs preserve verbatim. The convention is shaped to sit beside a Google Takeout archive if you keep one — see <a href="google-takeout-gemini-export.html">Google Takeout Gemini export, explained</a>. Because it is just text files, the archive is greppable, diffable, and readable with no special software, including if Keepsake itself goes away.</p>
 
 <h2>Getting started</h2>
 <ol>
