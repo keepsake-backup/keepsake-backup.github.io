@@ -6,7 +6,7 @@ no Chrome Web Store listing, and that is deliberate: no store
 account, no gatekeeper, the same file for everyone.
 
 - **Free:** download `keepsake.zip` from the landing page:
-  <https://geodeo42.github.io/keepsake-site/keepsake.zip>
+  `https://geodeo42.github.io/keepsake-site/keepsake.zip`
 - **Paid ($29 lifetime):** the same ZIP plus a license key,
   delivered through the SwapSS storefront after crypto payment.
   Checkout is opening soon; until the buy link is live on the
@@ -21,11 +21,16 @@ browser at the folder. It takes a few minutes and works in
 Chrome, Edge, Brave, and Arc. Keepsake is built and tested in
 Chrome; the other Chromium browsers support the same APIs and
 should work the same way, but are not tested as thoroughly.
-Updates are manual — download the new ZIP, replace the folder's
-contents, click reload. The landing page shows the current
+Updates are manual, but Keepsake notices them for you: it checks
+a static version file on the website at most once a day (sending
+nothing about you) and shows an ↑ badge and popup panel when a
+newer version exists — download from the panel, replace the
+folder's contents, click reload. The landing page shows the current
 version (0.1.2) next to the download, with a
 [SHA-256 checksum](https://geodeo42.github.io/keepsake-site/keepsake.zip.sha256)
 so you can verify the file you got.
+
+![Keepsake popup and the Markdown folder it fills](../assets/store/screenshot-1-auto-backup.png)
 
 ## Before you start
 
@@ -44,7 +49,7 @@ so you can verify the file you got.
 ## Install (Load unpacked)
 
 1. Download `keepsake.zip` — free from the landing page
-   (<https://geodeo42.github.io/keepsake-site/keepsake.zip>), or from your SwapSS delivery if you
+   (`https://geodeo42.github.io/keepsake-site/keepsake.zip`), or from your SwapSS delivery if you
    bought the paid license. Optionally verify the checksum
    published next to the download.
 2. Unzip it somewhere you won't delete it — for example, a
@@ -72,8 +77,10 @@ so you can verify the file you got.
 reload arrow on the Keepsake card. Your folder choice, settings,
 archive, and license key are unaffected — the archive lives in
 the folder you chose, not in the extension. There are no
-automatic updates in direct distribution; check the landing page
-for new versions, especially if sync suddenly breaks (see
+automatic updates in direct distribution, but Keepsake checks
+the website's version file daily and shows an ↑ badge and popup
+panel when a new version is out; updating is the first thing to
+try if sync suddenly breaks (see
 [Troubleshooting](#troubleshooting)).
 
 Chrome may occasionally show a "Disable developer mode
@@ -83,18 +90,30 @@ specifically; choose to keep it.
 
 ## First sync
 
+![The popup: folder, range, auto-sync, and plan](../assets/store/screenshot-3-set-and-forget.png)
+
 1. Make sure you're signed in to
    [Gemini](https://gemini.google.com) in the same browser
    profile. If you aren't, the popup offers a **Sign in to
    Gemini** button instead of **Sync**.
-2. Click the Keepsake toolbar icon. The popup should show
-   **READY** next to Gemini.
-3. Click **Choose…** next to *Folder* and pick your archive
-   folder (create it first if needed). Chrome asks you to
-   confirm read/write access — allow it. You only do this once;
-   Keepsake remembers the folder. (Chrome may occasionally ask
-   you to re-confirm later — that's normal, see
-   [Troubleshooting](#troubleshooting).)
+2. Click the Keepsake toolbar icon. In Chrome this opens the
+   Keepsake **side panel**; first install also opens the setup
+   page in a tab. In Edge, Brave, and Arc — where the side-panel
+   API varies — the popup is the main surface and its **Setup**
+   link opens the same setup page in a tab. Either way, setup
+   stays open while you pick a folder (the popup closes when
+   the folder picker opens, which is why setup doesn't live
+   there).
+3. In setup, choose your archive folder (create it first if
+   needed), confirm the Google account, optionally activate a
+   license key, and run the first sync from the same page.
+   Chrome asks you to confirm read/write access — allow it. You
+   only do this once; Keepsake remembers the folder. (Chrome may
+   occasionally ask you to re-confirm later — that's normal, see
+   [Troubleshooting](#troubleshooting).) Progress shows
+   *Saving X of Y*; afterwards the popup/panel lists the last
+   few chats saved, the last sync result, and how many of the
+   account's conversations are saved.
 4. Leave *Range* on **Since last sync (recommended)** and click
    **Sync**.
    - On the **free** plan this covers conversations updated in
@@ -104,6 +123,20 @@ specifically; choose to keep it.
 5. Open the folder and check a file: one Markdown file per
    conversation, named `YYYY-MM-DD Title (conversation-id).md`,
    with frontmatter and one section per turn.
+
+![One Markdown file per conversation, frontmatter included](../assets/store/screenshot-2-markdown-folder.png)
+
+**Gentle pacing:** Keepsake uses Gemini's unofficial web
+endpoints, so it syncs like a person browsing — spaced requests,
+cool-off breaks between bursts (counted down in the popup), a
+daily cap that spreads huge backfills over days, and scheduled
+syncs only during active hours (7am–11pm) by default. If Gemini
+ever rate-limits it or shows a captcha / unusual-activity
+challenge, the sync stops immediately, retries nothing, and
+asks you to check Gemini in your browser and resume manually
+later. *Advanced → Go fast* relaxes pacing after a warning; it
+is off by default because faster traffic could risk account
+restrictions.
 
 Running Sync again is cheap and safe to repeat: Keepsake
 remembers what it has already saved and only fetches new or
@@ -116,6 +149,8 @@ in the popup: choose a folder to save into, or click **Download
 ZIP instead**. Keepsake never starts a download on its own.
 
 ## Upgrading to paid ($29 lifetime)
+
+![Free plan with the license key field](../assets/store/screenshot-4-private-by-design.png)
 
 The paid plan adds auto-sync on a schedule (every 15 minutes,
 hourly, every 6 hours, or daily, while Chrome is open),
@@ -160,8 +195,16 @@ again if you paste it back.
 Keepsake uses your browser's Gemini session. Sign in at
 [gemini.google.com](https://gemini.google.com) in the same Chrome
 profile, then reopen the popup. If you use multiple Google
-accounts, make sure the account with your chats is the active
-one.
+accounts, pick the account in the popup's *Account* row (or
+click *Detect signed-in* to see which accounts Keepsake can
+reach). Account 0 is the default account and archives into
+your folder root, as before; every other account archives
+into its own `account-N` subfolder with its own sync history,
+so accounts never mix. Account numbers follow Chrome's
+sign-in order (the `N` in `gemini.google.com/u/N/`) and can
+change if you sign accounts in or out — after doing so, check
+the selected number still matches the account you mean before
+syncing.
 
 **Folder shows "(needs permission)", or the toolbar icon shows
 "!".**
