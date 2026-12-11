@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keepsake — Auto-Backup Gemini Chats to a Markdown Folder</title>
-<meta name="description" content="Keepsake automatically backs up your Gemini chats as plain Markdown files in a folder you choose. Free manual 7-day sync; $29 lifetime license unlocks auto-sync, full history, and attachment downloads. No account, no server, no telemetry.">
+<meta name="description" content="Keepsake automatically backs up your Gemini chats as plain Markdown files in a folder you choose — Grok, ChatGPT, and Claude too. Free manual 7-day sync; $29 lifetime license unlocks auto-sync, full history, and attachment downloads. No account, no server, no telemetry.">
 <link rel="canonical" href="https://keepsake-backup.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Keepsake — Auto-Backup Gemini Chats to a Markdown Folder">
-<meta property="og:description" content="Keepsake automatically backs up your Gemini chats as plain Markdown files in a folder you choose. Free manual 7-day sync; $29 lifetime license unlocks auto-sync, full history, and attachment downloads. No account, no server, no telemetry.">
+<meta property="og:description" content="Keepsake automatically backs up your Gemini chats as plain Markdown files in a folder you choose — Grok, ChatGPT, and Claude too. Free manual 7-day sync; $29 lifetime license unlocks auto-sync, full history, and attachment downloads. No account, no server, no telemetry.">
 <meta property="og:url" content="https://keepsake-backup.github.io/">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
@@ -38,12 +38,12 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
 </header>
 <main>
 <h1>Auto-backup your Gemini chats to a Markdown folder.</h1>
-<p class="lede">If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own.</p>
+<p class="lede">If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own. Gemini is the headline; Grok, ChatGPT, and Claude chats back up the same way from the provider picker in the side panel or popup, each into its own subfolder so archives never mix.</p>
 <p>
 <a class="btn" href="keepsake.zip" download>Download free ZIP</a>
 <a class="btn secondary" data-checkout-cta href="faq.html">Get a lifetime license — $29 (checkout opening soon)</a>
 </p>
-<p class="small">Current version: 0.2.0. Verify the download against the <a href="keepsake.zip.sha256">SHA-256 checksum</a>. Step-by-step setup: <a href="https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md">install guide</a>.</p>
+<p class="small">Current version: 0.3.1. Verify the download against the <a href="keepsake.zip.sha256">SHA-256 checksum</a>. Step-by-step setup: <a href="https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md">install guide</a>.</p>
 <p class="small"><strong>Free:</strong> manual sync of the last 7 days, no account, no card. <strong>Paid, $29 once:</strong> scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today, and a license key simply unlocks the paid features in the same install. Want a note when checkout opens? Email <a href="mailto:slippery@muse.ai?subject=Keepsake%20checkout">slippery@muse.ai</a>. Paid license is a one-time $29 payment in crypto via SwapSS, delivered as a key verified offline in the extension.</p>
 <p class="trust">No account. No server. No telemetry. Your chats never leave your machine.</p>
 <p><video class="shot" controls preload="none" poster="keepsake-demo-poster.jpg" width="1280" height="720" aria-label="Keepsake demo: setup, folder pick, sync progress, and recently saved chats">
@@ -119,6 +119,7 @@ Generate an image of a blue corn taco with crispy cheese edges.
 <tr><td>Account</td><td colspan="2">None, on either plan. No server, no telemetry. License keys are verified offline on your computer.</td></tr>
 </table>
 <p>Nothing you already saved is ever deleted or locked by a tier change. Removing a license key returns the install to the free plan; the key stays valid if you paste it again.</p>
+<p class="small"><strong>What "lifetime" means:</strong> your key never expires and there is no subscription — for as long as Keepsake is maintained and your provider still lets it reach your chats. Providers can change or block their unofficial web APIs at any time; we will make a best-effort attempt to fix breakage, but lifetime is not a promise of indefinite updates. If a provider break is permanent, there is a refund remedy. Plain-English details in the <a href="terms.html">license terms</a> and <a href="faq.html">FAQ</a>.</p>
 <p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html">Buy a lifetime license — $29 in crypto (checkout opening soon)</a></p>
 
 <h2>Install in a few minutes</h2>
@@ -126,7 +127,7 @@ Generate an image of a blue corn taco with crispy cheese edges.
 <ol>
 <li>Download the free ZIP above and unzip it somewhere you will not delete it (Documents works). Keepsake is distributed directly, not through a browser store.</li>
 <li>Open your extensions page — <code>chrome://extensions</code>, <code>edge://extensions</code>, <code>brave://extensions</code>, or Arc's extensions page — turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the unzipped folder. Pin Keepsake to the toolbar.</li>
-<li>Make sure you are signed in to Gemini in that Chrome profile.</li>
+<li>Make sure you are signed in to Gemini in that Chrome profile (or to Grok, ChatGPT, or Claude, if you pick one of those providers).</li>
 <li>Click the Keepsake icon, choose the folder where your archive should live, and click <strong>Sync</strong>. Each conversation is written to your folder as it downloads.</li>
 <li>Optional, paid: paste your license key in the popup's Plan section, pick <em>Full sync once, then since last sync</em>, and set auto-sync to hourly. After that, you can stop thinking about it.</li>
 </ol>
@@ -138,8 +139,9 @@ Generate an image of a blue corn taco with crispy cheese edges.
 <p>One-click exporters save the chat you are looking at, when you remember. Google Takeout is a snapshot you request by hand, not a backup that stays current. Keepsake is the third thing: your whole history, kept current automatically, as files you own. Read the longer version in <a href="backup-gemini-chat-history.html">How to back up your Gemini chat history</a>, <a href="export-gemini-chats-to-markdown.html">Export Gemini chats to Markdown</a>, and <a href="google-takeout-gemini-export.html">Google Takeout Gemini export, explained</a>. Keeping notes in Obsidian? See <a href="gemini-chats-in-obsidian.html">Gemini chats in Obsidian</a>.</p>
 
 <h2>Questions, briefly</h2>
-<p><strong>Does Keepsake upload my chats anywhere?</strong> No. It uses your existing signed-in Gemini session in your browser and writes only to the folder you pick. See the <a href="privacy.html">privacy policy</a>.</p>
-<p><strong>What if Google changes something and sync breaks?</strong> Keepsake reads Gemini through the same internal web API the Gemini site itself uses, and Google can change that at any time. We will not promise permanence we cannot control. What we can promise is the files: everything already saved stays saved, in plain Markdown, whatever happens. More in the <a href="faq.html">FAQ</a>.</p>
+<p><strong>Does Keepsake upload my chats anywhere?</strong> No. It uses your existing signed-in session in your browser — Gemini by default, or Grok, ChatGPT, or Claude if you select one — and writes only to the folder you pick. Only the selected provider is contacted. See the <a href="privacy.html">privacy policy</a>.</p>
+<p><strong>Which chats can it back up?</strong> Gemini first, including multiple signed-in Google accounts (each archives separately). The provider picker also offers Grok, ChatGPT, and Claude, each with its own subfolder and sync history inside your chosen folder. The same free/paid plan applies to every provider.</p>
+<p><strong>What if a provider changes something and sync breaks?</strong> Keepsake reads chats through the same internal web API each provider's own site uses, and Google, xAI, OpenAI, or Anthropic can change or block that at any time. We will make a best-effort attempt to fix it, but we will not promise permanence we cannot control. What we can promise is the files: everything already saved stays saved, in plain Markdown, whatever happens. More in the <a href="faq.html">FAQ</a> and <a href="terms.html">license terms</a>.</p>
 <p><strong>Why crypto?</strong> It lets a one-time lifetime license work with no account, no card on file, and no license server. Your key is a signed code verified offline. See <a href="faq.html">refunds and crypto in the FAQ</a>.</p>
 <p><strong>What if it doesn't work for me?</strong> The free tier runs on your real chats before you pay anything. Paid licenses have a 14-day refund policy — details in the <a href="faq.html">FAQ</a>.</p>
 <p><strong>Can I use my key on another computer?</strong> Yes. There is no seat limit and no activation server; paste the same key into another install. Keep a copy somewhere safe — with no account, a lost key cannot be looked up for you.</p>
@@ -147,8 +149,8 @@ Generate an image of a blue corn taco with crispy cheese edges.
 <p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html">Get a lifetime license — $29 (checkout opening soon)</a></p>
 </main>
 <footer>
-<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
-<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.</p>
+<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">License terms</a></p>
+<p>Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic. Gemini is a trademark of Google LLC.</p>
 </footer>
 </div>
 </body>
