@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back Up Your AI Chats for Free — Keepsake</title>
+<meta name="description" content="The friendly free route: official exports from Gemini, ChatGPT, Claude, and Grok, a free Takeout-to-Markdown converter, and free Keepsake sync for recent chats. Paid is convenience, not a hostage situation.">
+<link rel="canonical" href="https://geodeo42.github.io/keepsake-site/free-backup-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Back Up Your AI Chats for Free — Keepsake">
+<meta property="og:description" content="The friendly free route: official exports from Gemini, ChatGPT, Claude, and Grok, a free Takeout-to-Markdown converter, and free Keepsake sync for recent chats. Paid is convenience, not a hostage situation.">
+<meta property="og:url" content="https://geodeo42.github.io/keepsake-site/free-backup-guide.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
+a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
+.lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:top}
+.btn{display:inline-block;border:2px solid #000;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}.btn.secondary{background:#fff;color:#000}
+footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<strong><a href="index.html">Keepsake</a></strong>
+<nav aria-label="Site">
+<a href="backup-gemini-chat-history.html">Backup guide</a>
+<a href="gemini-chats-in-obsidian.html">Obsidian</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+<main>
+<h1>Back up your AI chats for free</h1>
+<p class="lede">Honestly? You can get everything that matters without paying us. Official exports cover your old history, free Keepsake keeps recent Gemini chats synced if you click Sync now and then, and the paid license is just convenience: auto-sync, full-history backfill inside Keepsake, and attachment downloads. No hostage situation.</p>
+
+<h2>Gemini: Takeout for history + free Keepsake for new chats</h2>
+<ol>
+<li>Go to <a href="https://takeout.google.com">takeout.google.com</a>, signed in to the Google account you use for Gemini. Click <strong>Deselect all</strong>.</li>
+<li>Tick <strong>My Activity</strong>, click <strong>All activity data included</strong>, deselect all in the pop-up, tick only <strong>Gemini Apps</strong>, click OK. (The separate “Gemini” entry is Gems/Scheduled Actions, not chats.)</li>
+<li>Optional but recommended: <strong>Multiple formats</strong> → change Activity records from HTML to <strong>JSON</strong>. HTML works too; JSON groups and converts more reliably.</li>
+<li><strong>Next step</strong> → delivery by email link (or Drive/Dropbox/etc.), <strong>Export once</strong>, <strong>.zip</strong>, largest file size → <strong>Create export</strong>. Google emails you when it is ready; it can take a while.</li>
+<li>Unzip. Your chats are in <code>Takeout/My Activity/Gemini Apps/MyActivity.json</code> (or <code>.html</code>), with uploaded/generated files beside it.</li>
+<li>Convert to readable Markdown with our free script: <a href="takeout-to-markdown.py" download>takeout-to-markdown.py</a> (Python 3, standard library only, runs locally). <code>python3 takeout-to-markdown.py "Takeout/My Activity/Gemini Apps" "Gemini chats"</code></li>
+<li>Install free Keepsake and point it at the same folder. Click <strong>Sync</strong> regularly — free covers the last 7 days, so a weekly click keeps you current.</li>
+</ol>
+<p><strong>Honest limits:</strong> Takeout is an activity log, not tidy conversations — grouping is reconstructed from conversation URLs when present, otherwise files are grouped by day. It only includes activity Google saved: chats while Gemini Apps Activity was off, temporary chats, and deleted chats are not there. Attachment files in the bundle are copied to <code>_attachments/</code>, but links back to the exact turn are best-effort. It is a snapshot; new chats need free Keepsake syncs or a new Takeout.</p>
+
+<h2>ChatGPT: official export</h2>
+<p>Profile menu → <strong>Settings → Data controls → Export data → Export</strong>, confirm, and wait for the email/SMS download link (OpenAI says up to 7 days; link expires 24 hours after delivery). The ZIP contains chat history as JSON (<code>conversations.json</code> or numbered JSON files in large exports) plus other account data. Self-service export is not available in every workspace (Business/Enterprise go through an admin); the OpenAI Privacy Portal is the fallback route. Snapshot only — repeat to stay current.</p>
+
+<h2>Claude: official export</h2>
+<p>On web or Claude Desktop (not iOS/Android): <strong>Settings → Privacy → Export data</strong>. Anthropic emails a download link; it expires 24 hours after delivery and you must be signed in to use it. Includes conversation and account data; it does not include contents of files you uploaded, and artifacts come as links/metadata rather than their contents. Team/Enterprise members may need an owner to enable member exports. Snapshot only.</p>
+
+<h2>Grok: official account-data export</h2>
+<p>Grok has no per-chat export button. Use <strong>Settings → Data Controls → Download account data</strong> on grok.com (also reachable via the xAI account data page); xAI emails a ZIP whose <code>prod-grok-backend.json</code> holds conversations as raw, undocumented JSON. Complete but not human-readable, and a snapshot — request again for newer chats. Treat the whole archive as sensitive: account exports can contain session/billing data beside the chats.</p>
+
+<h2>So why pay?</h2>
+<p>Convenience, only. Paid Keepsake ($29 once) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.</p>
+<p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" href="takeout-to-markdown.py" download>Download converter script</a></p>
+<p class="small">Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the <a href="faq.html">FAQ</a>.</p>
+</main>
+
+<footer>
+<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
+<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.</p>
+</footer>
+</div>
+</body>
+</html>
