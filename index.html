@@ -12,13 +12,16 @@
 <meta property="og:url" content="https://geodeo42.github.io/keepsake-site/">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
+.wrap{overflow:hidden;max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
 a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
 .lede{font-size:1.15rem}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:600px){.cols{grid-template-columns:1fr}}
 .box{border:1px solid #000;padding:16px}.btn{display:inline-block;border:2px solid #000;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}
 .btn.secondary{background:#fff;color:#000}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:top}
 code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
-img.shot{max-width:100%;height:auto;border:1px solid #000}pre{background:#f2f2f2;border:1px solid #000;padding:14px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+img.shot{max-width:100%;height:auto;border:1px solid #000}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #000}.split>div{padding:14px;min-width:0}.split>div:first-child{border-right:1px solid #000;background:#f2f2f2}.split pre{border:0;padding:0;margin:0;background:transparent;white-space:pre-wrap;word-break:break-word}.split h3{margin-top:0}.split img{max-width:100%;height:auto;border-radius:8px}
+.viewtoggle{display:none;margin:10px 0}.viewtoggle button{border:2px solid #000;background:#fff;padding:8px 16px;font-weight:700;cursor:pointer}.viewtoggle button[aria-pressed="true"]{background:#000;color:#fff}
+@media(max-width:700px){.viewtoggle{display:flex;gap:8px}.split{grid-template-columns:1fr}.split>div:first-child{border-right:0}.split[data-view="code"] .pane-preview{display:none}.split[data-view="preview"] .pane-code{display:none}}pre{max-width:100%;background:#f2f2f2;border:1px solid #000;padding:14px;overflow-x:auto;font-size:.85rem;line-height:1.45}
 .trust{border-top:1px solid #000;border-bottom:1px solid #000;padding:10px 0;font-weight:700}
 </style>
 </head>
@@ -48,29 +51,56 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}pre{background:#f2f2f2
 Your browser does not support embedded video. <a href="keepsake-demo.mp4">Download the demo (MP4, 43 seconds)</a>.
 </video></p>
 <p class="small">43-second demo of the real extension, recorded in a test profile. Captions burned in; no sound needed.</p>
-<p><img class="shot" src="screenshot-1-auto-backup.png" width="1280" height="800" alt="Keepsake popup showing sync status and a folder of backed-up Gemini conversations"></p>
+<p><img class="shot" src="keepsake-sidebar-gemini.png" width="1600" height="947" alt="Gemini open in Chrome with the Keepsake sidebar beside it, showing folder, account, and plan setup"></p>
+<p class="small">Keepsake lives in Chrome's sidebar next to Gemini — so you can see exactly which account you are backing up. Account details blurred in this screenshot.</p>
 <h2>What you actually get</h2>
-<p>Files like this, in your folder, readable in any text editor or Obsidian vault — no proprietary database, nothing to export later:</p>
-<pre>2026-12-10 Trip planning for Kyoto (a1b2c3d4e5f6).md
-2026-12-09 Cover letter draft (…).md
-_attachments/2026-12-10-trip-planning-…-image.png</pre>
-<pre>---
+<p>Files like this, in your folder, readable in any text editor or Obsidian vault — no proprietary database, nothing to export later. This example is from a real test account: 3 conversations synced, 4 generated images downloaded into <code>_attachments/</code>.</p>
+<pre>Gemini chats/
+├── 2026-12-11 Generate an image of a blue corn taco with crispy cheese ed… (20759fabdfac0bc2).md
+├── 2026-12-11 Say hello in one word (03b09f193a8c9744).md
+├── 2026-12-11 …one more conversation….md
+└── _attachments/
+    ├── watermarked_img_4988079294335931830-dd15ebea.jpg
+    ├── watermarked_img_2095753207327326569-ebcdc276.jpg
+    ├── watermarked_img_1349699325903959735-ce6382a8.jpg
+    └── watermarked_img_13191231303996163995-55dec7bc.jpg</pre>
+<p>One conversation, as saved — Markdown on the left, rendered preview on the right:</p>
+<div class="viewtoggle" role="group" aria-label="Markdown view">
+<button type="button" data-setview="code" aria-pressed="true">Code</button>
+<button type="button" data-setview="preview" aria-pressed="false">Preview</button>
+</div>
+<div class="split" id="md-split" data-view="code">
+<div class="pane-code"><h3>Markdown</h3><pre>---
 platform: gemini
-title: Trip planning for Kyoto
-created_at: 2026-12-10T18:04:00Z
+conversation_id: 20759fabdfac0bc2
+title: Generate an image of a blue corn taco with crispy cheese edges
+url: https://gemini.google.com/app/20759fabdfac0bc2
+created_at: 2026-12-11T18:29:00Z
+updated_at: 2026-12-11T18:29:00Z
 ---
 
-# Trip planning for Kyoto
+# Generate an image of a blue corn taco with crispy cheese edges
 
-## Turn · 2026-12-10 10:04:00
+## Turn · 2026-12-11 10:29:00
 
 **User**
 
-Three days in Kyoto in April — where should we stay?
+Generate an image of a blue corn taco with crispy cheese edges.
 
 **Assistant**
 
-…</pre>
+![Generated image](_attachments/watermarked_img_4988079294335931830-dd15ebea.jpg)</pre></div>
+<div class="pane-preview"><h3>Preview</h3>
+<p><strong>Generate an image of a blue corn taco with crispy cheese edges</strong></p>
+<p><strong>User</strong><br>Generate an image of a blue corn taco with crispy cheese edges.</p>
+<p><strong>Assistant</strong></p>
+<p><img src="taco-attachment-example.jpg" width="900" height="600" alt="Generated image of a blue corn taco with crispy cheese edges, saved in the attachments folder"></p>
+<p class="small">The image lives in <code>_attachments/</code> beside the Markdown and is linked locally — it still renders years later, with no Google URL to expire.</p>
+</div>
+</div>
+<script>
+(function(){var s=document.getElementById('md-split');if(!s)return;var btns=document.querySelectorAll('[data-setview]');btns.forEach(function(b){b.addEventListener('click',function(){s.dataset.view=b.dataset.setview;btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});})();
+</script>
 <p><img class="shot" src="screenshot-2-markdown-folder.png" width="1280" height="800" alt="A folder of Markdown files, one per Gemini conversation, with an attachments folder"></p>
 
 <h2>Automatic. Yours. Complete.</h2>
