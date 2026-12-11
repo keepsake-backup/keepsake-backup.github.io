@@ -17,10 +17,10 @@ extension package only. The extension source code is not published here.
 
 ## Current package
 
-- Version: 0.3.2
+- Version: 0.4.0
 - Packaged: 2026-12-11
 - File: `keepsake.zip`
-- SHA256: `32b50a37fa7ad90c6c023f4f7589daacf2109d29352bb4fa428abc088dec7453`
+- SHA256: `6da3424843c131b2168ccb5d4eb43a8a9c07af6302cb97725f92f3063dfbb03b`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
@@ -33,7 +33,10 @@ shasum -a 256 -c keepsake.zip.sha256
 ```
 
 Free manual sync of the last 7 days; a $29 founding one-time lifetime license (regular $39) adds
-scheduled auto-sync, full-history backfill, and attachment downloads.
+scheduled auto-sync of every configured account, full-history backfill, and attachment downloads.
+Project/notebook/Gem chats archive into `projects/<Name> (<id>)/` folders with `_project.md`
+bundles (new in 0.4.0, endpoints not yet live-proven — see the FAQ), and notes you write below
+the divider in a conversation file survive resyncs.
 No account, no server, no telemetry.
 
 Keepsake follows a "file over app" approach: one plain-text Markdown
