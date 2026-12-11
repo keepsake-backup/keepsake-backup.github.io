@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — Keepsake</title>
+<meta name="description" content="Keepsake FAQ: folder permission lapses, signed-out Gemini sessions, license key problems, auto-sync while Chrome is open, ZIP fallback, attachments, resumed chats, Google API changes, and crypto refunds.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
+a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
+.lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<strong><a href="index.html">Keepsake</a></strong>
+<nav aria-label="Site">
+<a href="backup-gemini-chat-history.html">Backup guide</a>
+<a href="gemini-chats-in-obsidian.html">Obsidian</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+<main>
+<h1>Frequently asked questions</h1>
+<p class="lede">The things that actually come up, answered plainly. For the short version of what Keepsake is, see the <a href="index.html">home page</a>; for what it does with your data, see the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>How do I install Keepsake? Why is it not in the Chrome Web Store?</h2>
+<p>Keepsake is distributed directly as a ZIP: the free version downloads from this site, and the paid version is the same ZIP plus a license key delivered through Getly. To install, unzip it somewhere permanent, open your extensions page (<code>chrome://extensions</code>, <code>edge://extensions</code>, <code>brave://extensions</code>, or Arc's extensions page), turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the unzipped folder. Skipping the store keeps Keepsake free of store accounts and gatekeepers; the trade-off is a few extra install steps and manual updates (replace the folder, click reload). Chrome may occasionally nag about developer-mode extensions — that is standard for any Load-unpacked install, not a warning about Keepsake.</p>
+
+<h2>Chrome keeps asking me to re-confirm folder permission. Is something broken?</h2>
+<p>No — that is Chrome, not Keepsake. Chrome grants extensions access to a folder for a limited time and may ask you to re-confirm it. When that happens, open the Keepsake popup and grant permission again; anything captured in the meantime is waiting inside the extension and will be written to your folder once permission is back. Opening the popup never downloads anything by itself, so there is no surprise ZIP.</p>
+
+<h2>Sync says I am signed out, but I use Gemini every day.</h2>
+<p>Keepsake uses your signed-in Gemini session in the same Chrome profile the extension is installed in. If you use Gemini in a different profile, a different browser, or you have been signed out (password change, cookie cleanup, a second account taking over the session), Keepsake cannot see your chats. Open Gemini in this Chrome profile, sign in with the account whose chats you want to back up, then run Sync again.</p>
+
+<h2>My license key will not paste, or Keepsake says it is invalid.</h2>
+<p>A few things to check, in order:</p>
+<ul>
+<li>Paste the whole key, with nothing before or after it. Extra spaces or a line break copied from an email or checkout page are the usual culprit; Keepsake trims surrounding whitespace, but a key broken across lines in the middle will fail.</li>
+<li>Make sure you copied the key itself, not an order number or transaction ID from the checkout.</li>
+<li>Keys are verified offline, so there is no activation server to be down and no internet connection needed. If a complete, unbroken key still fails, contact support (below) with the checkout receipt — not the key in a public place.</li>
+</ul>
+<p>Removing a key returns the install to the free plan and deletes nothing you saved. The same key can be pasted again later, including on a reinstall.</p>
+
+<h2>Does auto-sync run when Chrome is closed?</h2>
+<p>No. Auto-sync (paid plan) runs on its schedule — every 15 minutes, hourly, every 6 hours, or daily — only while Chrome is open. That is a Chrome extension limitation, and it is also why the incremental design matters: each run only fetches new or updated conversations since the last one, so the first run after Chrome reopens catches up cheaply. If folder permission has lapsed in the meantime, the capture waits in the extension (the toolbar icon shows a <strong>!</strong>) until you open the popup and re-grant it.</p>
+
+<h2>I never chose a folder. Where did my sync go?</h2>
+<p>Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Choose a folder to save into it, or click <strong>Download ZIP instead</strong> to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed.</p>
+
+<h2>What happens to attachments and generated images?</h2>
+<p>On the free plan, attachments are linked to their original Google URL in the Markdown. Those links can expire, so free-plan archives are best for the text. On the paid plan, attachments and generated media are downloaded into an <code>_attachments/</code> subfolder and linked locally (images inline), so the archive is self-contained. If a file cannot be downloaded, the Markdown falls back to the original Google URL and a later sync retries. Upgrading refetches conversations first saved on the free plan so their attachments download too.</p>
+
+<h2>I resumed an old conversation. Will the backup notice?</h2>
+<p>Yes. A resumed conversation moves up Gemini's list with a new updated time, and Keepsake's <em>Since last sync</em> range includes a one-day safety overlap, so it is refetched and its file rewritten with the new turns. Unchanged conversations are skipped, so running Sync again is cheap and safe to repeat.</p>
+
+<h2>What if Google changes its API and Keepsake breaks?</h2>
+<p>Honestly: it can happen. Keepsake reads your chats through Gemini's internal web API — the same one the Gemini website uses — and Google can change it at any time, without notice. There is no official export API to build on instead. What that means in practice:</p>
+<ul>
+<li>Everything already saved stays saved. Your Markdown files are plain text in your folder; no breakage can take them away.</li>
+<li>A breakage window costs recency, not history: chats from before the break are already archived, and chats during the window can be fetched once sync works again, as long as they still exist in your Gemini account.</li>
+<li>Keepsake is built to fail loudly — a badge, a waiting capture, a visible error — rather than silently write garbage or pretend it synced.</li>
+</ul>
+<p>We will not promise permanence we cannot control. The promise is the files, which survive any breakage.</p>
+
+<h2>Why is the paid plan sold for crypto? What about refunds?</h2>
+<p>The paid plan is a one-time $29 lifetime license. Crypto checkout is what makes that shape possible with no account, no card on file, no subscription, and no license server: you pay once, you get a signed key, Keepsake verifies it offline on your computer. The trade-off is real — crypto payments cannot be charged back, and refunds are not automatic.</p>
+<p>So, plainly: try the free plan first and make sure Keepsake works with your account and your folder before paying. If you pay and Keepsake does not work for you — for example a key that will not verify, or a breakage on Google's side that is not fixed — contact support within 14 days of purchase with your checkout receipt and we will refund you. Refunds are sent back in crypto to the wallet you paid from. A delivered key cannot be switched off remotely, so a refund trusts you to remove the key (popup, Plan, Remove key); your archive stays untouched either way.</p>
+
+<h2>Is Keepsake affiliated with Google?</h2>
+<p>No. Keepsake is an independent tool that backs up your own Gemini chats, at your direction, through your own signed-in session. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC, used here only to describe what Keepsake works with.</p>
+
+<h2>How do I get support?</h2>
+<p>Contact support at slippery@muse.ai. Include what you clicked, what the popup said, and whether you are on the free or paid plan. Never post your license key publicly.</p>
+
+<p>Related: <a href="backup-gemini-chat-history.html">How to back up your Gemini chat history</a> · <a href="gemini-chats-in-obsidian.html">Gemini chats in Obsidian</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a></p>
+</main>
+<footer>
+<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
+<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.</p>
+</footer>
+</div>
+</body>
+</html>

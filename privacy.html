@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Keepsake</title>
+<meta name="description" content="Keepsake privacy policy: your Gemini chats are read through your signed-in session and written only to a folder on your computer. No accounts, no server, no telemetry, offline license verification.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
+a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
+.lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<strong><a href="index.html">Keepsake</a></strong>
+<nav aria-label="Site">
+<a href="backup-gemini-chat-history.html">Backup guide</a>
+<a href="gemini-chats-in-obsidian.html">Obsidian</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+<main>
+<h1>Privacy policy</h1>
+<p class="lede">Short version: Keepsake runs entirely on your computer. Your chats are never uploaded to us, because there is no "us" server to upload them to.</p>
+
+<h2>What Keepsake accesses</h2>
+<p>Keepsake is a Chrome extension. When you run a sync — manually, or on the auto-sync schedule you set on the paid plan — it reads your Gemini conversations through your existing signed-in Gemini session in your browser, using the same internal web API the Gemini website itself uses. It can only see what your signed-in account can see, and only while you are signed in. If you are signed out, sync cannot run.</p>
+
+<h2>Where your data goes</h2>
+<p>Conversations are written as Markdown files to the folder you choose on your computer, or, if you explicitly click the ZIP option, downloaded as a ZIP file. Keepsake never starts a download on its own. Nothing about your chats — not the content, not titles, not counts — is sent to the developer or to any third party. If you choose a folder inside a sync service such as Dropbox or iCloud Drive, that service will sync the files under its own terms; that is your choice of folder, not something Keepsake does.</p>
+
+<h2>Attachments</h2>
+<p>On the paid plan, attachments and generated media in your conversations are downloaded from Google's hosts (the same hosts that serve them to the Gemini website) into an <code>_attachments/</code> subfolder of your chosen folder, and linked locally from the Markdown. On the free plan, attachments are not downloaded; the Markdown links to the original Google URL instead. Attachment downloads go from Google's servers to your computer. They do not pass through any server of ours.</p>
+
+<h2>No accounts, no telemetry, no tracking</h2>
+<ul>
+<li>No account is created, on either plan.</li>
+<li>There is no Keepsake server. The extension does not phone home.</li>
+<li>No analytics, telemetry, crash reporting, or usage tracking is collected by the extension.</li>
+<li>This website is plain static HTML with no trackers, no analytics scripts, and no external fonts or CDNs.</li>
+</ul>
+
+<h2>License keys</h2>
+<p>The paid plan is unlocked by a license key: a signed code that Keepsake verifies offline, on your computer, using a public key built into the extension. Verifying a key makes no network request and sends nothing anywhere. Removing the key returns the install to the free plan.</p>
+<p>Licenses are sold for crypto through a third-party storefront checkout. That storefront processes the payment under its own privacy policy; Keepsake does not receive your payment details, and no Keepsake account is created by buying.</p>
+
+<h2>What is stored locally</h2>
+<p>To work, the extension stores settings and bookkeeping in Chrome's local extension storage on your computer: your chosen folder handle, sync range and schedule, your license key if you entered one, and a record of which conversations have already been saved (so later syncs can skip unchanged ones). This data stays on your machine. Uninstalling the extension removes its local storage; the Markdown files in your folder remain yours and are not deleted.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the updated version will be posted on this page. The design constraint will not change: no server, no telemetry, your files on your machine.</p>
+<p>Questions about privacy: contact support at slippery@muse.ai.</p>
+<p>See also the <a href="faq.html">FAQ</a> and <a href="index.html">how Keepsake works</a>.</p>
+</main>
+<footer>
+<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
+<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Chats in Obsidian — Keepsake</title>
+<meta name="description" content="Keep your Gemini conversations in your Obsidian vault as plain Markdown: point Keepsake at a vault folder, auto-sync new and updated chats, and keep attachments local in _attachments/.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
+a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
+.lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}pre{background:#f2f2f2;padding:16px;overflow-x:auto}
+.btn{display:inline-block;border:2px solid #000;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}.btn.secondary{background:#fff;color:#000}
+footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<strong><a href="index.html">Keepsake</a></strong>
+<nav aria-label="Site">
+<a href="backup-gemini-chat-history.html">Backup guide</a>
+<a href="gemini-chats-in-obsidian.html">Obsidian</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+<main>
+<h1>Gemini chats in Obsidian</h1>
+<p class="lede">If your notes live in Obsidian, your AI chats probably should too — searchable next to everything else, in the same plain-Markdown system, under your control. Keepsake writes each Gemini conversation as a <code>.md</code> file into a folder you choose. Choose a folder inside your vault, and your Gemini history becomes part of the vault, kept current automatically.</p>
+
+<h2>The workflow</h2>
+<ol>
+<li>Create a folder in your vault for the archive — something like <code>AI Chats/Gemini</code>. Keeping it in its own folder keeps generated files separate from notes you write by hand, and makes it easy to exclude from anything you do not want them in.</li>
+<li>Download the free ZIP and Load-unpacked it in Chrome, Edge, Brave, or Arc (Developer mode on the extensions page), sign in to Gemini in that profile, click the Keepsake icon, and choose that vault folder. The free plan syncs the last 7 days manually, so you can see exactly what the files look like in Obsidian before paying.</li>
+<li>On the paid plan ($29 one-time lifetime license), choose <em>Full sync once, then since last sync</em> to backfill your whole history, and set auto-sync to hourly. From then on, new conversations appear in the vault on their own, and resumed old conversations are refetched and updated in place.</li>
+</ol>
+<p>That is the whole integration. There is no plugin to configure and no sync service in the middle: Keepsake writes files, Obsidian reads files, and whatever you already use to sync your vault (Obsidian Sync, iCloud, Dropbox, git) carries the archive along like any other note.</p>
+
+<h2>What the files look like</h2>
+<p>One file per conversation, with stable filenames, the conversation title up front, and turns in readable Markdown with local-time headings — shaped to sit comfortably beside a Google Takeout archive if you keep one (see <a href="google-takeout-gemini-export.html">Takeout, explained</a>). Because the files are plain Markdown, everything you already do works: Obsidian search, backlinks from your own notes into a chat, grep from the terminal, feeding the folder to your own scripts or local tools.</p>
+<pre>AI Chats/Gemini/
+  2026-…-conversation-title.md
+  2026-…-another-conversation.md
+  _attachments/
+    image-from-a-chat.png</pre>
+<p>On the paid plan, attachments and generated media are downloaded into <code>_attachments/</code> and linked locally (images inline), so a chat that produced an image still shows it in Obsidian years later, with no dependence on a Google URL. On the free plan, attachments are remote links, which can expire — fine for trying the workflow, not for an archive. Details in the <a href="faq.html">FAQ</a>.</p>
+
+<h2>Practical notes</h2>
+<ul>
+<li><strong>Volume:</strong> a full-history backfill can mean hundreds or thousands of files. That is normal for a vault, but the dedicated folder matters — it keeps your file explorer and graph view usable, and lets you scope searches.</li>
+<li><strong>Updates rewrite the file:</strong> when a conversation gains new turns, its file is rewritten. If you annotate chats, annotate in a separate note that links to the chat, rather than editing the chat file itself.</li>
+<li><strong>Folder permission:</strong> Chrome may occasionally ask you to re-confirm access to the folder. Captures that could not be written wait inside the extension until you re-grant it; nothing is lost and nothing downloads itself. See the <a href="faq.html">FAQ</a>.</li>
+<li><strong>Privacy:</strong> no account, no server, no telemetry. Keepsake reads through your signed-in Gemini session and writes only to your folder. The <a href="privacy.html">privacy policy</a> is short because there is little to disclose.</li>
+</ul>
+
+<h2>Why not a multi-service archive tool?</h2>
+<p>Tools that archive ChatGPT, Claude, and Gemini together, with their own search and desktop apps, are a reasonable choice if you need all three in one system. Keepsake is deliberately narrower: Gemini only, one folder, set-and-forget. If your vault is the system and you just want Gemini chats to land in it without thinking about it, narrow is the feature. The broader comparison is in <a href="backup-gemini-chat-history.html">How to back up your Gemini chat history</a> and <a href="export-gemini-chats-to-markdown.html">Export Gemini chats to Markdown</a>.</p>
+<p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" href="#">Get a lifetime license — $29</a></p><p class="small">Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.</p>
+<p class="small">Free manual 7-day sync first; the license unlocks auto-sync, full-history backfill, and attachment downloads, verified offline. One honest caveat, as everywhere on this site: Keepsake uses Gemini's internal web API, which Google can change. The files already in your vault are yours regardless.</p>
+</main>
+<footer>
+<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
+<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC. Obsidian is a trademark of its respective owner; Keepsake is not affiliated with Obsidian either.</p>
+</footer>
+</div>
+</body>
+</html>

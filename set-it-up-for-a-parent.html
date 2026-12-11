@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set It Up for a Parent — Keepsake</title>
+<meta name="description" content="Install Keepsake for a family member who uses Gemini every day: a one-time setup so their chats back up automatically to a Markdown folder, with almost nothing for them to maintain.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
+a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
+.lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}.box{border:1px solid #000;padding:16px}
+.btn{display:inline-block;border:2px solid #000;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}.btn.secondary{background:#fff;color:#000}
+footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<strong><a href="index.html">Keepsake</a></strong>
+<nav aria-label="Site">
+<a href="backup-gemini-chat-history.html">Backup guide</a>
+<a href="gemini-chats-in-obsidian.html">Obsidian</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+<main>
+<h1>Set it up for a parent</h1>
+<p class="lede">Plenty of people use Gemini every day — for recipes, letters, research, planning, questions they would never think to save — and would never export any of it by hand. If that is someone in your family, Keepsake is built so you can set it up once, on their computer, and then neither of you has to think about it again.</p>
+
+<h2>Why this works for someone non-technical</h2>
+<ul>
+<li><strong>Nothing to remember.</strong> On the paid plan, auto-sync runs on a schedule while Chrome is open. There is no export step, no button they need to press, no routine to teach.</li>
+<li><strong>Nothing to log into.</strong> No Keepsake account, no password, no server. It uses the Gemini session they are already signed in to, and writes plain Markdown files to a folder on their computer.</li>
+<li><strong>Failures wait politely.</strong> If Chrome asks to re-confirm folder permission, captures wait inside the extension with a <strong>!</strong> on the toolbar icon instead of erroring, downloading things, or losing chats. Opening the popup and re-granting permission — something you can talk them through, or do on your next visit — writes everything waiting.</li>
+<li><strong>The archive is just files.</strong> If anything ever goes wrong with the extension, the chats already saved are readable Markdown in a normal folder. Nothing is locked in a database or held hostage by a subscription.</li>
+</ul>
+
+<h2>The one-time setup (about ten minutes, mostly waiting)</h2>
+<ol>
+<li><strong>On their computer, in their Chrome profile:</strong> install Keepsake and pin it to the toolbar so it is visible. Make sure Gemini is signed in with their account in that profile.</li>
+<li><strong>Choose the folder together.</strong> Somewhere that is already backed up is ideal — a folder in Dropbox or iCloud Drive, or Documents if that is what they have. Name it something obvious, like <code>Gemini chats</code>. Show them where it is; being able to open the folder and see their conversations as files is the moment it clicks.</li>
+<li><strong>Run the free sync first.</strong> Click <strong>Sync</strong> and let the last 7 days land in the folder. Open one file together so they see it is just their chat, as text.</li>
+<li><strong>Add the license.</strong> The paid plan is a one-time $29 lifetime license, sold for crypto, verified offline — no account in their name, nothing renewing, no card on file. Paste the key in the popup's Plan section yourself; they never need to handle it.</li>
+<li><strong>Backfill and automate.</strong> Choose <em>Full sync once, then since last sync</em> and click Sync. With a long history this first run can take a while — start it, let it run, check back. Then set auto-sync to <em>Every hour</em>. After the full sync completes cleanly, the range switches itself to incremental, and hourly runs only fetch what is new.</li>
+<li><strong>Leave a note.</strong> One line is enough: "Your Gemini chats back themselves up to the <code>Gemini chats</code> folder. If the Keepsake icon ever shows a <strong>!</strong>, click it and allow folder access — or just call me." Put the <a href="faq.html">FAQ</a> link with it.</li>
+</ol>
+<p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" href="#">Get a lifetime license — $29</a></p><p class="small">Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.</p>
+
+<h2>What to tell them (and what not to promise)</h2>
+<div class="box">
+<p>"Everything you ask Gemini gets saved as a file in this folder, automatically. If anything ever happens to your account, your conversations are still here. You do not need to do anything."</p>
+</div>
+<p>That is accurate. What not to promise: that it will work forever untouched. Keepsake reads chats through Gemini's internal web API, which Google can change; if that happens, sync pauses (visibly, not silently) until it is fixed, and everything already saved stays saved. Auto-sync also only runs while Chrome is open, so a computer that stays off for a month catches up when Chrome next runs, as long as the chats are still in the account. The <a href="faq.html">FAQ</a> covers the realistic hiccups — folder permission, signed-out sessions, the waiting-capture badge — in language you can forward as-is.</p>
+
+<h2>A note on privacy, since it is their chats</h2>
+<p>Keepsake has no server and collects no telemetry; chats go from their signed-in Gemini session to their folder and nowhere else. You setting it up does not give you access to their archive — unless the folder you chose is one they share with you, which is a family decision, not a product feature. Details in the <a href="privacy.html">privacy policy</a>.</p>
+<p>Doing this for yourself instead? Start with <a href="backup-gemini-chat-history.html">How to back up your Gemini chat history</a>. Keeping notes in Obsidian? <a href="gemini-chats-in-obsidian.html">Gemini chats in Obsidian</a>.</p>
+</main>
+<footer>
+<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
+<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Back Up Your Gemini Chat History — Keepsake</title>
+<meta name="description" content="Google offers no real Gemini chat backup: Takeout is a manual snapshot and one-click exporters save one chat at a time. How to keep a complete, automatic, local Markdown backup of your Gemini history.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
+a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
+.lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:top}
+.btn{display:inline-block;border:2px solid #000;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}.btn.secondary{background:#fff;color:#000}
+footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<strong><a href="index.html">Keepsake</a></strong>
+<nav aria-label="Site">
+<a href="backup-gemini-chat-history.html">Backup guide</a>
+<a href="gemini-chats-in-obsidian.html">Obsidian</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+<main>
+<h1>How to back up your Gemini chat history</h1>
+<p class="lede">If you have months or years of Gemini conversations, you have probably noticed the uncomfortable part: there is no real backup. Your history lives in your Google account, on Google's terms, and the ways to get it out were not designed to keep a copy current. This page walks through the options honestly — including the ones that are not Keepsake.</p>
+
+<h2>Why a backup, at all?</h2>
+<p>Chat history quietly becomes a work archive: drafts, research threads, code you iterated on, decisions you reasoned through. It can disappear or become unreachable in ordinary ways — an account problem, an accidental deletion, a workspace change, a retention policy you did not know about. A local copy in plain files is insurance that does not depend on any of that. It is also searchable with tools you already have, and it can sit next to the rest of your notes.</p>
+
+<h2>Option 1: Google Takeout</h2>
+<p>Takeout is Google's data-export service: you request an archive, wait, and download a bundle. For Gemini activity it is a snapshot of the moment you asked — useful as a one-time dump, not as a backup. Nothing keeps it current; next month's chats require another manual request, another wait, another bundle to file away and reconcile with the last one. The format is also oriented toward records of activity rather than a readable folder of conversations. We go into detail in <a href="google-takeout-gemini-export.html">Google Takeout Gemini export, explained</a>.</p>
+<p>Verdict: fine as an occasional snapshot. Not a backup routine anyone will actually keep up.</p>
+
+<h2>Option 2: One-click chat exporters</h2>
+<p>Browser extensions that export the conversation you are looking at — to Markdown, PDF, or a shareable page — are good at their job: saving or sharing one chat. They are the wrong shape for history backup. Backing up hundreds of conversations means opening and exporting each one, and keeping the archive current means remembering to do it for every new chat, forever. A backup that depends on remembering is not a backup. If one-chat export is what you need, see <a href="export-gemini-chats-to-markdown.html">Export Gemini chats to Markdown</a> for how the formats compare.</p>
+
+<h2>Option 3: Copy and paste, or screenshots</h2>
+<p>Works for one paragraph. Does not scale, loses structure, and attachments become a separate scavenger hunt. Mentioned only so the list is complete.</p>
+
+<h2>Option 4: Automatic backup to a folder you own</h2>
+<p>This is what <a href="index.html">Keepsake</a> does, and it is the only shape that solves the actual problem:</p>
+<ul>
+<li><strong>Complete once:</strong> backfill your full history — every conversation still in your account — as one Markdown file per conversation.</li>
+<li><strong>Current without you:</strong> scheduled auto-sync fetches only new or updated conversations, including old chats you resume later.</li>
+<li><strong>Yours:</strong> plain <code>.md</code> files in a folder you choose (Dropbox, iCloud Drive, Documents, an Obsidian vault). No account, no server, no telemetry; your chats never leave your machine.</li>
+<li><strong>Attachments included</strong> on the paid plan, downloaded into an <code>_attachments/</code> folder and linked locally, so the archive does not depend on Google URLs that can expire.</li>
+</ul>
+<table>
+<tr><th></th><th>Takeout</th><th>One-click exporter</th><th>Keepsake</th></tr>
+<tr><td>Whole history</td><td>Snapshot, by hand</td><td>One chat at a time</td><td>Full backfill (paid)</td></tr>
+<tr><td>Stays current</td><td>No</td><td>Only if you remember</td><td>Auto-sync while Chrome is open (paid)</td></tr>
+<tr><td>Format</td><td>Activity records</td><td>Per-chat file</td><td>Markdown folder, one file per chat</td></tr>
+<tr><td>Attachments</td><td>Varies</td><td>Varies</td><td>Downloaded locally (paid)</td></tr>
+</table>
+
+<h2>Setting it up</h2>
+<ol>
+<li>Download the free ZIP, unzip it somewhere permanent, then in Chrome, Edge, Brave, or Arc turn on Developer mode on the extensions page and click <strong>Load unpacked</strong>. Pin Keepsake to the toolbar. The free plan syncs manually, covering the last 7 days — enough to see your real chats land in your folder before paying anything.</li>
+<li>Sign in to Gemini in that Chrome profile, click the Keepsake icon, choose your archive folder, and click <strong>Sync</strong>.</li>
+<li>For the full backup, get the $29 one-time lifetime license, paste the key in the popup, choose <em>Full sync once, then since last sync</em>, and set auto-sync to hourly. The first run can take a while if you have thousands of chats; after that, runs only fetch what changed.</li>
+</ol>
+<p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" href="#">Get a lifetime license — $29</a></p><p class="small">Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.</p>
+<p>Keeping your notes in Obsidian? The archive folder can live inside your vault: <a href="gemini-chats-in-obsidian.html">Gemini chats in Obsidian</a>. Setting this up for a family member instead? <a href="set-it-up-for-a-parent.html">Set it up for a parent</a>.</p>
+
+<h2>The honest caveat</h2>
+<p>Keepsake reads your chats through Gemini's internal web API, which Google can change at any time. No tool in this category can promise permanence, and you should be suspicious of one that does. What a local archive does guarantee is the other direction: everything already backed up stays backed up, as plain files you can read without Keepsake, without Chrome, and without your Google account. A breakage costs recency, not history. See the <a href="faq.html">FAQ</a> for what happens when things go sideways, and the <a href="privacy.html">privacy policy</a> for exactly what the extension touches.</p>
+</main>
+<footer>
+<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
+<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.</p>
+</footer>
+</div>
+</body>
+</html>

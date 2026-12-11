@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Gemini Chats to Markdown — Keepsake</title>
+<meta name="description" content="Ways to export Gemini chats to Markdown: one-click single-chat exporters vs. exporting your whole history to a local Markdown folder that stays current automatically with Keepsake.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;background:#fff;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
+a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
+.lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:top}
+.btn{display:inline-block;border:2px solid #000;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}.btn.secondary{background:#fff;color:#000}
+footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<strong><a href="index.html">Keepsake</a></strong>
+<nav aria-label="Site">
+<a href="backup-gemini-chat-history.html">Backup guide</a>
+<a href="gemini-chats-in-obsidian.html">Obsidian</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+<main>
+<h1>Export Gemini chats to Markdown</h1>
+<p class="lede">"Export to Markdown" can mean two different jobs, and picking the right tool depends on which one you have: saving the one conversation in front of you, or getting your whole Gemini history into Markdown files you own. This page covers both.</p>
+
+<h2>Job 1: Export the chat you are looking at</h2>
+<p>If you want to share a conversation, paste it into a document, or archive one important thread, a one-click exporter extension is the right shape: open the chat, click, get a <code>.md</code> file (or PDF, or a shareable page). Keepsake is not built for this and will not pretend otherwise — it has no share links and no per-chat export button, because its job is the other one.</p>
+
+<h2>Job 2: Export your whole history, and keep it exported</h2>
+<p>If what you actually want is "all of my Gemini chats, as Markdown, on my computer, and still true next month," one-click export breaks down: hundreds of chats to open one by one, and every new conversation needs remembering. That is the job <a href="index.html">Keepsake</a> does:</p>
+<ul>
+<li>Every conversation becomes one Markdown file in a folder you choose — Dropbox, iCloud Drive, Documents, or inside an <a href="gemini-chats-in-obsidian.html">Obsidian vault</a>.</li>
+<li>Free plan: manual sync covering the last 7 days, attachments linked to their Google URLs. Enough to verify the format on your real chats.</li>
+<li>Paid plan ($29 one-time lifetime license): full-history backfill, scheduled auto-sync while Chrome is open, and attachments downloaded into <code>_attachments/</code> and linked locally.</li>
+<li>Later syncs only fetch new or updated conversations — including old chats you resume — so the folder stays current without re-exporting everything.</li>
+<li>No account, no server, no telemetry. Your chats are read through your signed-in Gemini session and written only to your folder. License keys verify offline.</li>
+</ul>
+<table>
+<tr><th></th><th>One-click exporter</th><th>Keepsake</th></tr>
+<tr><td>Unit of export</td><td>The open conversation</td><td>Your whole history, then incremental</td></tr>
+<tr><td>Keeping it current</td><td>You remember, every time</td><td>Auto-sync on a schedule (paid)</td></tr>
+<tr><td>Best for</td><td>Sharing, one-off saves</td><td>Backup, searchable archive, notes system</td></tr>
+<tr><td>Output</td><td>Single file per click</td><td>Markdown folder, one file per chat</td></tr>
+</table>
+
+<h2>What the Markdown looks like</h2>
+<p>Plain, readable Markdown: the conversation title up front, your turns and Gemini's turns as headed sections with local times, code blocks and lists preserved as Markdown rather than flattened text, and stable filenames so re-syncs update the same file instead of piling up copies. The convention is shaped to sit beside a Google Takeout archive if you keep one — see <a href="google-takeout-gemini-export.html">Google Takeout Gemini export, explained</a>. Because it is just text files, the archive is greppable, diffable, and readable with no special software, including if Keepsake itself goes away.</p>
+
+<h2>Getting started</h2>
+<ol>
+<li>Download the free ZIP, unzip it somewhere permanent, then in Chrome, Edge, Brave, or Arc turn on Developer mode on the extensions page and click <strong>Load unpacked</strong>. Pin Keepsake to the toolbar.</li>
+<li>Sign in to Gemini in that Chrome profile, click the Keepsake icon, choose your folder, and click <strong>Sync</strong>. The free 7-day sync shows you the format immediately.</li>
+<li>To export everything and stop thinking about it, add the lifetime license, choose <em>Full sync once, then since last sync</em>, and set auto-sync to hourly.</li>
+</ol>
+<p><a class="btn" href="keepsake.zip" download>Download free ZIP</a> <a class="btn secondary" href="#">Get a lifetime license — $29</a></p><p class="small">Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.</p>
+<p class="small">One honest caveat: Keepsake reads chats through Gemini's internal web API, which Google can change at any time. Already-exported files are plain Markdown in your folder and survive any breakage; see the <a href="faq.html">FAQ</a>. For the wider backup picture, read <a href="backup-gemini-chat-history.html">How to back up your Gemini chat history</a>.</p>
+</main>
+<footer>
+<p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
+<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.</p>
+</footer>
+</div>
+</body>
+</html>
