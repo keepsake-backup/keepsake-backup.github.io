@@ -1,8 +1,9 @@
 # Keepsake
 
 Auto-backup your Gemini chats to a Markdown folder on your own computer.
-Grok, ChatGPT, and Claude chats back up the same way, each into
-its own subfolder; Gemini is the default provider.
+Grok, ChatGPT, and Claude chats back up the same way, all inside one
+base folder laid out by a customizable subfolder pattern; Gemini is
+the default provider.
 
 This repository hosts the public Keepsake website and the downloadable
 extension package only. The extension source code is not published here.
@@ -17,10 +18,10 @@ extension package only. The extension source code is not published here.
 
 ## Current package
 
-- Version: 0.4.0
+- Version: 0.5.0
 - Packaged: 2026-12-11
 - File: `keepsake.zip`
-- SHA256: `6da3424843c131b2168ccb5d4eb43a8a9c07af6302cb97725f92f3063dfbb03b`
+- SHA256: `c6a9f8acfc93a36d90b2e4207ab58f7bcfdb9c6a42b1cde5082dbe371ad8b313`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
@@ -36,7 +37,9 @@ Free manual sync of the last 7 days; a $29 founding one-time lifetime license (r
 scheduled auto-sync of every configured account, full-history backfill, and attachment downloads.
 Project/notebook/Gem chats archive into `projects/<Name> (<id>)/` folders with `_project.md`
 bundles (new in 0.4.0, endpoints not yet live-proven — see the FAQ), and notes you write below
-the divider in a conversation file survive resyncs.
+the divider in a conversation file survive resyncs. New in 0.5.0: one base folder with a
+customizable subfolder pattern (`{provider}/{account}/{project}` by default, which keeps the
+previous layout exactly); changing the pattern never moves existing files until they next save.
 No account, no server, no telemetry.
 
 Keepsake follows a "file over app" approach: one plain-text Markdown

@@ -105,11 +105,11 @@ specifically; choose to keep it.
    stays open while you pick a folder (the popup closes when
    the folder picker opens, which is why setup doesn't live
    there).
-3. In setup, choose your archive folder (create it first if
-   needed), confirm the provider (Gemini by default; the
-   *Provider* picker in the side panel/setup page and the popup
-   also offers Grok, ChatGPT, and Claude, each archiving into
-   its own subfolder) and Google account, optionally activate
+3. In setup, choose one **base folder** for every provider and
+   account (create it first if needed), confirm the provider
+   (Gemini by default; the *Provider* picker in the side
+   panel/setup page and the popup also offers Grok, ChatGPT,
+   and Claude) and Google account, optionally activate
    a license key, and run the first sync from the same page.
    Chrome asks you to confirm read/write access — allow it. You
    only do this once; Keepsake remembers the folder. (Chrome may
@@ -152,6 +152,23 @@ old folder is touched.
 If you sync before choosing a folder, the finished capture waits
 in the popup: choose a folder to save into, or click **Download
 ZIP instead**. Keepsake never starts a download on its own.
+
+**Folder layout:** everything archives inside the one base
+folder, laid out by the **subfolder pattern** in setup step 1.
+The default pattern, `{provider}/{account}/{project}`, keeps
+the original layout: Gemini account 0 in the base folder
+itself, extra Google accounts in `account-N/`, Grok/ChatGPT/
+Claude in `grok/` / `chatgpt/` / `claude/`, and project chats
+in `projects/<name (id)>/` inside their archive (attachments
+in `_attachments/` beside each chat). You can reorder the
+tokens or mix in your own folder names — for example
+`AI chats/{provider}/{account}/{project}` — with a live
+preview of example paths; all three tokens are required so
+archives stay separated. Changing the pattern never moves or
+deletes existing files: each chat moves to the new layout the
+next time it is saved (old copy removed, your notes carried
+over), and a full sync migrates everything at once. ZIP
+exports use the same layout.
 
 ## Upgrading to paid ($29 founding lifetime, regular $39)
 
@@ -202,10 +219,10 @@ Keepsake uses your browser's Gemini session. Sign in at
 profile, then reopen the popup. If you use multiple Google
 accounts, pick the account in the popup's *Account* row (or
 click *Detect signed-in* to see which accounts Keepsake can
-reach). Account 0 is the default account and archives into
-your folder root, as before; every other account archives
-into its own `account-N` subfolder with its own sync history,
-so accounts never mix. Account numbers follow Chrome's
+reach). With the default subfolder pattern, account 0 (the
+default account) archives into your base folder itself and
+every other account into its own `account-N` subfolder, each
+with its own sync history, so accounts never mix. Account numbers follow Chrome's
 sign-in order (the `N` in `gemini.google.com/u/N/`) and can
 change if you sign accounts in or out — after doing so, check
 the selected number still matches the account you mean before
@@ -259,8 +276,8 @@ an updated version (updates are manual — see
 report it to support with what the popup shows.
 
 **I moved or renamed my archive folder.**
-Use **Change** next to *Folder* and pick the folder at its new
-location. Note that changing folders resets Keepsake's memory of
+Use **Change base folder…** in setup and pick the folder at
+its new location. Note that changing folders resets Keepsake's memory of
 what's saved, so the next sync writes a full copy into the
 newly chosen folder.
 
