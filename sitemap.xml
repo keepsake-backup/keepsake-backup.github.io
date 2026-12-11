@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://geodeo42.github.io/keepsake-site/</loc></url>
-  <url><loc>https://geodeo42.github.io/keepsake-site/backup-gemini-chat-history.html</loc></url>
-  <url><loc>https://geodeo42.github.io/keepsake-site/export-gemini-chats-to-markdown.html</loc></url>
-  <url><loc>https://geodeo42.github.io/keepsake-site/gemini-chats-in-obsidian.html</loc></url>
-  <url><loc>https://geodeo42.github.io/keepsake-site/google-takeout-gemini-export.html</loc></url>
-  <url><loc>https://geodeo42.github.io/keepsake-site/set-it-up-for-a-parent.html</loc></url>
-  <url><loc>https://geodeo42.github.io/keepsake-site/faq.html</loc></url>
-  <url><loc>https://geodeo42.github.io/keepsake-site/privacy.html</loc></url>
-  <url><loc>https://geodeo42.github.io/keepsake-site/free-backup-guide.html</loc></url>
+  <url><loc>https://keepsake-backup.github.io/</loc></url>
+  <url><loc>https://keepsake-backup.github.io/backup-gemini-chat-history.html</loc></url>
+  <url><loc>https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html</loc></url>
+  <url><loc>https://keepsake-backup.github.io/gemini-chats-in-obsidian.html</loc></url>
+  <url><loc>https://keepsake-backup.github.io/google-takeout-gemini-export.html</loc></url>
+  <url><loc>https://keepsake-backup.github.io/set-it-up-for-a-parent.html</loc></url>
+  <url><loc>https://keepsake-backup.github.io/faq.html</loc></url>
+  <url><loc>https://keepsake-backup.github.io/privacy.html</loc></url>
+  <url><loc>https://keepsake-backup.github.io/free-backup-guide.html</loc></url>
 </urlset>
