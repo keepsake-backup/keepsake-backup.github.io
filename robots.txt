@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://geodeo42.github.io/keepsake-site/sitemap.xml
+Sitemap: https://keepsake-backup.github.io/sitemap.xml
