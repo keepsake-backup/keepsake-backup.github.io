@@ -8,20 +8,24 @@ account, no gatekeeper, the same file for everyone.
 - **Free:** download `keepsake.zip` from the landing page:
   <https://geodeo42.github.io/keepsake-site/keepsake.zip>
 - **Paid ($29 lifetime):** the same ZIP plus a license key,
-  delivered through the SwapSS storefront after crypto payment:
-  `[SWAPSS_CHECKOUT_URL]`. If you already installed the free
+  delivered through the SwapSS storefront after crypto payment.
+  Checkout is opening soon; until the buy link is live on the
+  [landing page](https://geodeo42.github.io/keepsake-site/), the
+  free version is the way in. If you already installed the free
   version, you do not need to reinstall — just paste the key
   into the popup (see [Upgrading](#upgrading-to-paid-29-lifetime)).
 
 Install is "Load unpacked": unzip somewhere permanent, turn on
 Developer mode in your browser's extensions page, and point the
 browser at the folder. It takes a few minutes and works in
-Chrome, Edge, Brave, and Arc. Updates are manual — download the
-new ZIP, replace the folder's contents, click reload — and each
-release publishes a version number and checksum next to the
-download so you can verify the file you got.
-
-
+Chrome, Edge, Brave, and Arc. Keepsake is built and tested in
+Chrome; the other Chromium browsers support the same APIs and
+should work the same way, but are not tested as thoroughly.
+Updates are manual — download the new ZIP, replace the folder's
+contents, click reload. The landing page shows the current
+version (0.1.2) next to the download, with a
+[SHA-256 checksum](https://geodeo42.github.io/keepsake-site/keepsake.zip.sha256)
+so you can verify the file you got.
 
 ## Before you start
 
@@ -119,13 +123,18 @@ full-history ranges (30 days, 90 days, *All available*, and
 *Full sync once, then since last sync*), and attachment
 downloads into an `_attachments/` subfolder.
 
-1. Click **Upgrade to paid** in the popup's *Plan* section (or
-   open the SwapSS checkout: `[SWAPSS_CHECKOUT_URL]`). Checkout is
-   a one-time $29 payment in crypto; there is no account and no
+1. Click **Upgrade to paid** in the popup's *Plan* section, or
+   use the buy link on the
+   [landing page](https://geodeo42.github.io/keepsake-site/)
+   (checkout opening soon). Checkout is a one-time $29 payment
+   in crypto through SwapSS; there is no account and no
    subscription.
 2. After payment, SwapSS delivers the ZIP and a license key that
-   starts with `KEEP-`. Save the key somewhere safe — it's your
-   only proof of purchase, and it can't be looked up later. If
+   starts with `KEEP-`. Save the key somewhere safe (a password manager is ideal) —
+   with no account and no license server, a lost key can't be
+   looked up for you, and your SwapSS order record is the only
+   proof of purchase. There is no seat limit: the same key
+   works on your other computers and after a reinstall. If
    you already installed the free version, keep that install;
    the key unlocks it in place.
 3. Open the Keepsake popup, paste the full key into the
@@ -206,6 +215,21 @@ Use **Change** next to *Folder* and pick the folder at its new
 location. Note that changing folders resets Keepsake's memory of
 what's saved, so the next sync writes a full copy into the
 newly chosen folder.
+
+## Support and refunds
+
+Support: **slippery@muse.ai** — include what you clicked, what
+the popup said, your browser, the Keepsake version, and your
+SwapSS order ID for key or refund questions. Never post your
+license key publicly.
+
+Refunds: within 14 days of purchase, if Keepsake does not work
+for you, email support with your order ID/receipt and the wallet
+address you want the refund sent to (an address you control, not
+an exchange deposit address). Crypto refunds are manual, not
+automatic; the amount and address are confirmed with you before
+sending. Full policy in the
+[FAQ](https://geodeo42.github.io/keepsake-site/faq.html).
 
 ---
 
