@@ -32,7 +32,7 @@ Verify a download with:
 shasum -a 256 -c keepsake.zip.sha256
 ```
 
-Free manual sync of the last 7 days; a $29 one-time lifetime license adds
+Free manual sync of the last 7 days; a $29 founding one-time lifetime license (regular $39) adds
 scheduled auto-sync, full-history backfill, and attachment downloads.
 No account, no server, no telemetry.
 
