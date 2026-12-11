@@ -94,8 +94,9 @@ specifically; choose to keep it.
 
 1. Make sure you're signed in to
    [Gemini](https://gemini.google.com) in the same browser
-   profile. If you aren't, the popup offers a **Sign in to
-   Gemini** button instead of **Sync**.
+   profile (or to Grok, ChatGPT, or Claude, if you pick one of
+   those providers in step 3). If you aren't, Keepsake offers a
+   sign-in button instead of **Sync**.
 2. Click the Keepsake toolbar icon. In Chrome this opens the
    Keepsake **side panel**; first install also opens the setup
    page in a tab. In Edge, Brave, and Arc — where the side-panel
@@ -105,8 +106,11 @@ specifically; choose to keep it.
    the folder picker opens, which is why setup doesn't live
    there).
 3. In setup, choose your archive folder (create it first if
-   needed), confirm the Google account, optionally activate a
-   license key, and run the first sync from the same page.
+   needed), confirm the provider (Gemini by default; the
+   *Provider* picker in the side panel/setup page and the popup
+   also offers Grok, ChatGPT, and Claude, each archiving into
+   its own subfolder) and Google account, optionally activate
+   a license key, and run the first sync from the same page.
    Chrome asks you to confirm read/write access — allow it. You
    only do this once; Keepsake remembers the folder. (Chrome may
    occasionally ask you to re-confirm later — that's normal, see
@@ -126,15 +130,16 @@ specifically; choose to keep it.
 
 ![One Markdown file per conversation, frontmatter included](../assets/store/screenshot-2-markdown-folder.png)
 
-**Gentle pacing:** Keepsake uses Gemini's unofficial web
-endpoints, so it syncs like a person browsing — spaced requests,
-cool-off breaks between bursts (counted down in the popup), a
-daily cap that spreads huge backfills over days, and scheduled
-syncs only during active hours (7am–11pm) by default. If Gemini
+**Gentle pacing:** Keepsake uses each provider's unofficial web
+endpoints, so it syncs like a person browsing on every
+provider — jittered spaced requests, cool-off breaks between
+bursts (counted down in the UI, naming the provider), a daily
+cap that spreads huge backfills over days, and scheduled syncs
+only during active hours (7am–11pm) by default. If the provider
 ever rate-limits it or shows a captcha / unusual-activity
 challenge, the sync stops immediately, retries nothing, and
-asks you to check Gemini in your browser and resume manually
-later. *Advanced → Go fast* relaxes pacing after a warning; it
+asks you to check that provider in your browser and resume
+manually later. *Advanced → Go fast* relaxes pacing after a warning; it
 is off by default because faster traffic could risk account
 restrictions.
 
@@ -174,7 +179,7 @@ downloads into an `_attachments/` subfolder.
    the key unlocks it in place.
 3. Open the Keepsake popup, paste the full key into the
    *License key* field, and click **Activate**.
-4. The *Plan* section should now read **Paid (lifetime)**. The
+4. The *Plan* section should now read **Paid**. The
    key is verified on your computer — no account, no license
    server, works fully offline.
 5. Recommended next step: set *Range* to **Full sync once, then
