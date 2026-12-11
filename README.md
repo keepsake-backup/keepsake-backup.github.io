@@ -5,8 +5,8 @@ Auto-backup your Gemini chats to a Markdown folder on your own computer.
 This repository hosts the public Keepsake website and the downloadable
 extension package only. The extension source code is not published here.
 
-- Website: https://geodeo42.github.io/keepsake-site/
-- Download: https://geodeo42.github.io/keepsake-site/keepsake.zip
+- Website: https://keepsake-backup.github.io/
+- Download: https://keepsake-backup.github.io/keepsake.zip
 - Install guide: [install-guide.md](install-guide.md)
 - Checksum: [keepsake.zip.sha256](keepsake.zip.sha256)
 - Version manifest: [version.json](version.json) — installed
@@ -35,7 +35,7 @@ scheduled auto-sync, full-history backfill, and attachment downloads.
 No account, no server, no telemetry.
 
 Support: slippery@muse.ai. Refund policy (14 days, manual crypto
-refund) is in the [FAQ](https://geodeo42.github.io/keepsake-site/faq.html).
+refund) is in the [FAQ](https://keepsake-backup.github.io/faq.html).
 
 Keepsake is not affiliated with, endorsed by, or sponsored by Google.
 Gemini is a trademark of Google LLC.
