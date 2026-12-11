@@ -9,13 +9,16 @@ extension package only. The extension source code is not published here.
 - Download: https://geodeo42.github.io/keepsake-site/keepsake.zip
 - Install guide: [install-guide.md](install-guide.md)
 - Checksum: [keepsake.zip.sha256](keepsake.zip.sha256)
+- Version manifest: [version.json](version.json) — installed
+  copies check this static file at most once a day to notice new
+  versions; it is published together with the ZIP it points at.
 
 ## Current package
 
-- Version: 0.1.2
-- Packaged: 2026-12-10
+- Version: 0.2.0
+- Packaged: 2026-12-11
 - File: `keepsake.zip`
-- SHA256: `2bcbfe5bbf7cd80a46740d1406b5918a2d985920c5c8049007e4dcf803bf338e`
+- SHA256: `ca5fd281a0967004fbbf696985116f1619ac6ca69804b212babd66c57903fc9b`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
