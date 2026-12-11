@@ -17,7 +17,7 @@ extension package only. The extension source code is not published here.
 
 ## Current package
 
-- Version: 0.3.1
+- Version: 0.3.2
 - Packaged: 2026-12-11
 - File: `keepsake.zip`
 - SHA256: `32b50a37fa7ad90c6c023f4f7589daacf2109d29352bb4fa428abc088dec7453`
