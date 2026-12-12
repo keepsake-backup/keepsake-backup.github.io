@@ -21,11 +21,11 @@ Honestly? You can get everything that matters without paying us. Official export
 
 - Unzip. Your chats are in `Takeout/My Activity/Gemini Apps/MyActivity.json` (or `.html`), with uploaded/generated files beside it.
 
-- Convert to readable Markdown with our free script: [takeout-to-markdown.py](https://keepsake-backup.github.io/takeout-to-markdown.py) (Python 3, standard library only, runs locally). `python3 takeout-to-markdown.py takeout.zip Keepsake`
+- Convert to readable Markdown with our free script: [takeout-to-markdown.py](https://keepsake-backup.github.io/takeout-to-markdown.py) (Python 3, standard library only, runs locally). `python3 takeout-to-markdown.py takeout.zip Keepsake` It writes into `Keepsake/gemini/account-0/` — the same layout Keepsake itself uses for a first Gemini account.
 
-- Install free Keepsake and point it at the same folder. Click **Sync** regularly — free covers the last 7 days, so a weekly click keeps you current.
+- Install free Keepsake and point it at the same `Keepsake` base folder. Click **Sync** regularly — free covers the last 7 days, so a weekly click keeps you current.
 
-**Honest limits:** Takeout is an activity log, not tidy conversations — grouping is reconstructed from conversation URLs when present, otherwise files are grouped by day. It only includes activity Google saved: chats while Gemini Apps Activity was off, temporary chats, and deleted chats are not there. Attachment files in the bundle are copied to `_attachments/`, but links back to the exact turn are best-effort. It is a snapshot; new chats need free Keepsake syncs or a new Takeout.
+**Honest limits:** Takeout is an activity log, not tidy conversations — grouping is reconstructed from conversation URLs when present, otherwise files are grouped by day. It only includes activity Google saved: chats while Gemini Apps Activity was off, temporary chats, and deleted chats are not there. Attachment files in the bundle are copied to `gemini/account-0/_attachments/`, but links back to the exact turn are best-effort. It is a snapshot; new chats need free Keepsake syncs or a new Takeout.
 
 ## Gemini Gems: rescue before December 17, 2026
 
@@ -45,9 +45,9 @@ Grok has no per-chat export button. Use **Settings → Data Controls → Downloa
 
 ## So why pay?
 
-Convenience, only. Paid Keepsake ($29 founding price once, regular $39) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.
+Convenience, only. Paid Keepsake ($29 founding price once, regular $39; checkout opening soon, planned to take card or crypto) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.8/keepsake-v0.5.8.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.9/keepsake-v0.5.9.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the [FAQ](https://keepsake-backup.github.io/faq.html).
 

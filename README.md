@@ -7,19 +7,19 @@ This repository hosts the public Keepsake website and the downloadable
 extension package only. The extension source code is not published here.
 
 - Website: https://keepsake-backup.github.io/
-- Download: https://keepsake-backup.github.io/keepsake-v0.5.8.zip
+- Download: https://keepsake-backup.github.io/keepsake-v0.5.9.zip
 - Install guide: [install-guide.md](install-guide.md)
-- Checksum: [keepsake-v0.5.8.zip.sha256](keepsake-v0.5.8.zip.sha256)
+- Checksum: [keepsake-v0.5.9.zip.sha256](keepsake-v0.5.9.zip.sha256)
 - Version manifest: [version.json](version.json) — installed
   copies check this static file at most once a day to notice new
   versions; it is published together with the ZIP it points at.
 
 ## Current package
 
-- Version: 0.5.8
+- Version: 0.5.9
 - Packaged: 2026-12-12
-- File: `keepsake-v0.5.8.zip`
-- SHA256: `fc62ad7d613f3984e4481660df3f4d6f1d481383380e3323592f9259906a51bb`
+- File: `keepsake-v0.5.9.zip`
+- SHA256: `9051f2c2956fc788649edc6c68dcec8fa60ada1c85804f941847a9a968738ec9`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
@@ -28,7 +28,7 @@ updated with it.
 Verify a download with:
 
 ```sh
-shasum -a 256 -c keepsake-v0.5.8.zip.sha256
+shasum -a 256 -c keepsake-v0.5.9.zip.sha256
 ```
 
 Free manual sync of the last 7 days; a $29 founding one-time lifetime license (regular $39) adds
@@ -49,8 +49,11 @@ file per conversation in a folder you control, readable with Obsidian,
 any editor, grep, git, or your own tools — including if Keepsake
 itself goes away. No Keepsake database, account, or export step.
 
-Support: slippery@muse.ai. Refund policy (14 days, manual crypto
-refund) is in the [FAQ](https://keepsake-backup.github.io/faq.html).
+Checkout for the paid license is opening soon (being set up to take
+card or crypto; not live yet) — the free download works today.
+Support: slippery@muse.ai. Refund policy (14 days; card refunds to
+the original payment method where the processor allows it, crypto
+refunds manual) is in the [FAQ](https://keepsake-backup.github.io/faq.html).
 
 Keepsake is not affiliated with, endorsed by, or sponsored by Google.
 Gemini is a trademark of Google LLC.

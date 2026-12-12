@@ -21,6 +21,11 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 </style>
 <!-- ai-seo:start -->
 <link rel="alternate" type="text/markdown" href="free-backup-guide.md">
+<meta property="og:image" content="https://keepsake-backup.github.io/keepsake-sidebar-gemini.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Back Up Your AI Chats for Free — Keepsake">
+<meta name="twitter:description" content="The friendly free route: official exports from Gemini, ChatGPT, Claude, and Grok, a free Takeout-to-Markdown converter, and free Keepsake sync for recent chats. Paid is convenience, not a hostage situation.">
+<meta name="twitter:image" content="https://keepsake-backup.github.io/keepsake-sidebar-gemini.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,10 +88,10 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 <li>Optional but recommended: <strong>Multiple formats</strong> → change Activity records from HTML to <strong>JSON</strong>. HTML works too; JSON groups and converts more reliably.</li>
 <li><strong>Next step</strong> → delivery by email link (or Drive/Dropbox/etc.), <strong>Export once</strong>, <strong>.zip</strong>, largest file size → <strong>Create export</strong>. Google emails you when it is ready; it can take a while.</li>
 <li>Unzip. Your chats are in <code>Takeout/My Activity/Gemini Apps/MyActivity.json</code> (or <code>.html</code>), with uploaded/generated files beside it.</li>
-<li>Convert to readable Markdown with our free script: <a href="takeout-to-markdown.py" download>takeout-to-markdown.py</a> (Python 3, standard library only, runs locally). <code>python3 takeout-to-markdown.py takeout.zip Keepsake</code></li>
-<li>Install free Keepsake and point it at the same folder. Click <strong>Sync</strong> regularly — free covers the last 7 days, so a weekly click keeps you current.</li>
+<li>Convert to readable Markdown with our free script: <a href="takeout-to-markdown.py" download>takeout-to-markdown.py</a> (Python 3, standard library only, runs locally). <code>python3 takeout-to-markdown.py takeout.zip Keepsake</code> It writes into <code>Keepsake/gemini/account-0/</code> — the same layout Keepsake itself uses for a first Gemini account.</li>
+<li>Install free Keepsake and point it at the same <code>Keepsake</code> base folder. Click <strong>Sync</strong> regularly — free covers the last 7 days, so a weekly click keeps you current.</li>
 </ol>
-<p><strong>Honest limits:</strong> Takeout is an activity log, not tidy conversations — grouping is reconstructed from conversation URLs when present, otherwise files are grouped by day. It only includes activity Google saved: chats while Gemini Apps Activity was off, temporary chats, and deleted chats are not there. Attachment files in the bundle are copied to <code>_attachments/</code>, but links back to the exact turn are best-effort. It is a snapshot; new chats need free Keepsake syncs or a new Takeout.</p>
+<p><strong>Honest limits:</strong> Takeout is an activity log, not tidy conversations — grouping is reconstructed from conversation URLs when present, otherwise files are grouped by day. It only includes activity Google saved: chats while Gemini Apps Activity was off, temporary chats, and deleted chats are not there. Attachment files in the bundle are copied to <code>gemini/account-0/_attachments/</code>, but links back to the exact turn are best-effort. It is a snapshot; new chats need free Keepsake syncs or a new Takeout.</p>
 
 <h2>Gemini Gems: rescue before December 17, 2026</h2>
 <p>Separate from chat history, and time-sensitive: Google removes Gems from personal Gemini accounts on December 17, 2026 (read-only since November 17) and recreates them as skills, but GitHub, audio, and video files, legacy <code>.doc</code>/<code>.xls</code>/<code>.ppt</code> files, archives, and files over a skill's 100 MB limit will not carry over — and afterwards they cannot be downloaded from the Gem. The free rescue is manual: copy each Gem's name, description, and instructions into a file you control, and download every knowledge file individually. Keepsake does not back up Gem definitions or knowledge files, so do not rely on a chat backup for this. Full guide: <a href="gemini-gems-rescue.html">Save your Gemini Gems before December 17, 2026</a>.</p>
@@ -101,8 +106,8 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 <p>Grok has no per-chat export button. Use <strong>Settings → Data Controls → Download account data</strong> on grok.com (also reachable via the xAI account data page); xAI emails a ZIP whose <code>prod-grok-backend.json</code> holds conversations as raw, undocumented JSON. Complete but not human-readable, and a snapshot — request again for newer chats. Treat the whole archive as sensitive: account exports can contain session/billing data beside the chats.</p>
 
 <h2>So why pay?</h2>
-<p>Convenience, only. Paid Keepsake ($29 founding price once, regular $39) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.</p>
-<p><a class="btn" data-browser-cta href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.8/keepsake-v0.5.8.zip" download>Download Keepsake for Chrome — free</a> <a class="btn secondary" href="takeout-to-markdown.py" download>Download converter script</a> <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p>
+<p>Convenience, only. Paid Keepsake ($29 founding price once, regular $39; checkout opening soon, planned to take card or crypto) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.</p>
+<p><a class="btn" data-browser-cta href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.9/keepsake-v0.5.9.zip" download>Download Keepsake for Chrome — free</a> <a class="btn secondary" href="takeout-to-markdown.py" download>Download converter script</a> <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p>
 <p class="small">Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the <a href="faq.html">FAQ</a>.</p>
 </main>
 

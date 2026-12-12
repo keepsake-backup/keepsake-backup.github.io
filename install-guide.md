@@ -5,13 +5,15 @@ chats to a Markdown folder on your own computer. It is
 distributed directly as a ZIP — there is no Chrome Web Store listing, and that is deliberate: no store
 account, no gatekeeper, the same file for everyone.
 
-- **Free:** download `keepsake-v0.5.7.zip` from the landing page:
-  `https://keepsake-backup.github.io/keepsake-v0.5.7.zip`
-- **Paid ($29 founding lifetime, regular $39):** the same ZIP plus a license key,
-  delivered through the SwapSS storefront after crypto payment.
-  Checkout is opening soon; until the buy link is live on the
-  [landing page](https://keepsake-backup.github.io/), the
-  free version is the way in. If you already installed the free
+- **Free:** download the current `keepsake-vX.Y.Z.zip` from the
+  [landing page](https://keepsake-backup.github.io/) (the version in
+  the filename is whatever is current there).
+- **Paid ($29 founding lifetime, regular $39):** the same ZIP plus a
+  license key. Checkout is opening soon and is not live yet; it is
+  being set up to take card or crypto, and the exact payment options
+  will be shown there before you pay — there is no need to buy crypto
+  just for Keepsake. Until the buy link is live on the landing page,
+  the free version is the way in. If you already installed the free
   version, you do not need to reinstall — just paste the key
   into Keepsake (see [Upgrading](#upgrading-to-paid-29-lifetime)).
 
@@ -28,7 +30,7 @@ the side panel / setup page when a newer version exists —
 download from the notice, replace the folder's contents, click
 reload. The landing page shows the current version next to the
 download, with a
-[SHA-256 checksum](https://keepsake-backup.github.io/keepsake-v0.5.7.zip.sha256)
+SHA-256 checksum published next to the download
 so you can verify the file you got.
 
 ![Keepsake popup and the Markdown folder it fills](assets/store/screenshot-1-auto-backup.png)
@@ -50,10 +52,10 @@ so you can verify the file you got.
 
 ## Install (Load unpacked)
 
-1. Download `keepsake-v0.5.7.zip` — free from the landing page
-   (`https://keepsake-backup.github.io/keepsake-v0.5.7.zip`), or from your SwapSS delivery if you
-   bought the paid license. Optionally verify the checksum
-   published next to the download.
+1. Download the current `keepsake-vX.Y.Z.zip` — free from the
+   [landing page](https://keepsake-backup.github.io/), or from your
+   checkout delivery if you bought the paid license. Optionally
+   verify the checksum published next to the download.
 2. Unzip it somewhere you won't delete it — for example, a
    `Keepsake` folder in Documents. The browser loads the
    extension from that folder, so it needs to stay put; don't
@@ -194,13 +196,15 @@ downloads into an `_attachments/` subfolder.
 1. Click **Upgrade to paid** in Keepsake's *Plan* section, or
    use the buy link on the
    [landing page](https://keepsake-backup.github.io/)
-   (checkout opening soon). Checkout is a one-time payment ($29 founding price for the first ~100 licenses, $39 regular after)
-   in crypto through SwapSS; there is no account and no
-   subscription.
-2. After payment, SwapSS delivers the ZIP and a license key that
+   (checkout opening soon — not live yet). Checkout will be a
+   one-time payment ($29 founding price for the first ~100 licenses,
+   $39 regular after) through a third-party storefront being set up
+   to take card or crypto; the exact options will be shown before
+   you pay. There is no account and no subscription.
+2. After payment, the storefront delivers the ZIP and a license key that
    starts with `KEEP-`. Save the key somewhere safe (a password manager is ideal) —
    with no account and no license server, a lost key can't be
-   looked up for you, and your SwapSS order record is the only
+   looked up for you, and your storefront order record is the only
    proof of purchase. There is no seat limit: the same key
    works on your other computers and after a reinstall. If
    you already installed the free version, keep that install;
@@ -303,15 +307,16 @@ newly chosen folder.
 Support: **slippery@muse.ai** — include what you clicked, the
 error Keepsake showed, your browser, the Keepsake version
 (shown in the footer), and your
-SwapSS order ID for key or refund questions. Never post your
+storefront order ID for key or refund questions. Never post your
 license key publicly.
 
 Refunds: within 14 days of purchase, if Keepsake does not work
-for you, email support with your order ID/receipt and the wallet
-address you want the refund sent to (an address you control, not
-an exchange deposit address). Crypto refunds are manual, not
-automatic; the amount and address are confirmed with you before
-sending. Full policy in the
+for you, email support with your order ID/receipt. Card refunds go
+back to the original payment method where the payment processor
+allows it. Crypto refunds are manual, not automatic: include the
+wallet address you want the refund sent to (an address you control,
+not an exchange deposit address), and the amount and address are
+confirmed with you before sending. Full policy in the
 [FAQ](https://keepsake-backup.github.io/faq.html).
 
 ---

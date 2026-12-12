@@ -39,7 +39,7 @@ This is what [Keepsake](https://keepsake-backup.github.io/index.html) does, and 
 
 - **Attachments included** on the paid plan, downloaded into an `_attachments/` folder and linked locally, so the archive does not depend on Google URLs that can expire.
 
-- **Notebooks, Gems, and your notes:** Gemini notebook chats and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle (new in 0.4.0, not yet live-proven; knowledge-file originals are not downloaded yet), and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs.
+- **Notebooks, Gems, and your notes:** Gemini notebook chats and chats with your own Gems archive into `projects/<Name> (<id>)/` folders with a `_project.md` bundle (new in 0.4.0, not yet live-proven; knowledge-file originals are not downloaded yet), and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs.
 
 |  | Takeout | One-click exporter | Keepsake |
 | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ This is what [Keepsake](https://keepsake-backup.github.io/index.html) does, and 
 
 - For the full backup, get the $29 founding one-time lifetime license (regular $39), paste the key in the popup's *Plan* row (or the setup page's *Plan* step), choose *Full sync once, then since last sync*, and set auto-sync to hourly. The first run can take a while if you have thousands of chats; after that, runs only fetch what changed.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.8/keepsake-v0.5.8.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.9/keepsake-v0.5.9.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 

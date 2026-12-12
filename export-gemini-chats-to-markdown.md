@@ -25,7 +25,7 @@ If what you actually want is "all of my Gemini chats, as Markdown, on my compute
 
 - Later syncs only fetch new or updated conversations — including old chats you resume — so the folder stays current without re-exporting everything. Scheduled auto-sync covers every account you have synced or included, not just the one on screen.
 
-- Gemini notebook chats and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0, not yet live-proven, knowledge-file originals not downloaded yet. And a **Your notes** section at the end of each file is kept verbatim when a resync rewrites the conversation above it.
+- Gemini notebook chats and chats with your own Gems archive into `projects/<Name> (<id>)/` folders with a `_project.md` bundle — new in 0.4.0, not yet live-proven, knowledge-file originals not downloaded yet. And a **Your notes** section at the end of each file is kept verbatim when a resync rewrites the conversation above it.
 
 - No account, no server, no telemetry. Your chats are read through your signed-in Gemini session and written only to your folder. License keys verify offline.
 
@@ -48,7 +48,7 @@ Plain, readable Markdown: the conversation title up front, your turns and Gemini
 
 - To export everything and stop thinking about it, add the lifetime license, choose *Full sync once, then since last sync*, and set auto-sync to hourly.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.8/keepsake-v0.5.8.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.9/keepsake-v0.5.9.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
