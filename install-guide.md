@@ -33,7 +33,7 @@ download, with a
 SHA-256 checksum published next to the download
 so you can verify the file you got.
 
-![Keepsake popup and the Markdown folder it fills](assets/store/screenshot-1-auto-backup.png)
+![Keepsake sidebar in simple mode after a sync: one Gemini account, saved count, and auto-sync](assets/store/screenshot-1-auto-backup.png)
 
 ## Before you start
 
@@ -95,7 +95,7 @@ specifically; choose to keep it.
 
 ## First sync
 
-![The popup: folder, range, auto-sync, and plan](assets/store/screenshot-3-set-and-forget.png)
+![Keepsake accounts view with Gemini, Grok, ChatGPT, and Claude cards and auto-sync schedule](assets/store/screenshot-3-set-and-forget.png)
 
 1. Make sure you're signed in to
    [Gemini](https://gemini.google.com) in the same browser
@@ -140,6 +140,7 @@ specifically; choose to keep it.
    conversation, named `YYYY-MM-DD Title (conversation-id).md`,
    with frontmatter and one section per turn.
 
+![Example folder layout and one Markdown file per conversation, frontmatter included (synthetic example)](assets/store/screenshot-2-markdown-folder.png)
 
 **Gentle pacing:** Keepsake uses each provider's unofficial web
 endpoints, so it syncs like a person browsing on every
@@ -185,7 +186,7 @@ exports use the same layout.
 
 ## Upgrading to paid ($29 founding lifetime, regular $39)
 
-![Free plan with the license key field](assets/store/screenshot-4-private-by-design.png)
+![Free-plan Keepsake popup with the license key field](assets/store/screenshot-4-private-by-design.png)
 
 The paid plan adds auto-sync on a schedule (every 15 minutes,
 hourly, every 6 hours, or daily, while Chrome is open),

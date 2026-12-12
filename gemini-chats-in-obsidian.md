@@ -33,7 +33,7 @@ AI Chats/Gemini/
     image-from-a-chat.png
 ```
 
-Gemini notebook chats and chats with your own Gems archive into those `projects/<Name> (<id>)/` folders with a `_project.md` bundle of description, instructions where exposed, and source-file names — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet (for Gems, see the [rescue guide](https://keepsake-backup.github.io/gemini-gems-rescue.html) before December 17, 2026).
+Gemini notebook chats and chats with your own Gems archive into those `projects/<Name> (<id>)/` folders with a `_project.md` bundle of description, instructions where exposed, and source-file names — new in 0.4.0 and not yet live-proven against real accounts, and ChatGPT/Claude project-file originals download where exposed, Gemini/Grok knowledge files are names only (for Gems, see the [rescue guide](https://keepsake-backup.github.io/gemini-gems-rescue.html) before December 17, 2026).
 
 On the paid plan, attachments and generated media are downloaded into `_attachments/` and linked locally (images inline), so a chat that produced an image still shows it in Obsidian years later, with no dependence on a Google URL. On the free plan, attachments are remote links, which can expire — fine for trying the workflow, not for an archive. Details in the [FAQ](https://keepsake-backup.github.io/faq.html).
 
@@ -51,7 +51,7 @@ On the paid plan, attachments and generated media are downloaded into `_attachme
 
 Tools that archive ChatGPT, Claude, and Gemini together, with their own search and desktop apps, are a reasonable choice if you want that system. Keepsake covers Gemini, Grok, ChatGPT, and Claude, each archiving into their own subfolder of the same vault folder, from their account cards on the setup page — but deliberately stops there: no Keepsake search app or database, just files in your vault, set-and-forget. If your vault is the system, that narrowness is the feature. The broader comparison is in [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) and [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html).
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.9/keepsake-v0.5.9.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.10/keepsake-v0.5.10.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
