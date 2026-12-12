@@ -1087,7 +1087,7 @@ No account. No server. No telemetry. Your chats never leave your machine.
 
 **File over app:** Keepsake's job is to turn chats trapped in someone else's product into ordinary files in your folder — then get out of the way. The archive does not need Keepsake, a Keepsake account, or a Keepsake database to remain readable.
 
-Your browser does not support embedded video. [Download the demo (MP4, 53 seconds)](https://keepsake-backup.github.io/keepsake-demo.mp4).
+Your browser does not support embedded video. [Download the demo (MP4, 51 seconds)](https://keepsake-backup.github.io/keepsake-demo.mp4).
 
 53-second demo of the real extension (v0.5.6), recorded in a test profile. Captions burned in; no sound needed.
 

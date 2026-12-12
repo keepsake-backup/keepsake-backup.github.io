@@ -21,7 +21,7 @@ extension package only. The extension source code is not published here.
 - Version: 0.5.6
 - Packaged: 2026-12-12
 - File: `keepsake-v0.5.6.zip`
-- SHA256: `5fe48265eca8ab8a9bbbf6cf85954b04fcf0c550578d75b41d3790485d9a141f`
+- SHA256: `e789da89667e6b9f8d0e12d1d8b9632409d44efc0dffbe20244b92b948320dc5`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
