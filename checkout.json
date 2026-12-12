@@ -1,0 +1,11 @@
+{
+  "provider": "",
+  "providerLabel": "",
+  "checkoutUrl": "",
+  "paymentMethods": [],
+  "pendingHref": "faq.html#paying",
+  "pendingSuffix": " (checkout opening soon)",
+  "foundingPriceUsd": 29,
+  "foundingLicenseCount": 100,
+  "regularPriceUsd": 39
+}

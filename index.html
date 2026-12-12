@@ -13,17 +13,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1a1a18;background:#fdfdfa;line-height:1.6}
 .wrap{overflow:hidden;max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
-a{color:#0645ad;text-decoration:underline;text-underline-offset:3px}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;line-height:1.12;font-size:2.4rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
+a{color:#0645ad;text-decoration:underline;text-underline-offset:3px}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.015em;line-height:1.05;font-size:3.1rem;color:#1a1a18}h2{color:#1a1a18}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
 .lede{font-size:1.15rem}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:600px){.cols{grid-template-columns:1fr}}
-.box{border:1px solid #000;padding:16px}.btn{display:inline-block;border:2px solid #1a1a18;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}
+.box{border:1px solid #000;padding:16px}.btn{display:block;width:100%;text-align:center;margin:0 0 12px;border:2px solid #1a1a18;padding:10px 18px;text-decoration:none;font-weight:700;background:#000;color:#fff}
 .btn.secondary{background:#fff;color:#000}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:top}
 code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
-img.shot{max-width:100%;height:auto;border:1px solid #000}
+img.shot,video.shot{max-width:100%;height:auto;border:1px solid #000;display:block}img{max-width:100%;height:auto}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #000}.split>div{padding:14px;min-width:0}.split>div:first-child{border-right:1px solid #000;background:#f2f2f2}.split pre{border:0;padding:0;margin:0;background:transparent;white-space:pre-wrap;word-break:break-word}.split h3{margin-top:0}.split img{max-width:100%;height:auto;border-radius:8px}
 .viewtoggle{display:none;margin:10px 0}.viewtoggle button{border:2px solid #000;background:#fff;padding:8px 16px;font-weight:700;cursor:pointer}.viewtoggle button[aria-pressed="true"]{background:#000;color:#fff}
 @media(max-width:700px){.viewtoggle{display:flex;gap:8px}.split{grid-template-columns:1fr}.split>div:first-child{border-right:0}.split[data-view="code"] .pane-preview{display:none}.split[data-view="preview"] .pane-code{display:none}}pre{max-width:100%;background:#f2f2f2;border:1px solid #000;padding:14px;overflow-x:auto;font-size:.85rem;line-height:1.45}
 .trust{border-top:1px solid #000;border-bottom:1px solid #000;padding:10px 0;font-weight:700}
-::selection{background:#0645ad;color:#fff}:focus-visible{outline:3px solid #0645ad;outline-offset:2px}pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}</style>
+::selection{background:#0645ad;color:#fff}:focus-visible{outline:3px solid #0645ad;outline-offset:2px}pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}.brand{display:inline-flex;align-items:center;gap:12px;color:#1a1a18;text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1}.brand img{width:44px;height:44px;display:block}header nav{margin-top:14px}
+</style>
 <!-- ai-seo:start -->
 <link rel="alternate" type="text/markdown" href="index.md">
 <script type="application/ld+json">
@@ -37,8 +38,8 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Chrome, Edge, Brave, Arc (Chromium browsers with folder-picking support)",
       "url": "https://keepsake-backup.github.io/",
-      "downloadUrl": "https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip",
-      "softwareVersion": "0.5.5",
+      "downloadUrl": "https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip",
+      "softwareVersion": "0.5.6",
       "description": "Keepsake automatically backs up Gemini, Grok, ChatGPT, and Claude chats as plain Markdown files in a folder you choose. Free manual 7-day sync; paid lifetime license unlocks scheduled auto-sync, full-history backfill, and attachment downloads. No account, no server, no telemetry; chats never leave your machine.",
       "featureList": [
         "Automatic incremental backup of Gemini chats to Markdown files",
@@ -141,11 +142,12 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
 }
 </script>
 <!-- ai-seo:end -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="wrap">
 <header>
-<strong><a href="index.html">Keepsake</a></strong>
+<a class="brand" href="index.html"><img src="logo.svg" alt="" width="44" height="44">Keepsake</a>
 <nav aria-label="Site">
 <a href="backup-gemini-chat-history.html">Backup guide</a>
 <a href="gemini-chats-in-obsidian.html">Obsidian</a>
@@ -157,22 +159,22 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
 <h1>Auto-backup your Gemini chats to a Markdown folder.</h1>
 <p class="lede">If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own. Gemini is the headline; Grok, ChatGPT, and Claude chats back up the same way from their account cards on the setup page, all inside one base folder you pick, laid out by a subfolder pattern you can customize (the default keeps each archive separate, exactly where it has always been).</p>
 <p>
-<a class="btn" href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip" download>Download free ZIP</a>
+<a class="btn" href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip" download>Download free ZIP</a>
 <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a>
 </p>
-<p class="small">Current version: 0.5.5. Verify the download against the <a href="keepsake.zip.sha256">SHA-256 checksum</a>. Step-by-step setup: <a href="https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md">install guide</a>.</p>
+<p class="small">Current version: 0.5.6. Verify the download against the <a href="keepsake-v0.5.6.zip.sha256">SHA-256 checksum</a>. Step-by-step setup: <a href="https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md">install guide</a>.</p>
 <p class="small"><strong>Free:</strong> manual sync of the last 7 days, no account, no card. <strong>Paid, $29 founding price once</strong> (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. <span data-checkout-copy="index-summary">Checkout is opening soon — the free download works today. We are setting up one checkout that takes card or crypto; the exact options will be shown there before you pay, so there is no need to buy crypto just for Keepsake. Want a note when checkout opens? Email <a href="mailto:slippery@muse.ai?subject=Keepsake%20checkout">slippery@muse.ai</a>. A license key simply unlocks the paid features in the same install, and the key is verified offline in the extension.</span></p>
 <p class="trust">No account. No server. No telemetry. Your chats never leave your machine.</p>
 <p class="box"><strong>Using Gemini Gems?</strong> Google removes Gems from personal accounts on December 17, 2026 and recreates them as skills — but some knowledge files will not carry over, and after that date they cannot be downloaded from the Gem. Copy your instructions and download your files first, free: <a href="gemini-gems-rescue.html">Save your Gemini Gems before December 17</a>.</p>
 <p><strong>File over app:</strong> Keepsake's job is to turn chats trapped in someone else's product into ordinary files in your folder — then get out of the way. The archive does not need Keepsake, a Keepsake account, or a Keepsake database to remain readable.</p>
 <p><video class="shot" controls preload="none" poster="keepsake-demo-poster.jpg" width="1280" height="720" aria-label="Keepsake demo: setup, folder pick, sync progress, account cards, and recently saved chats">
 <source src="keepsake-demo.mp4" type="video/mp4">
-Your browser does not support embedded video. <a href="keepsake-demo.mp4">Download the demo (MP4, 48 seconds)</a>.
+Your browser does not support embedded video. <a href="keepsake-demo.mp4">Download the demo (MP4, 53 seconds)</a>.
 </video></p>
-<p class="small">48-second demo of the real extension (v0.4.0), recorded in a test profile. Captions burned in; no sound needed.</p>
+<p class="small">53-second demo of the real extension (v0.5.6), recorded in a test profile. Captions burned in; no sound needed.</p>
 <p><img class="shot" src="keepsake-sidebar-gemini.png" width="1600" height="947" alt="Gemini open in Chrome with the Keepsake sidebar beside it, showing account cards for Gemini, Grok, ChatGPT, and Claude with sync status and auto-sync switches"></p>
 <p class="small">Keepsake lives in Chrome's sidebar next to Gemini — so you can see exactly which account you are backing up. Real Keepsake sidebar captured in a test profile beside a mock Gemini page; account details blurred.</p>
-<p><img class="shot" src="keepsake-accounts.png" width="1140" height="2088" style="max-width:560px" alt="Keepsake accounts view: a synced Gemini card showing 6 of 6 conversations saved with auto-sync included, above Grok, ChatGPT, and Claude cards not yet synced, each with its own folder and auto-sync switch"></p>
+<p><img class="shot" src="keepsake-accounts.png" width="1140" height="2150" style="max-width:560px" alt="Keepsake accounts view: a synced Gemini card showing 6 of 6 conversations saved with auto-sync included, above Grok, ChatGPT, and Claude cards not yet synced, each with its own folder and auto-sync switch"></p>
 <p class="small">Every account in one place, each with its own folder, saved count, and auto-sync switch — scheduled auto-sync captures every included account, one at a time. Real Keepsake accounts view captured in a test profile (mocked Gemini data; the other providers were not signed in there); account details blurred.</p>
 <h2>What you actually get</h2>
 <p>Files like this, in your folder, readable in any text editor or Obsidian vault — no proprietary database, nothing to export later. This example is from a real test account: 3 conversations synced, 4 generated images downloaded into <code>_attachments/</code>.</p>
@@ -250,7 +252,7 @@ http://googleusercontent.com/image_generation_content/0_1154
 </table>
 <p>Nothing you already saved is ever deleted or locked by a tier change. Removing a license key returns the install to the free plan; the key stays valid if you paste it again.</p>
 <p class="small"><strong>What "lifetime" means:</strong> your key never expires and there is no subscription — for as long as Keepsake is maintained and your provider still lets it reach your chats. Providers can change or block their unofficial web APIs at any time; we will make a best-effort attempt to fix breakage, but lifetime is not a promise of indefinite updates. If a provider break is permanent, there is a refund remedy. Plain-English details in the <a href="terms.html">license terms</a> and <a href="faq.html">FAQ</a>.</p>
-<p><a class="btn" href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p>
+<p><a class="btn" href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p>
 
 <h2>Install in a few minutes</h2>
 <p>Keepsake is distributed directly as a ZIP, not through the Chrome Web Store — that is what lets it work with no account and no server. The trade-off is one unfamiliar step below (<strong>Developer mode</strong> + <strong>Load unpacked</strong>); it takes about two minutes, needs no admin rights, and Chrome may occasionally remind you about developer-mode extensions. Tested in Chrome; Edge, Brave, and Arc use the same extension system and should work.</p>
@@ -292,7 +294,7 @@ http://googleusercontent.com/image_generation_content/0_1154
 <p><strong>What if it doesn't work for me?</strong> The free tier runs on your real chats before you pay anything. Paid licenses have a 14-day refund policy — details in the <a href="faq.html">FAQ</a>.</p>
 <p><strong>Can I use my key on another computer?</strong> Yes. There is no seat limit and no activation server; paste the same key into another install. Keep a copy somewhere safe — with no account, a lost key cannot be looked up for you.</p>
 <p><strong>Who do I ask for help?</strong> Email <a href="mailto:slippery@muse.ai">slippery@muse.ai</a>. One person reads it.</p>
-<p><a class="btn" href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p>
+<p><a class="btn" href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip" download>Download free ZIP</a> <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p>
 </main>
 <footer>
 <p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">License terms</a></p>

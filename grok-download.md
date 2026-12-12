@@ -1,6 +1,6 @@
 <!-- Canonical: https://keepsake-backup.github.io/grok-download.html | Markdown twin generated from the HTML page; do not edit by hand. -->
 
-**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+[Keepsake](https://keepsake-backup.github.io/index.html)[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
 
 # Grok data download, and a backup that stays current
 
@@ -20,7 +20,7 @@ Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own s
 
 You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
 
-[Download Keepsake free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+[Download Keepsake free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Related: [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 

@@ -1,6 +1,6 @@
 <!-- Canonical: https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html | Markdown twin generated from the HTML page; do not edit by hand. -->
 
-**[Keepsake](https://keepsake-backup.github.io/index.html)**
+[Keepsake](https://keepsake-backup.github.io/index.html)
 
 [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
@@ -50,7 +50,7 @@ Plain, readable Markdown: the conversation title up front, your turns and Gemini
 
 - To export everything and stop thinking about it, add the lifetime license, choose *Full sync once, then since last sync*, and set auto-sync to hourly.
 
-[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 

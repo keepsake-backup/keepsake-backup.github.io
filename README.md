@@ -9,19 +9,19 @@ This repository hosts the public Keepsake website and the downloadable
 extension package only. The extension source code is not published here.
 
 - Website: https://keepsake-backup.github.io/
-- Download: https://keepsake-backup.github.io/keepsake.zip
+- Download: https://keepsake-backup.github.io/keepsake-v0.5.6.zip
 - Install guide: [install-guide.md](install-guide.md)
-- Checksum: [keepsake.zip.sha256](keepsake.zip.sha256)
+- Checksum: [keepsake-v0.5.6.zip.sha256](keepsake-v0.5.6.zip.sha256)
 - Version manifest: [version.json](version.json) — installed
   copies check this static file at most once a day to notice new
   versions; it is published together with the ZIP it points at.
 
 ## Current package
 
-- Version: 0.5.3
-- Packaged: 2026-12-11
-- File: `keepsake.zip`
-- SHA256: `c6a9f8acfc93a36d90b2e4207ab58f7bcfdb9c6a42b1cde5082dbe371ad8b313`
+- Version: 0.5.6
+- Packaged: 2026-12-12
+- File: `keepsake-v0.5.6.zip`
+- SHA256: `c722368e06ad943341e940ef71f7cc35f05253de64f85b2880cdb1107d887af1`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
@@ -30,16 +30,20 @@ updated with it.
 Verify a download with:
 
 ```sh
-shasum -a 256 -c keepsake.zip.sha256
+shasum -a 256 -c keepsake-v0.5.6.zip.sha256
 ```
 
 Free manual sync of the last 7 days; a $29 founding one-time lifetime license (regular $39) adds
 scheduled auto-sync of every configured account, full-history backfill, and attachment downloads.
 Project/notebook/Gem chats archive into `projects/<Name> (<id>)/` folders with `_project.md`
 bundles (new in 0.4.0, endpoints not yet live-proven — see the FAQ), and notes you write below
-the divider in a conversation file survive resyncs. New in 0.5.3: one base folder with a
-customizable subfolder pattern (`{provider}/{account}/{project}` by default, which keeps the
-previous layout exactly); changing the pattern never moves existing files until they next save.
+the divider in a conversation file survive resyncs. One base folder holds every provider and
+account, laid out by a customizable subfolder pattern (`{provider}/{account}/{project}` by
+default, which keeps the previous layout exactly); changing the pattern never moves existing
+files until they next save. New in 0.5.4–0.5.6: every sync writes an archive manifest with
+per-file SHA-256 checksums plus an `_index.md`, "Verify archive" recomputes checksums and
+reports missing/corrupt/extra files, and each archive keeps an `_account.md` snapshot of
+provider memory/custom instructions where the provider exposes them.
 No account, no server, no telemetry.
 
 Keepsake follows a "file over app" approach: one plain-text Markdown

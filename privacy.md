@@ -1,6 +1,6 @@
 <!-- Canonical: https://keepsake-backup.github.io/privacy.html | Markdown twin generated from the HTML page; do not edit by hand. -->
 
-**[Keepsake](https://keepsake-backup.github.io/index.html)**
+[Keepsake](https://keepsake-backup.github.io/index.html)
 
 [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)

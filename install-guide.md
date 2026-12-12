@@ -5,8 +5,8 @@ chats to a Markdown folder on your own computer. It is
 distributed directly as a ZIP — there is no Chrome Web Store listing, and that is deliberate: no store
 account, no gatekeeper, the same file for everyone.
 
-- **Free:** download `keepsake.zip` from the landing page:
-  `https://keepsake-backup.github.io/keepsake.zip`
+- **Free:** download `keepsake-v0.5.6.zip` from the landing page:
+  `https://keepsake-backup.github.io/keepsake-v0.5.6.zip`
 - **Paid ($29 founding lifetime, regular $39):** the same ZIP plus a license key,
   delivered through the SwapSS storefront after crypto payment.
   Checkout is opening soon; until the buy link is live on the
@@ -28,10 +28,10 @@ the side panel / setup page when a newer version exists —
 download from the notice, replace the folder's contents, click
 reload. The landing page shows the current version next to the
 download, with a
-[SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256)
+[SHA-256 checksum](https://keepsake-backup.github.io/keepsake-v0.5.6.zip.sha256)
 so you can verify the file you got.
 
-![Keepsake popup and the Markdown folder it fills](../assets/store/screenshot-1-auto-backup.png)
+![Keepsake popup and the Markdown folder it fills](assets/store/screenshot-1-auto-backup.png)
 
 ## Before you start
 
@@ -50,8 +50,8 @@ so you can verify the file you got.
 
 ## Install (Load unpacked)
 
-1. Download `keepsake.zip` — free from the landing page
-   (`https://keepsake-backup.github.io/keepsake.zip`), or from your SwapSS delivery if you
+1. Download `keepsake-v0.5.6.zip` — free from the landing page
+   (`https://keepsake-backup.github.io/keepsake-v0.5.6.zip`), or from your SwapSS delivery if you
    bought the paid license. Optionally verify the checksum
    published next to the download.
 2. Unzip it somewhere you won't delete it — for example, a
@@ -93,7 +93,7 @@ specifically; choose to keep it.
 
 ## First sync
 
-![The popup: folder, range, auto-sync, and plan](../assets/store/screenshot-3-set-and-forget.png)
+![The popup: folder, range, auto-sync, and plan](assets/store/screenshot-3-set-and-forget.png)
 
 1. Make sure you're signed in to
    [Gemini](https://gemini.google.com) in the same browser
@@ -133,7 +133,7 @@ specifically; choose to keep it.
    conversation, named `YYYY-MM-DD Title (conversation-id).md`,
    with frontmatter and one section per turn.
 
-![One Markdown file per conversation, frontmatter included](../assets/store/screenshot-2-markdown-folder.png)
+![One Markdown file per conversation, frontmatter included](assets/store/screenshot-2-markdown-folder.png)
 
 **Gentle pacing:** Keepsake uses each provider's unofficial web
 endpoints, so it syncs like a person browsing on every
@@ -178,7 +178,7 @@ exports use the same layout.
 
 ## Upgrading to paid ($29 founding lifetime, regular $39)
 
-![Free plan with the license key field](../assets/store/screenshot-4-private-by-design.png)
+![Free plan with the license key field](assets/store/screenshot-4-private-by-design.png)
 
 The paid plan adds auto-sync on a schedule (every 15 minutes,
 hourly, every 6 hours, or daily, while Chrome is open),
