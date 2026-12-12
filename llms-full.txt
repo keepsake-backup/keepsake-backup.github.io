@@ -729,7 +729,7 @@ Honestly? You can get everything that matters without paying us. Official export
 
 - Unzip. Your chats are in `Takeout/My Activity/Gemini Apps/MyActivity.json` (or `.html`), with uploaded/generated files beside it.
 
-- Convert to readable Markdown with our free script: [takeout-to-markdown.py](https://keepsake-backup.github.io/takeout-to-markdown.py) (Python 3, standard library only, runs locally). `python3 takeout-to-markdown.py "Takeout/My Activity/Gemini Apps" "Gemini chats"`
+- Convert to readable Markdown with our free script: [takeout-to-markdown.py](https://keepsake-backup.github.io/takeout-to-markdown.py) (Python 3, standard library only, runs locally). `python3 takeout-to-markdown.py takeout.zip Keepsake`
 
 - Install free Keepsake and point it at the same folder. Click **Sync** regularly — free covers the last 7 days, so a weekly click keeps you current.
 
