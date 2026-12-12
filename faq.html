@@ -139,6 +139,14 @@ a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:
         },
         {
           "@type": "Question",
+          "name": "Does Keepsake back up saved memories and custom instructions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Where the provider exposes them, yes. Each archive keeps an _account.md snapshot refreshed on sync: ChatGPT saved memories and custom instructions, Claude memory and profile instructions, and Grok Skills. Canvas documents, Claude artifacts, and Deep Research reports are saved as sections inside the conversation file, edited/regenerated alternate branches are preserved separately, and pinned/archived/starred flags are recorded in frontmatter. Gemini's Saved Info has no accessible endpoint we have found yet, so that piece is not captured today — Google Takeout remains the route for it."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can I write my own notes in a saved conversation?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -313,6 +321,9 @@ a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:
 
 <h2>What about projects, Gemini notebooks, and Gems?</h2>
 <p>New in 0.4.0: chats in a Claude, ChatGPT, or Grok project, a Gemini notebook, or with one of your own Gems archive into a <code>projects/&lt;Name&gt; (&lt;id&gt;)/</code> folder inside that provider/account archive, with <code>project</code> frontmatter, attachments in the project folder, and a <code>_project.md</code> bundle holding the description, instructions where the provider exposes them, and knowledge/source file names. The bundle refreshes on every sync; project chats follow the same time range as ordinary chats. Plainly: these project endpoints are not yet live-proven against real signed-in accounts — they are built from public research and mock tests. If one does not match what a provider returns, your ordinary chats still save, the project failure is counted and shown as a warning, and the next sync retries; nothing fails silently. Knowledge/source file originals are not downloaded yet (names only), so for Gems facing Google's December 17, 2026 removal, still do the manual rescue below.</p>
+
+<h2>Does Keepsake back up saved memories and custom instructions?</h2>
+<p>Where the provider exposes them, yes. Each archive keeps an <code>_account.md</code> snapshot refreshed on sync: ChatGPT saved memories and custom instructions, Claude memory and profile instructions, and Grok Skills. Canvas documents, Claude artifacts, and Deep Research reports are saved as sections inside the conversation file, edited/regenerated alternate branches are preserved separately, and pinned/archived/starred flags are recorded in frontmatter. Gemini's Saved Info has no accessible endpoint we have found yet, so that piece is not captured today — Google Takeout remains the route for it.</p>
 
 <h2>Can I write my own notes in a saved conversation?</h2>
 <p>Yes. Every conversation file ends with a divider, a <code>&lt;!-- keepsake:user-notes --&gt;</code> marker, and a <strong>Your notes</strong> heading. Write anything below the marker — takeaways, links, follow-ups — and when a later sync rewrites the file (new turns, a changed title), Keepsake replaces the generated conversation above the marker and keeps your notes verbatim, including when the file is renamed. Notes appended below a <code>---</code> divider or a <strong>Your notes</strong> heading in files saved before this existed are carried over too. Your notes live only in the file and are never uploaded anywhere.</p>

@@ -14,7 +14,7 @@ If your Google account had a problem tomorrow, your Gemini history would go with
 [Download free ZIP](https://keepsake-backup.github.io/keepsake.zip)
 [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
 
-Current version: 0.5.3. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
+Current version: 0.5.4. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
 
 **Free:** manual sync of the last 7 days, no account, no card. **Paid, $29 founding price once** (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today, and a license key simply unlocks the paid features in the same install. Want a note when checkout opens? Email [slippery@muse.ai](mailto:slippery@muse.ai?subject=Keepsake%20checkout). Paid license is a one-time payment in crypto via SwapSS, delivered as a key verified offline in the extension.
 
@@ -105,6 +105,8 @@ Plain `.md` files in your folder. No cloud copy held by us, no proprietary datab
 
 **Complete:** backfill your full history once on the paid plan, then stay current — including attachments and generated media saved alongside your chats, and including old conversations you resume later, which move up the list and are refetched. Scheduled auto-sync covers every provider/account you have synced or included, one at a time, with a per-account on/off switch — not just the one you last looked at. Honest caveat: Keepsake is early — attachment downloads and very large histories are still gaining real-world mileage, and a failed attachment stays linked to its original URL so a later sync can retry it.
 
+**Manifest with checksums:** every sync writes `_keepsake-manifest.json` into your base folder — every saved file with conversation id, provider/account/project, updated time, size, and SHA-256 checksum. **Verify archive** in the sidebar recomputes every checksum and repairs missing or corrupt conversations by re-syncing them. The record travels with your files, not locked in a browser profile.
+
 **Projects and your own notes:** project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle of description, instructions where exposed, and source-file names. New in 0.4.0 and honestly not yet live-proven against real accounts — if a project endpoint does not match, your ordinary chats still save and Keepsake warns instead of failing silently; knowledge-file originals are not downloaded yet. And every conversation file ends with a **Your notes** section below a divider: write anything there and later syncs keep it verbatim when they rewrite the conversation above it, even across title renames.
 
 ## File over app, on purpose
@@ -166,6 +168,8 @@ Checked December 11, 2026 against public vendor pages. Plenty of tools export a 
 | Backtrack | Yes, daily (Pro) | Claude only | $4.99 once | Great Claude-only deal; ZIP in Downloads, not your folder |
 | XWX Backup | Yes, scheduled (Pro) | 11 platforms | $95.76/year | Broadest, but Windows-only subscription |
 | Kept | Interval writes | All four + Kimi | Free, open source | Desktop app + sideloaded extension; backfill unclear |
+
+Organization is file-native, not an in-extension library: every sync regenerates `_index.md` in your folder (stats, grouped links, duplicate flags), a checksum manifest you can verify, and Obsidian tags in each file's frontmatter. Rivals with built-in search and folders (AI Toolbox, ChatArchivr) are better if you want to live inside the extension; Keepsake bets you would rather search your own files.
 
 More: [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html). Native exports compared: [Google Takeout](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [ChatGPT export](https://keepsake-backup.github.io/chatgpt-export.html) · [Claude export](https://keepsake-backup.github.io/claude-export.html) · [Grok download](https://keepsake-backup.github.io/grok-download.html).
 

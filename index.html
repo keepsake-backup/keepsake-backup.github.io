@@ -38,7 +38,7 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
       "operatingSystem": "Chrome, Edge, Brave, Arc (Chromium browsers with folder-picking support)",
       "url": "https://keepsake-backup.github.io/",
       "downloadUrl": "https://keepsake-backup.github.io/keepsake.zip",
-      "softwareVersion": "0.5.3",
+      "softwareVersion": "0.5.4",
       "description": "Keepsake automatically backs up Gemini, Grok, ChatGPT, and Claude chats as plain Markdown files in a folder you choose. Free manual 7-day sync; paid lifetime license unlocks scheduled auto-sync, full-history backfill, and attachment downloads. No account, no server, no telemetry; chats never leave your machine.",
       "featureList": [
         "Automatic incremental backup of Gemini chats to Markdown files",
@@ -160,7 +160,7 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
 <a class="btn" href="keepsake.zip" download>Download free ZIP</a>
 <a class="btn secondary" data-checkout-cta href="faq.html">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a>
 </p>
-<p class="small">Current version: 0.5.3. Verify the download against the <a href="keepsake.zip.sha256">SHA-256 checksum</a>. Step-by-step setup: <a href="https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md">install guide</a>.</p>
+<p class="small">Current version: 0.5.4. Verify the download against the <a href="keepsake.zip.sha256">SHA-256 checksum</a>. Step-by-step setup: <a href="https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md">install guide</a>.</p>
 <p class="small"><strong>Free:</strong> manual sync of the last 7 days, no account, no card. <strong>Paid, $29 founding price once</strong> (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today, and a license key simply unlocks the paid features in the same install. Want a note when checkout opens? Email <a href="mailto:slippery@muse.ai?subject=Keepsake%20checkout">slippery@muse.ai</a>. Paid license is a one-time payment in crypto via SwapSS, delivered as a key verified offline in the extension.</p>
 <p class="trust">No account. No server. No telemetry. Your chats never leave your machine.</p>
 <p class="box"><strong>Using Gemini Gems?</strong> Google removes Gems from personal accounts on December 17, 2026 and recreates them as skills — but some knowledge files will not carry over, and after that date they cannot be downloaded from the Gem. Copy your instructions and download your files first, free: <a href="gemini-gems-rescue.html">Save your Gemini Gems before December 17</a>.</p>
@@ -233,6 +233,7 @@ http://googleusercontent.com/image_generation_content/0_1154
 <div class="box"><h3>Yours</h3><p>Plain <code>.md</code> files in your folder. No cloud copy held by us, no proprietary database, no lock-in. Search them with Obsidian, grep, git, your backup tool, or whatever you use next. If Keepsake disappeared tomorrow, your archive would still be readable in any text editor.</p></div>
 </div>
 <p><strong>Complete:</strong> backfill your full history once on the paid plan, then stay current — including attachments and generated media saved alongside your chats, and including old conversations you resume later, which move up the list and are refetched. Scheduled auto-sync covers every provider/account you have synced or included, one at a time, with a per-account on/off switch — not just the one you last looked at. Honest caveat: Keepsake is early — attachment downloads and very large histories are still gaining real-world mileage, and a failed attachment stays linked to its original URL so a later sync can retry it.</p>
+<p><strong>Manifest with checksums:</strong> every sync writes <code>_keepsake-manifest.json</code> into your base folder — every saved file with conversation id, provider/account/project, updated time, size, and SHA-256 checksum. <strong>Verify archive</strong> in the sidebar recomputes every checksum and repairs missing or corrupt conversations by re-syncing them. The record travels with your files, not locked in a browser profile.</p>
 <p><strong>Projects and your own notes:</strong> project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into <code>projects/&lt;Name&gt; (&lt;id&gt;)/</code> folders with a <code>_project.md</code> bundle of description, instructions where exposed, and source-file names. New in 0.4.0 and honestly not yet live-proven against real accounts — if a project endpoint does not match, your ordinary chats still save and Keepsake warns instead of failing silently; knowledge-file originals are not downloaded yet. And every conversation file ends with a <strong>Your notes</strong> section below a divider: write anything there and later syncs keep it verbatim when they rewrite the conversation above it, even across title renames.</p>
 
 <h2>File over app, on purpose</h2>
@@ -280,6 +281,7 @@ http://googleusercontent.com/image_generation_content/0_1154
 <tr><td><a href="xwx-backup-alternative.html">XWX Backup</a></td><td>Yes, scheduled (Pro)</td><td>11 platforms</td><td>$95.76/year</td><td>Broadest, but Windows-only subscription</td></tr>
 <tr><td><a href="kept-alternative.html">Kept</a></td><td>Interval writes</td><td>All four + Kimi</td><td>Free, open source</td><td>Desktop app + sideloaded extension; backfill unclear</td></tr>
 </table></div>
+<p>Organization is file-native, not an in-extension library: every sync regenerates <code>_index.md</code> in your folder (stats, grouped links, duplicate flags), a checksum manifest you can verify, and Obsidian tags in each file's frontmatter. Rivals with built-in search and folders (AI Toolbox, ChatArchivr) are better if you want to live inside the extension; Keepsake bets you would rather search your own files.</p>
 <p class="small">More: <a href="ai-exporter-hub-alternative.html">AI Exporter Hub alternative</a> · <a href="gistbox-alternative.html">Gistbox alternative</a> · <a href="aichatcask-alternative.html">AIChatCask alternative</a> · <a href="bringmychats-alternative.html">BringMyChats alternative</a>. Native exports compared: <a href="google-takeout-gemini-export.html">Google Takeout</a> · <a href="chatgpt-export.html">ChatGPT export</a> · <a href="claude-export.html">Claude export</a> · <a href="grok-download.html">Grok download</a>.</p>
 
 <h2>Questions, briefly</h2>
