@@ -14,7 +14,7 @@ If your Google account had a problem tomorrow, your Gemini history would go with
 [Download free ZIP](https://keepsake-backup.github.io/keepsake.zip)
 [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
 
-Current version: 0.5.2. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
+Current version: 0.5.3. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
 
 **Free:** manual sync of the last 7 days, no account, no card. **Paid, $29 founding price once** (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today, and a license key simply unlocks the paid features in the same install. Want a note when checkout opens? Email [slippery@muse.ai](mailto:slippery@muse.ai?subject=Keepsake%20checkout). Paid license is a one-time payment in crypto via SwapSS, delivered as a key verified offline in the extension.
 
