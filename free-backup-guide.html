@@ -74,7 +74,7 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 </header>
 <main>
 <h1>Back up your AI chats for free</h1>
-<p class="lede">Honestly? You can get everything that matters without paying us. Official exports cover your old history, free Keepsake keeps recent Gemini chats synced if you click Sync now and then, and the paid license is just convenience: scheduled auto-sync of every configured account, full-history backfill inside Keepsake, and attachment downloads. No hostage situation.</p>
+<p class="lede">Honestly? You can get everything that matters without paying us. Official exports cover your old history, free Keepsake keeps recent chats synced if you click Sync now and then, and the paid license is just convenience: scheduled auto-sync of every configured account, full-history backfill inside Keepsake, and attachment downloads. No hostage situation.</p>
 
 <h2>Gemini: Takeout for history + free Keepsake for new chats</h2>
 <ol>
@@ -102,14 +102,15 @@ footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9re
 
 <h2>So why pay?</h2>
 <p>Convenience, only. Paid Keepsake ($29 founding price once, regular $39) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.</p>
-<p><a class="btn" href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip" download>Download free ZIP</a> <a class="btn secondary" href="takeout-to-markdown.py" download>Download converter script</a> <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p>
+<p><a class="btn" data-browser-cta href="https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.8/keepsake-v0.5.8.zip" download>Download Keepsake for Chrome — free</a> <a class="btn secondary" href="takeout-to-markdown.py" download>Download converter script</a> <a class="btn secondary" data-checkout-cta href="faq.html#paying">Get a founding lifetime license — $29, then $39 (checkout opening soon)</a></p>
 <p class="small">Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the <a href="faq.html">FAQ</a>.</p>
 </main>
 
 <footer>
 <p><a href="index.html">Home</a> · <a href="backup-gemini-chat-history.html">Backup guide</a> · <a href="export-gemini-chats-to-markdown.html">Export to Markdown</a> · <a href="gemini-chats-in-obsidian.html">Obsidian</a> · <a href="google-takeout-gemini-export.html">Takeout explained</a> · <a href="set-it-up-for-a-parent.html">Set it up for a parent</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></p>
-<p>Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.</p>
+<p>Keepsake is an independent tool for backing up your own AI chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.</p>
 </footer>
 </div>
+<script>(function(){var ua=navigator.userAgent,b='Chrome';if(/Edg\//.test(ua))b='Edge';else if(/OPR\//.test(ua))b='Opera';else if(/Vivaldi\//.test(ua))b='Vivaldi';else if(/Arc\//.test(ua))b='Arc';else if(navigator.brave)b='Brave';if(b!=='Chrome')document.querySelectorAll('[data-browser-cta]').forEach(function(e){e.textContent=e.textContent.replace('Chrome',b);});})();</script>
 </body>
 </html>

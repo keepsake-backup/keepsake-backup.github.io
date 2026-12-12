@@ -1,27 +1,25 @@
 # Keepsake
 
-Auto-backup your Gemini chats to a Markdown folder on your own computer.
-Grok, ChatGPT, and Claude chats back up the same way, all inside one
-base folder laid out by a customizable subfolder pattern; Gemini is
-the default provider.
+Back up Gemini, Grok, ChatGPT, and Claude chats as Markdown
+files on your own computer, in one base folder.
 
 This repository hosts the public Keepsake website and the downloadable
 extension package only. The extension source code is not published here.
 
 - Website: https://keepsake-backup.github.io/
-- Download: https://keepsake-backup.github.io/keepsake-v0.5.7.zip
+- Download: https://keepsake-backup.github.io/keepsake-v0.5.8.zip
 - Install guide: [install-guide.md](install-guide.md)
-- Checksum: [keepsake-v0.5.7.zip.sha256](keepsake-v0.5.7.zip.sha256)
+- Checksum: [keepsake-v0.5.8.zip.sha256](keepsake-v0.5.8.zip.sha256)
 - Version manifest: [version.json](version.json) — installed
   copies check this static file at most once a day to notice new
   versions; it is published together with the ZIP it points at.
 
 ## Current package
 
-- Version: 0.5.7
+- Version: 0.5.8
 - Packaged: 2026-12-12
-- File: `keepsake-v0.5.7.zip`
-- SHA256: `0321fe99a9d689405aabf7795e07449b9c6ea3bd5b9263a8ea3ece9678bbeacb`
+- File: `keepsake-v0.5.8.zip`
+- SHA256: `fc62ad7d613f3984e4481660df3f4d6f1d481383380e3323592f9259906a51bb`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
@@ -30,7 +28,7 @@ updated with it.
 Verify a download with:
 
 ```sh
-shasum -a 256 -c keepsake-v0.5.7.zip.sha256
+shasum -a 256 -c keepsake-v0.5.8.zip.sha256
 ```
 
 Free manual sync of the last 7 days; a $29 founding one-time lifetime license (regular $39) adds

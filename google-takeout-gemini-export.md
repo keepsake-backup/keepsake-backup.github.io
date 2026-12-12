@@ -47,7 +47,7 @@ Takeout for history, our free [converter script](https://keepsake-backup.github.
 
 Use Takeout if you want an occasional official snapshot, or you are closing an account and want everything Google will hand over, once. Use Keepsake if you want your Gemini history backed up continuously as files you can actually read and search — the difference between an export and a backup. Plenty of people reasonably do both: Takeout once a year, Keepsake every hour. For the full comparison, including one-click exporters, see [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) and [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html).
 
-[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.8/keepsake-v0.5.8.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
@@ -55,4 +55,4 @@ The honest caveat applies here too: Keepsake reads through Gemini's internal web
 
 [Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
 
-Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.
+Keepsake is an independent tool for backing up your own AI chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.

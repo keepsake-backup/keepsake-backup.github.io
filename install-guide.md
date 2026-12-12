@@ -138,7 +138,6 @@ specifically; choose to keep it.
    conversation, named `YYYY-MM-DD Title (conversation-id).md`,
    with frontmatter and one section per turn.
 
-![One Markdown file per conversation, frontmatter included](assets/store/screenshot-2-markdown-folder.png)
 
 **Gentle pacing:** Keepsake uses each provider's unofficial web
 endpoints, so it syncs like a person browsing on every

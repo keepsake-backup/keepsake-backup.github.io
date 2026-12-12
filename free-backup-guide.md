@@ -7,7 +7,7 @@
 
 # Back up your AI chats for free
 
-Honestly? You can get everything that matters without paying us. Official exports cover your old history, free Keepsake keeps recent Gemini chats synced if you click Sync now and then, and the paid license is just convenience: scheduled auto-sync of every configured account, full-history backfill inside Keepsake, and attachment downloads. No hostage situation.
+Honestly? You can get everything that matters without paying us. Official exports cover your old history, free Keepsake keeps recent chats synced if you click Sync now and then, and the paid license is just convenience: scheduled auto-sync of every configured account, full-history backfill inside Keepsake, and attachment downloads. No hostage situation.
 
 ## Gemini: Takeout for history + free Keepsake for new chats
 
@@ -47,10 +47,10 @@ Grok has no per-chat export button. Use **Settings → Data Controls → Downloa
 
 Convenience, only. Paid Keepsake ($29 founding price once, regular $39) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.
 
-[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.8/keepsake-v0.5.8.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the [FAQ](https://keepsake-backup.github.io/faq.html).
 
 [Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
 
-Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.
+Keepsake is an independent tool for backing up your own AI chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.
