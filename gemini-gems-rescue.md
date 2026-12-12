@@ -1,7 +1,5 @@
 <!-- Canonical: https://keepsake-backup.github.io/gemini-gems-rescue.html | Markdown twin generated from the HTML page; do not edit by hand. -->
 
-[Keepsake](https://keepsake-backup.github.io/index.html)
-
 [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 [Free route](https://keepsake-backup.github.io/free-backup-guide.html)
 [FAQ](https://keepsake-backup.github.io/faq.html)
@@ -69,7 +67,7 @@ One extra snapshot worth requesting while you are at it: in Takeout, the separat
 
 If clicking Sync weekly sounds like exactly the kind of remembering that fails, that is what paid Keepsake is for: scheduled auto-sync while Chrome is open, full-history backfill, and attachment downloads into your folder, $29 founding lifetime (regular $39). Convenience only — the Gem rescue above and the free route need no purchase, and no purchase substitutes for them.
 
-[Download Keepsake free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip) [The free backup route](https://keepsake-backup.github.io/free-backup-guide.html) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip) [The free backup route](https://keepsake-backup.github.io/free-backup-guide.html) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 ## Sources
 

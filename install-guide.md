@@ -5,8 +5,8 @@ chats to a Markdown folder on your own computer. It is
 distributed directly as a ZIP — there is no Chrome Web Store listing, and that is deliberate: no store
 account, no gatekeeper, the same file for everyone.
 
-- **Free:** download `keepsake-v0.5.6.zip` from the landing page:
-  `https://keepsake-backup.github.io/keepsake-v0.5.6.zip`
+- **Free:** download `keepsake-v0.5.7.zip` from the landing page:
+  `https://keepsake-backup.github.io/keepsake-v0.5.7.zip`
 - **Paid ($29 founding lifetime, regular $39):** the same ZIP plus a license key,
   delivered through the SwapSS storefront after crypto payment.
   Checkout is opening soon; until the buy link is live on the
@@ -28,7 +28,7 @@ the side panel / setup page when a newer version exists —
 download from the notice, replace the folder's contents, click
 reload. The landing page shows the current version next to the
 download, with a
-[SHA-256 checksum](https://keepsake-backup.github.io/keepsake-v0.5.6.zip.sha256)
+[SHA-256 checksum](https://keepsake-backup.github.io/keepsake-v0.5.7.zip.sha256)
 so you can verify the file you got.
 
 ![Keepsake popup and the Markdown folder it fills](assets/store/screenshot-1-auto-backup.png)
@@ -50,8 +50,8 @@ so you can verify the file you got.
 
 ## Install (Load unpacked)
 
-1. Download `keepsake-v0.5.6.zip` — free from the landing page
-   (`https://keepsake-backup.github.io/keepsake-v0.5.6.zip`), or from your SwapSS delivery if you
+1. Download `keepsake-v0.5.7.zip` — free from the landing page
+   (`https://keepsake-backup.github.io/keepsake-v0.5.7.zip`), or from your SwapSS delivery if you
    bought the paid license. Optionally verify the checksum
    published next to the download.
 2. Unzip it somewhere you won't delete it — for example, a
@@ -109,7 +109,12 @@ specifically; choose to keep it.
    the folder picker opens, which is why setup doesn't live
    there).
 3. In setup, choose one **base folder** for every provider and
-   account (create it first if needed). The **Accounts** list
+   account. Create one named **Keepsake** first if you don't
+   have one yet. Already archiving into a folder with another
+   name (such as “Gemini chats”)? Keep using it — upgrading
+   never renames or moves your archive, and no migration is
+   needed. If you do rename the folder yourself, pick it again
+   with **Change base folder…** (see Troubleshooting). The **Accounts** list
    shows a card per provider/account, named by email (rename any
    card to e.g. "Work" or "Personal" — the name is only a label
    and never changes its folder). Open the card you want,
@@ -161,12 +166,13 @@ its own.
 
 **Folder layout:** everything archives inside the one base
 folder, laid out by the **subfolder pattern** in setup step 1.
-The default pattern, `{provider}/{account}/{project}`, keeps
-the original layout: Gemini account 0 in the base folder
-itself, extra Google accounts in `account-N/`, Grok/ChatGPT/
-Claude in `grok/` / `chatgpt/` / `claude/`, and project chats
-in `projects/<name (id)>/` inside their archive (attachments
-in `_attachments/` beside each chat). You can reorder the
+The default pattern, `{provider}/{account}/{project}`, lays
+every archive out as provider/account inside the base folder:
+`gemini/account-0/`, `gemini/account-1/` for another Google
+account, `grok/account-0/`, `claude/account-0/`, and project
+chats in `projects/<name (id)>/` inside their archive
+(attachments in `_attachments/` beside each chat). Older
+archives keep their recorded paths and migrate on next save. You can reorder the
 tokens or mix in your own folder names — for example
 `AI chats/{provider}/{account}/{project}` — with a live
 preview of example paths; all three tokens are required so

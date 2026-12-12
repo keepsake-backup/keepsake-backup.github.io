@@ -1,7 +1,5 @@
 <!-- Canonical: https://keepsake-backup.github.io/ | Markdown twin generated from the HTML page; do not edit by hand. -->
 
-[Keepsake](https://keepsake-backup.github.io/index.html)
-
 [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
 [FAQ](https://keepsake-backup.github.io/faq.html)
@@ -11,10 +9,10 @@
 
 If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own. Gemini is the headline; Grok, ChatGPT, and Claude chats back up the same way from their account cards on the setup page, all inside one base folder you pick, laid out by a subfolder pattern you can customize (the default keeps each archive separate, exactly where it has always been).
 
-[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip)
+[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip)
 [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
-Current version: 0.5.6. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake-v0.5.6.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
+Current version: 0.5.7. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake-v0.5.7.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
 
 **Free:** manual sync of the last 7 days, no account, no card. **Paid, $29 founding price once** (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today. We are setting up one checkout that takes card or crypto; the exact options will be shown there before you pay, so there is no need to buy crypto just for Keepsake. Want a note when checkout opens? Email [slippery@muse.ai](mailto:slippery@muse.ai?subject=Keepsake%20checkout). A license key simply unlocks the paid features in the same install, and the key is verified offline in the extension.
 
@@ -37,15 +35,16 @@ Every account in one place, each with its own folder, saved count, and auto-sync
 Files like this, in your folder, readable in any text editor or Obsidian vault — no proprietary database, nothing to export later. This example is from a real test account: 3 conversations synced, 4 generated images downloaded into `_attachments/`.
 
 ```
-Gemini chats/
-├── 2026-12-11 Generate an image of a blue corn taco with crispy cheese ed… (20759fabdfac0bc2).md
-├── 2026-12-11 Say hello in one word (03b09f193a8c9744).md
-├── 2026-12-11 …one more conversation….md
-└── _attachments/
-    ├── watermarked_img_4988079294335931830-dd15ebea.jpg
-    ├── watermarked_img_2095753207327326569-ebcdc276.jpg
-    ├── watermarked_img_1349699325903959735-ce6382a8.jpg
-    └── watermarked_img_13191231303996163995-55dec7bc.jpg
+Keepsake/
+└── gemini/account-0/
+    ├── 2026-12-11 Generate an image of a blue corn taco with crispy cheese ed… (20759fabdfac0bc2).md
+    ├── 2026-12-11 Say hello in one word (03b09f193a8c9744).md
+    ├── 2026-12-11 …one more conversation….md
+    └── _attachments/
+            ├── watermarked_img_4988079294335931830-dd15ebea.jpg
+        ├── watermarked_img_2095753207327326569-ebcdc276.jpg
+        ├── watermarked_img_1349699325903959735-ce6382a8.jpg
+        └── watermarked_img_13191231303996163995-55dec7bc.jpg
 ```
 
 One conversation, as saved — Markdown on the left, rendered preview on the right:
@@ -128,7 +127,7 @@ Nothing you already saved is ever deleted or locked by a tier change. Removing a
 
 **What "lifetime" means:** your key never expires and there is no subscription — for as long as Keepsake is maintained and your provider still lets it reach your chats. Providers can change or block their unofficial web APIs at any time; we will make a best-effort attempt to fix breakage, but lifetime is not a promise of indefinite updates. If a provider break is permanent, there is a refund remedy. Plain-English details in the [license terms](https://keepsake-backup.github.io/terms.html) and [FAQ](https://keepsake-backup.github.io/faq.html).
 
-[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 ## Install in a few minutes
 
@@ -140,7 +139,7 @@ Keepsake is distributed directly as a ZIP, not through the Chrome Web Store — 
 
 - Make sure you are signed in to Gemini in that Chrome profile (or to Grok, ChatGPT, or Claude, if you pick one of those providers).
 
-- Click the Keepsake icon, choose the folder where your archive should live, and click **Sync**. Each conversation is written to your folder as it downloads.
+- Click the Keepsake icon, choose your base folder — create one named `Keepsake` if you don't have one yet (an existing folder with another name works too; nothing needs renaming) — and click **Sync**. Each conversation is written to your folder as it downloads.
 
 - Optional, paid: paste your license key in the popup's *Plan* row, pick *Full sync once, then since last sync*, and set auto-sync to hourly. After that, you can stop thinking about it.
 
@@ -189,7 +188,7 @@ More: [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporte
 
 **Who do I ask for help?** Email [slippery@muse.ai](mailto:slippery@muse.ai). One person reads it.
 
-[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 [Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
 

@@ -1,7 +1,5 @@
 <!-- Canonical: https://keepsake-backup.github.io/faq.html | Markdown twin generated from the HTML page; do not edit by hand. -->
 
-[Keepsake](https://keepsake-backup.github.io/index.html)
-
 [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
 [FAQ](https://keepsake-backup.github.io/faq.html)
@@ -67,7 +65,7 @@ No. Auto-sync (paid plan) runs on its schedule — every 15 minutes, hourly, eve
 
 ## I never chose a folder. Where did my sync go?
 
-Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Choose a folder to save into it, or click **Download ZIP instead** to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed.
+Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Create a folder named `Keepsake` and choose it (an existing folder with another name, such as `Gemini chats`, keeps working — no rename or migration needed), or click **Download ZIP instead** to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed.
 
 ## What happens to attachments and generated images?
 

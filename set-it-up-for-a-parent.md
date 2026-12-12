@@ -1,7 +1,5 @@
 <!-- Canonical: https://keepsake-backup.github.io/set-it-up-for-a-parent.html | Markdown twin generated from the HTML page; do not edit by hand. -->
 
-[Keepsake](https://keepsake-backup.github.io/index.html)
-
 [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
 [FAQ](https://keepsake-backup.github.io/faq.html)
@@ -25,7 +23,7 @@ Plenty of people use Gemini every day — for recipes, letters, research, planni
 
 - **On their computer, in their Chrome profile:** install Keepsake and pin it to the toolbar so it is visible. Make sure Gemini is signed in with their account in that profile.
 
-- **Choose the folder together.** Somewhere that is already backed up is ideal — a folder in Dropbox or iCloud Drive, or Documents if that is what they have. Name it something obvious, like `Gemini chats`. Show them where it is; being able to open the folder and see their conversations as files is the moment it clicks.
+- **Choose the folder together.** Somewhere that is already backed up is ideal — a folder in Dropbox or iCloud Drive, or Documents if that is what they have. Name it `Keepsake`. Show them where it is; being able to open the folder and see their conversations as files is the moment it clicks.
 
 - **Run the free sync first.** Click **Sync** and let the last 7 days land in the folder. Open one file together so they see it is just their chat, as text.
 
@@ -33,9 +31,9 @@ Plenty of people use Gemini every day — for recipes, letters, research, planni
 
 - **Backfill and automate.** Choose *Full sync once, then since last sync* and click Sync. With a long history this first run can take a while — start it, let it run, check back. Then set auto-sync to *Every hour*. After the full sync completes cleanly, the range switches itself to incremental, and hourly runs only fetch what is new.
 
-- **Leave a note.** One line is enough: "Your Gemini chats back themselves up to the `Gemini chats` folder. If the Keepsake icon ever shows a **!**, click it and allow folder access — or just call me." Put the [FAQ](https://keepsake-backup.github.io/faq.html) link with it.
+- **Leave a note.** One line is enough: "Your Gemini chats back themselves up to the `Keepsake` folder. If the Keepsake icon ever shows a **!**, click it and allow folder access — or just call me." Put the [FAQ](https://keepsake-backup.github.io/faq.html) link with it.
 
-[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 

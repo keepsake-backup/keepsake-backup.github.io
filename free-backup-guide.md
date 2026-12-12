@@ -1,7 +1,5 @@
 <!-- Canonical: https://keepsake-backup.github.io/free-backup-guide.html | Markdown twin generated from the HTML page; do not edit by hand. -->
 
-[Keepsake](https://keepsake-backup.github.io/index.html)
-
 [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
 [FAQ](https://keepsake-backup.github.io/faq.html)
@@ -49,7 +47,7 @@ Grok has no per-chat export button. Use **Settings → Data Controls → Downloa
 
 Convenience, only. Paid Keepsake ($29 founding price once, regular $39) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.
 
-[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.6/keepsake-v0.5.6.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.7/keepsake-v0.5.7.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the [FAQ](https://keepsake-backup.github.io/faq.html).
 

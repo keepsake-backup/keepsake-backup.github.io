@@ -15,7 +15,7 @@
 .wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}header{border-bottom:2px solid #000;padding:16px 0}nav a{margin-right:16px;color:#000}
 a{color:#0645ad;text-decoration:underline;text-underline-offset:3px}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.015em;line-height:1.05;font-size:3.1rem;color:#1a1a18}h2{color:#1a1a18}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
 .lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
-::selection{background:#0645ad;color:#fff}:focus-visible{outline:3px solid #0645ad;outline-offset:2px}pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}.brand{display:inline-flex;align-items:center;gap:12px;color:#1a1a18;text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1}.brand img{width:44px;height:44px;display:block}header nav{margin-top:14px}
+::selection{background:#0645ad;color:#fff}:focus-visible{outline:3px solid #0645ad;outline-offset:2px}pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}.brand{display:inline-flex;align-items:center;gap:12px;color:#1a1a18;text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1}.brand img{width:185px;max-width:70vw;height:auto;display:block}header nav{margin-top:14px}
 </style>
 <!-- ai-seo:start -->
 <link rel="alternate" type="text/markdown" href="faq.md">
@@ -103,7 +103,7 @@ a{color:#0645ad;text-decoration:underline;text-underline-offset:3px}h1{font-fami
           "name": "I never chose a folder. Where did my sync go?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Choose a folder to save into it, or click Download ZIP instead to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed."
+            "text": "Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Create a folder named Keepsake and choose it (an existing folder with another name, such as Gemini chats, keeps working — no rename or migration needed), or click Download ZIP instead to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed."
           }
         },
         {
@@ -252,12 +252,14 @@ a{color:#0645ad;text-decoration:underline;text-underline-offset:3px}h1{font-fami
 }
 </script>
 <!-- ai-seo:end -->
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
 </head>
 <body>
 <div class="wrap">
 <header>
-<a class="brand" href="index.html"><img src="logo.svg" alt="" width="44" height="44">Keepsake</a>
+<a class="brand" href="index.html"><img src="logo.svg" alt="Keepsake" width="185" height="44"></a>
 <nav aria-label="Site">
 <a href="backup-gemini-chat-history.html">Backup guide</a>
 <a href="gemini-chats-in-obsidian.html">Obsidian</a>
@@ -309,7 +311,7 @@ a{color:#0645ad;text-decoration:underline;text-underline-offset:3px}h1{font-fami
 <p>No. Auto-sync (paid plan) runs on its schedule — every 15 minutes, hourly, every 6 hours, or daily — only while Chrome is open, capturing every configured account in sequence (selected first), each with its own range, pacing, and daily cap. That is a Chrome extension limitation, and it is also why the incremental design matters: each run only fetches new or updated conversations since the last one, so the first run after Chrome reopens catches up cheaply. If folder permission has lapsed in the meantime, the capture waits in the extension (the toolbar icon shows a <strong>!</strong>) until you open the popup and re-grant it.</p>
 
 <h2>I never chose a folder. Where did my sync go?</h2>
-<p>Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Choose a folder to save into it, or click <strong>Download ZIP instead</strong> to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed.</p>
+<p>Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Create a folder named <code>Keepsake</code> and choose it (an existing folder with another name, such as <code>Gemini chats</code>, keeps working — no rename or migration needed), or click <strong>Download ZIP instead</strong> to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed.</p>
 
 <h2>What happens to attachments and generated images?</h2>
 <p>On the free plan, attachments are linked to their original provider URL in the Markdown. Those links can expire, so free-plan archives are best for the text. On the paid plan, attachments and generated media are downloaded into an <code>_attachments/</code> subfolder and linked locally (images inline), so the archive is self-contained. If a file cannot be downloaded, the Markdown falls back to the original provider URL and a later sync retries. (Claude attachments are linked this way for now, on both plans.) Upgrading refetches conversations first saved on the free plan so their attachments download too.</p>
