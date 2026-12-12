@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Convert a Muse "Download your agent data" export to Markdown.
+
+Free companion to Keepsake. Standard library only; runs locally, uploads
+nothing.
+
+Usage:
+  python3 muse-to-markdown.py <export> [output-folder] [--dry-run] [--force]
+
+In Muse: Settings -> Data controls -> Download your agent data.
+<export> may be that .zip or the unzipped folder (root manifest.json).
+
+Output: one Markdown file per transcript under <output>/muse/account-0/,
+grouped by each turn's transcript_file (the export names no conversation
+ids). Workspace files bundled in the export are copied, size-checked
+against the manifest, to muse/account-0/workspace/. Files end with a
+"## Your notes" section; re-running preserves notes and replaces older
+generated copies of the same transcript. Existing files this script did
+not generate are never overwritten unless --force is given. Symlinks are
+never followed, and archive paths that escape the export are refused.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+import unicodedata
+import zipfile
+import zlib
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+__version__ = "1.0.0"
+MAX_MANIFEST_BYTES = 512 << 20
+MAX_FILE_BYTES = 2 << 30
+NOTES_HEADING = "## Your notes"
+NOTES_MARKER = "<!-- keepsake:notes -->"
+GENERATED_MARKER = "<!-- keepsake:generated muse -->"
+ARCHIVE_SUBDIR = Path("muse") / "account-0"
+WINDOWS_RESERVED = {"con", "prn", "aux", "nul"} | {
+    f"{p}{n}" for p in ("com", "lpt") for n in range(1, 10)}
+ARCHIVE_ERRORS = (OSError, EOFError, RuntimeError, NotImplementedError,
+                  zipfile.BadZipFile, zlib.error)
+
+
+class ExportError(Exception):
+    pass
+
+
+def safe_member_name(name):
+    """Normalize an archive member name, refusing escapes."""
+    if not isinstance(name, str) or not name:
+        raise ExportError("export contains an unnamed file")
+    name = name.replace("\\", "/")
+    parts = [p for p in name.split("/") if p not in ("", ".")]
+    if name.startswith("/") or ".." in parts or not parts:
+        raise ExportError(f"unsafe path in export: {name!r}")
+    return "/".join(parts)
+
+
+def read_entries(source):
+    """Return {member_name: bytes} for a zip or folder export."""
+    source = Path(source)
+    entries = {}
+    if source.is_dir():
+        root = source.resolve()
+        for path in sorted(source.rglob("*")):
+            if path.is_symlink() or not path.is_file():
+                continue
+            if root not in path.resolve().parents:
+                continue
+            name = safe_member_name(path.relative_to(source).as_posix())
+            if path.stat().st_size > MAX_FILE_BYTES:
+                raise ExportError(f"file too large in export: {name}")
+            entries[name] = path.read_bytes()
+    elif source.is_file():
+        try:
+            with zipfile.ZipFile(source) as zf:
+                for info in zf.infolist():
+                    if info.is_dir():
+                        continue
+                    name = safe_member_name(info.filename)
+                    if info.file_size > MAX_FILE_BYTES:
+                        raise ExportError(f"file too large in export: {name}")
+                    entries[name] = zf.read(info)
+        except ARCHIVE_ERRORS as exc:
+            raise ExportError(f"cannot read export zip: {exc}") from exc
+    else:
+        raise ExportError(f"export not found: {source}")
+    return entries
+
+
+def parse_time(value, label):
+    if not isinstance(value, str) or not value:
+        raise ExportError(f"manifest {label} is missing")
+    text = value.replace("Z", "+00:00")
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError as exc:
+        raise ExportError(f"manifest {label} is not a timestamp: {value!r}") from exc
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc)
+
+
+def load_manifest(entries):
+    raw = entries.get("manifest.json")
+    if raw is None:
+        raise ExportError(
+            "no root manifest.json — is this a Muse agent-data export? "
+            "(Settings -> Data controls -> Download your agent data)")
+    if len(raw) > MAX_MANIFEST_BYTES:
+        raise ExportError("manifest.json is implausibly large")
+    try:
+        manifest = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ExportError(f"manifest.json is not valid JSON: {exc}") from exc
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("turns"), list) \
+            or not isinstance(manifest.get("workspace_files"), list):
+        raise ExportError("unsupported Muse export manifest shape")
+    if not manifest["turns"]:
+        raise ExportError("export contains no conversation turns")
+    parse_time(manifest.get("exported_at"), "exported_at")
+    return manifest
+
+
+def clean_title(text, fallback):
+    title = re.sub(r"\s+", " ", text or "").strip()
+    title = re.sub(r"[#>*_`\[\]]", "", title)[:80].strip(" .-")
+    return title or fallback
+
+
+def slug(text):
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    text = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
+    if text in WINDOWS_RESERVED:
+        text += "-file"
+    return text[:60] or "chat"
+
+
+def yaml_quote(value):
+    return json.dumps(str(value), ensure_ascii=False)
+
+
+def group_turns(manifest):
+    groups = defaultdict(list)
+    seen_ids = set()
+    for index, turn in enumerate(manifest["turns"]):
+        if not isinstance(turn, dict) or turn.get("role") not in ("user", "assistant") \
+                or not isinstance(turn.get("content"), str):
+            raise ExportError(f"turn {index} has an unsupported shape")
+        turn_id = turn.get("turn_id")
+        if turn_id in seen_ids:
+            continue
+        seen_ids.add(turn_id)
+        transcript = turn.get("transcript_file") or "main"
+        groups[str(transcript)].append(turn)
+    for turns in groups.values():
+        turns.sort(key=lambda t: parse_time(t.get("created_at"), "turn created_at"))
+    return groups
+
+
+def render(transcript, turns, exported_at):
+    first_user = next((t["content"] for t in turns if t["role"] == "user"), "")
+    title = clean_title(first_user, "Muse chat")
+    created = parse_time(turns[0].get("created_at"), "turn created_at")
+    updated = parse_time(turns[-1].get("created_at"), "turn created_at")
+    channels = sorted({c for t in turns for c in (t.get("channels") or [])
+                       if isinstance(c, str)})
+    digest = hashlib.sha256(transcript.encode()).hexdigest()[:12]
+    lines = [
+        "---",
+        "platform: muse",
+        f"conversation_id: {yaml_quote('muse-' + digest)}",
+        f"title: {yaml_quote(title)}",
+        f"created_at: {created.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+        f"updated_at: {updated.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+        f"exported_at: {yaml_quote(exported_at)}",
+        "tags: [keepsake, keepsake/muse]",
+        f"message_count: {len(turns)}",
+    ]
+    if channels:
+        lines.append("channels: [" + ", ".join(yaml_quote(c) for c in channels) + "]")
+    lines += ["---", "", f"# {title}", ""]
+    for turn in turns:
+        when = parse_time(turn.get("created_at"), "turn created_at")
+        who = "User" if turn["role"] == "user" else "Assistant"
+        lines += [f"## Turn · {when.strftime('%Y-%m-%d %H:%M:%S')}", "",
+                  f"**{who}**", "", turn["content"].strip() or
+                  "[Muse message has no exported text]", ""]
+    lines += [GENERATED_MARKER, NOTES_MARKER, NOTES_HEADING, ""]
+    filename = f"{created.strftime('%Y-%m-%d')} {slug(title)} ({digest}).md"
+    return filename, "\n".join(lines), digest
+
+
+def preserved_notes(path):
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return ""
+    marker = text.rfind(NOTES_MARKER)
+    if marker == -1:
+        return ""
+    tail = text[marker + len(NOTES_MARKER):]
+    tail = tail.split(NOTES_HEADING, 1)[-1]
+    return tail.strip("\n")
+
+
+def atomic_write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".keepsake-")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def write_generated(path, text, force):
+    if path.exists() and not force:
+        existing = path.read_bytes().decode("utf-8", "replace")
+        if GENERATED_MARKER not in existing:
+            raise ExportError(
+                f"refusing to overwrite a file this script did not generate: "
+                f"{path} (use --force)")
+    notes = preserved_notes(path) if path.exists() else ""
+    if notes:
+        text = text.rstrip("\n") + "\n" + notes + "\n"
+    atomic_write(path, text.encode("utf-8"))
+
+
+def safe_workspace_path(value):
+    parts = []
+    for part in str(value).replace("\\", "/").split("/"):
+        if part in ("", ".", ".."):
+            continue
+        part = re.sub(r'[\x00-\x1f<>:"|?*]', "-", part).strip(" .")
+        if part:
+            parts.append(part)
+    return Path(*parts) if parts else None
+
+
+def copy_workspace(entries, manifest, out_dir, force, dry_run):
+    copied = 0
+    for item in manifest["workspace_files"]:
+        if not isinstance(item, dict):
+            continue
+        bundled = item.get("bundled_file_path")
+        if not isinstance(bundled, str) or not bundled:
+            continue
+        member = safe_member_name(bundled)
+        data = entries.get(member)
+        if data is None:
+            raise ExportError(f"export is missing declared workspace file: {member}")
+        declared = item.get("size_bytes")
+        if isinstance(declared, int) and declared != len(data):
+            raise ExportError(f"workspace file size differs from manifest: {member}")
+        rel = safe_workspace_path(item.get("workspace_path") or member)
+        if rel is None:
+            continue
+        target = out_dir / "workspace" / rel
+        if dry_run:
+            copied += 1
+            continue
+        if target.exists() and not force and target.read_bytes() != data:
+            raise ExportError(
+                f"refusing to overwrite changed workspace file: {target} "
+                "(use --force)")
+        atomic_write(target, data)
+        copied += 1
+    return copied
+
+
+def convert(source, output, force=False, dry_run=False):
+    entries = read_entries(source)
+    manifest = load_manifest(entries)
+    groups = group_turns(manifest)
+    out_dir = Path(output) / ARCHIVE_SUBDIR
+    written = []
+    for transcript, turns in sorted(groups.items()):
+        filename, text, digest = render(transcript, turns, manifest["exported_at"])
+        target = out_dir / filename
+        if dry_run:
+            written.append(target)
+            continue
+        # Remove older generated copies of this transcript (title may change).
+        if out_dir.is_dir():
+            for old in out_dir.glob(f"*({digest}).md"):
+                if old != target and GENERATED_MARKER in old.read_bytes().decode(
+                        "utf-8", "replace"):
+                    notes = preserved_notes(old)
+                    if notes and not preserved_notes(target):
+                        text = text.rstrip("\n") + "\n" + notes + "\n"
+                    old.unlink()
+        write_generated(target, text, force)
+        written.append(target)
+    copied = copy_workspace(entries, manifest, out_dir, force, dry_run)
+    return written, copied
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Convert a Muse agent-data export to Markdown.")
+    parser.add_argument("export", help="Muse export .zip or unzipped folder")
+    parser.add_argument("output", nargs="?", default="Keepsake",
+                        help="base folder (default: Keepsake)")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--force", action="store_true",
+                        help="overwrite files this script did not generate")
+    parser.add_argument("--version", action="version",
+                        version=f"muse-to-markdown {__version__}")
+    args = parser.parse_args(argv)
+    try:
+        written, copied = convert(args.export, args.output, args.force, args.dry_run)
+    except ExportError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    verb = "would write" if args.dry_run else "wrote"
+    print(f"{verb} {len(written)} conversation file(s) and "
+          f"{copied} workspace file(s) under "
+          f"{Path(args.output) / ARCHIVE_SUBDIR}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

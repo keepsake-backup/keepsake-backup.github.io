@@ -43,11 +43,15 @@ On web or Claude Desktop (not iOS/Android): **Settings → Privacy → Export da
 
 Grok has no per-chat export button. Use **Settings → Data Controls → Download account data** on grok.com (also reachable via the xAI account data page); xAI emails a ZIP whose `prod-grok-backend.json` holds conversations as raw, undocumented JSON. Complete but not human-readable, and a snapshot — request again for newer chats. Treat the whole archive as sensitive: account exports can contain session/billing data beside the chats.
 
+## Muse: official export + converter
+
+In Muse: **Settings → Data controls → Download your agent data**. The ZIP holds a `manifest.json` with every turn (text, time, channel) plus your workspace files. Convert it to readable Markdown with our free script: [muse-to-markdown.py](https://keepsake-backup.github.io/muse-to-markdown.py) (Python 3, standard library only, runs locally). `python3 muse-to-markdown.py muse-export.zip Keepsake` It writes one file per transcript into `Keepsake/muse/account-0/` and copies bundled workspace files, size-checked, into `muse/account-0/workspace/`. The export records no models or tool calls, and it is a snapshot — download again for newer chats. Treat the ZIP as sensitive: it contains your whole agent workspace.
+
 ## So why pay?
 
 Convenience, only. Paid Keepsake ($29 founding price once, regular $39; checkout opening soon, planned to take card or crypto) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.10/keepsake-v0.5.10.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.11/keepsake-v0.5.11.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the [FAQ](https://keepsake-backup.github.io/faq.html).
 
