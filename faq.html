@@ -16,6 +16,233 @@
 a{color:#000;text-decoration:underline;text-underline-offset:3px}h1{line-height:1.15;font-size:2.2rem}h2{margin-top:2.2em;border-top:1px solid #000;padding-top:.6em}
 .lede{font-size:1.15rem}code{background:#f2f2f2;padding:1px 5px}footer{border-top:2px solid #000;margin-top:48px;padding-top:16px;font-size:.9rem}.small{font-size:.92rem}
 </style>
+<!-- ai-seo:start -->
+<link rel="alternate" type="text/markdown" href="faq.md">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I install Keepsake? Why is it not in the Chrome Web Store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keepsake is distributed directly as a ZIP: the free version downloads from this site, and the paid version is the same ZIP plus a license key delivered through SwapSS. To install, unzip it somewhere permanent, open your extensions page (chrome://extensions, edge://extensions, brave://extensions, or Arc's extensions page), turn on Developer mode, click Load unpacked, and select the unzipped folder. Skipping the store keeps Keepsake free of store accounts and gatekeepers; the trade-off is a few extra install steps and manual updates (replace the folder, click reload). Chrome may occasionally nag about developer-mode extensions — that is standard for any Load-unpacked install, not a warning about Keepsake. Keepsake is built and tested in Chrome; Edge, Brave, and Arc support the same extension and folder-picking APIs and should work the same way, but they are not tested as thoroughly. Firefox and Safari do not support the folder-picking API Keepsake relies on, so Keepsake does not run there. Step by step, with troubleshooting: the install guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Keepsake's interface — popup, side panel, or setup page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All three are the same Keepsake. In Chrome, clicking the toolbar icon opens the Keepsake side panel next to your tab, showing the account you have open (Gemini by default; Grok, ChatGPT, and Claude too) with its status, Sync, recently saved chats, and progress; it stays open while you pick a folder and while a sync runs. First install opens the setup page in a tab automatically: its Accounts list is a card per provider/account — Sync now on the card, Open for that account's folder, range, and plan settings, and an Include in auto-sync switch per card. In Edge, Brave, and Arc, where the side-panel API varies, the toolbar popup is the main surface and its Setup link opens the same setup page in a tab — folder picking lives there because Chrome closes the popup when the folder picker opens. Whichever surface you use, the folder, accounts, license, and sync state are shared. The footer shows your installed version and whether an update is available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Chrome keeps asking me to re-confirm folder permission. Is something broken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — that is Chrome, not Keepsake. Chrome grants extensions access to a folder for a limited time and may ask you to re-confirm it. When that happens, open the Keepsake popup and grant permission again; anything captured in the meantime is waiting inside the extension and will be written to your folder once permission is back. Opening the popup never downloads anything by itself, so there is no surprise ZIP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Keepsake back up Grok, ChatGPT, or Claude too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — Gemini is the default and the headline, and the setup page's Accounts list has a card each for Grok, ChatGPT, and Claude as well (the popup/side panel shows one account at a time, switchable with its Provider control). Sign in to that provider in the same Chrome profile first. Opening Keepsake contacts only the selected provider; scheduled auto-sync (paid) captures every provider/account you have synced or explicitly included, one at a time, each with its own range and pacing — uncheck Include … in auto-sync in the popup or Include in auto-sync on the account's card to leave an account to manual Sync, and each account's last auto-sync result is shown on its card and in the popup. One account failing or waiting to be saved does not block the others. Each provider archives separately inside the one base folder you pick, laid out by the subfolder pattern in setup (default {provider}/{account}/{project}: Gemini's default account keeps the base folder itself, other Google accounts use account-N, Grok, ChatGPT, and Claude use grok / chatgpt / claude, and project chats sit in projects/<name (id)>/; ZIP exports use the same layout) with its own sync history, under the same free/paid plan. You can reorder the pattern's tokens or mix in your own folder names — AI chats/{provider}/{account}/{project}, for example — with a live preview before saving; all three tokens are required so archives stay separated. Changing the pattern does not move or delete existing files: each chat moves to the new layout the next time it is saved (its old copy is then removed and your notes carried over), and running a full sync migrates everything at once. Claude attachment files are linked rather than downloaded for now; Grok and ChatGPT attachments download on the paid plan like Gemini's."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I use more than one Google account. Can Keepsake back up each one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If Chrome is signed into more than one Google account, each gets its own card on the setup page's Accounts list — Sync now on a card archives that account, and Open shows its settings (the popup/side panel's Account control switches the account it shows); Detect signed-in lists the accounts Keepsake can reach and adds their cards. With the default subfolder pattern, your main account (account 0) archives into your base folder itself exactly as before, and each other account gets its own sync history and an account-N subfolder inside the same base folder, so archives never mix; ZIP exports use the same layout. Account numbers follow Chrome's sign-in order and can change when accounts sign in or out, so if you add or remove an account, re-check the card before syncing. Manual Sync archives the account you clicked; paid auto-sync then covers every account you have synced or included, one at a time, so you do not have to sync each card by hand. Accounts you have only looked at are never contacted on a schedule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I have thousands of conversations. How long will the first sync take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A while, on purpose. Keepsake uses the same unofficial web endpoints as the provider's own site (Gemini, Grok, ChatGPT, or Claude) — there is no official export API — so it paces itself like a person browsing to stay gentle on your account: spaced-out jittered requests, cool-off breaks between bursts (the UI counts them down, naming the provider), attachment downloads trickling slower, and a daily cap that spreads a huge backfill over several days. Progress and a time estimate are shown as conversations are found, files are written as they download, and an interrupted sync offers Resume rather than starting over. Later syncs are incremental, so the long run happens once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Could Keepsake get my account restricted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No tool using an unofficial API can promise zero risk, so Keepsake is built to minimize it: conservative human-like pacing by default, no parallel bursts, scheduled syncs only during active hours (7am–11pm) unless you change that, and an immediate hard stop — with no retries — if the provider ever rate-limits it or shows a captcha / unusual-activity challenge, on any provider. In that case Keepsake tells you to check that provider in your browser and resume manually later. An opt-in Go fast option under Advanced relaxes the pacing after a warning; it is off by default because faster, more automated-looking traffic is exactly what could draw restrictions. You can stop any sync at any time; everything already saved stays saved."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get my license key, and how do I activate it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After checkout, SwapSS delivers the same ZIP plus a license key starting with KEEP-. If you already installed the free version, keep that install — open Keepsake, paste the full key into the License key field in the popup's Plan row (or the setup page's Plan step), and click Activate. The plan should then read Paid. Activation is verified offline on your computer; there is no account and no activation server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does auto-sync run when Chrome is closed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Auto-sync (paid plan) runs on its schedule — every 15 minutes, hourly, every 6 hours, or daily — only while Chrome is open, capturing every configured account in sequence (selected first), each with its own range, pacing, and daily cap. That is a Chrome extension limitation, and it is also why the incremental design matters: each run only fetches new or updated conversations since the last one, so the first run after Chrome reopens catches up cheaply. If folder permission has lapsed in the meantime, the capture waits in the extension (the toolbar icon shows a !) until you open the popup and re-grant it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I never chose a folder. Where did my sync go?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Choose a folder to save into it, or click Download ZIP instead to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to attachments and generated images?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the free plan, attachments are linked to their original provider URL in the Markdown. Those links can expire, so free-plan archives are best for the text. On the paid plan, attachments and generated media are downloaded into an _attachments/ subfolder and linked locally (images inline), so the archive is self-contained. If a file cannot be downloaded, the Markdown falls back to the original provider URL and a later sync retries. (Claude attachments are linked this way for now, on both plans.) Upgrading refetches conversations first saved on the free plan so their attachments download too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I resumed an old conversation. Will the backup notice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A resumed conversation moves up Gemini's list with a new updated time, and Keepsake's Since last sync range includes a one-day safety overlap, so it is refetched and its file rewritten with the new turns. Unchanged conversations are skipped, so running Sync again is cheap and safe to repeat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why plain Markdown files instead of a Keepsake app or database?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the archive should outlive the tool that made it. Keepsake follows Steph Ango's “File over app” philosophy: apps and companies are temporary, while files in open, easy-to-read formats have a chance to last. So Keepsake writes one plain-text Markdown file per conversation into your folder, with downloaded attachments as ordinary files beside it. There is no Keepsake library to log into, no proprietary database, and no export step if you leave."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about projects, Gemini notebooks, and Gems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "New in 0.4.0: chats in a Claude, ChatGPT, or Grok project, a Gemini notebook, or with one of your own Gems archive into a projects/<Name> (<id>)/ folder inside that provider/account archive, with project frontmatter, attachments in the project folder, and a _project.md bundle holding the description, instructions where the provider exposes them, and knowledge/source file names. The bundle refreshes on every sync; project chats follow the same time range as ordinary chats. Plainly: these project endpoints are not yet live-proven against real signed-in accounts — they are built from public research and mock tests. If one does not match what a provider returns, your ordinary chats still save, the project failure is counted and shown as a warning, and the next sync retries; nothing fails silently. Knowledge/source file originals are not downloaded yet (names only), so for Gems facing Google's December 17, 2026 removal, still do the manual rescue below."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I write my own notes in a saved conversation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every conversation file ends with a divider, a <!-- keepsake:user-notes --> marker, and a Your notes heading. Write anything below the marker — takeaways, links, follow-ups — and when a later sync rewrites the file (new turns, a changed title), Keepsake replaces the generated conversation above the marker and keeps your notes verbatim, including when the file is renamed. Notes appended below a --- divider or a Your notes heading in files saved before this existed are carried over too. Your notes live only in the file and are never uploaded anywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does \"lifetime\" mean, exactly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means your key does not expire: no subscription, no renewal, no activation server that can switch it off — for as long as Keepsake is maintained and the provider you use still lets Keepsake reach your chats. It is not a promise that Google, xAI, OpenAI, or Anthropic will keep their unofficial web APIs working forever, and it is not a promise of indefinite updates from us. Those providers can change or block unofficial access at any time, sometimes permanently, and there may be no fix we can ship."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a provider changes its API and Keepsake breaks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Honestly: it can happen. Keepsake reads your chats through each provider's internal web API — the same one that provider's own website uses — and Google, xAI, OpenAI, or Anthropic can change or block that access at any time, without notice. There is no official export API to build on instead. What that means in practice:"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the paid plan sold for crypto? What about refunds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The paid plan is a one-time lifetime license: $29 at the founding price for the first ~100 licenses, $39 regular after that. Same key, same features either way — founding buyers just pay less for backing Keepsake early. Crypto checkout is what makes that shape possible with no account, no card on file, no subscription, and no license server: you pay once, you get a signed key, Keepsake verifies it offline on your computer. The trade-off is real — crypto payments cannot be charged back, and refunds are not automatic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do updates work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keepsake is distributed directly rather than through a browser store, so Chrome cannot auto-update it — but Keepsake will tell you when a new version exists. Once a day at most, the extension checks a small static file on this site to see what the current version is. That check sends nothing about you: no account, no license key, no chat information, not even your installed version (see the privacy policy). If a newer version is out, the toolbar icon shows an ↑ and the popup shows an update panel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google is removing Gemini Gems. Does Keepsake save my Gems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not reliably, and this one has a deadline, so plainly: 0.4.0 tries to save your own Gems' name, description, and instructions into a _project.md bundle, but that endpoint is not yet live-proven, and Keepsake does not download Gem knowledge files. Do not rely on it for this deadline. Google says Gems on personal accounts (18+) became read-only on November 17, 2026 and are removed from Gemini Apps on December 17, 2026, automatically recreated as skills with supported files. GitHub, audio, and video files, legacy .doc/.xls/.ppt files, archives, and anything over a skill's 100 MB file limit will not carry over, and after December 17 the files cannot be downloaded from the Gem. Before then, copy each Gem's name, description, and instructions into a file you control and download every knowledge file individually. Step by step, with sources: Save your Gemini Gems before December 17, 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Keepsake affiliated with Google?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Keepsake is an independent tool that backs up your own Gemini chats, at your direction, through your own signed-in session. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC, used here only to describe what Keepsake works with."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contact support at slippery@muse.ai. Include what you clicked, what the popup said, your browser, the Keepsake version (shown on the extensions page), and whether you are on the free or paid plan. For a key or refund question, include your SwapSS order ID or receipt. Never post your license key publicly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I just do this for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Takeout (My Activity → Gemini Apps) exports your old Gemini history, our free converter script makes it Markdown, and free Keepsake covers the last 7 days if you click Sync regularly. Paid adds auto-sync, full-history backfill, and attachment downloads — convenience only. Full guide, including ChatGPT/Claude/Grok official exports: Back up your AI chats for free."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Keepsake",
+          "item": "https://keepsake-backup.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ — Keepsake",
+          "item": "https://keepsake-backup.github.io/faq.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "FAQ — Keepsake",
+      "description": "Keepsake FAQ: folder permission lapses, signed-out Gemini sessions, license key problems, auto-sync while Chrome is open, ZIP fallback, attachments, resumed chats, Google API changes, and crypto refunds.",
+      "url": "https://keepsake-backup.github.io/faq.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Keepsake",
+        "url": "https://keepsake-backup.github.io/"
+      }
+    }
+  ]
+}
+</script>
+<!-- ai-seo:end -->
 </head>
 <body>
 <div class="wrap">

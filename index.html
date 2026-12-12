@@ -24,6 +24,123 @@ img.shot{max-width:100%;height:auto;border:1px solid #000}
 @media(max-width:700px){.viewtoggle{display:flex;gap:8px}.split{grid-template-columns:1fr}.split>div:first-child{border-right:0}.split[data-view="code"] .pane-preview{display:none}.split[data-view="preview"] .pane-code{display:none}}pre{max-width:100%;background:#f2f2f2;border:1px solid #000;padding:14px;overflow-x:auto;font-size:.85rem;line-height:1.45}
 .trust{border-top:1px solid #000;border-bottom:1px solid #000;padding:10px 0;font-weight:700}
 </style>
+<!-- ai-seo:start -->
+<link rel="alternate" type="text/markdown" href="index.md">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Keepsake",
+      "alternateName": "Keepsake — Auto-Backup Gemini Chats to a Markdown Folder",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Chrome, Edge, Brave, Arc (Chromium browsers with folder-picking support)",
+      "url": "https://keepsake-backup.github.io/",
+      "downloadUrl": "https://keepsake-backup.github.io/keepsake.zip",
+      "softwareVersion": "0.5.2",
+      "description": "Keepsake automatically backs up Gemini, Grok, ChatGPT, and Claude chats as plain Markdown files in a folder you choose. Free manual 7-day sync; paid lifetime license unlocks scheduled auto-sync, full-history backfill, and attachment downloads. No account, no server, no telemetry; chats never leave your machine.",
+      "featureList": [
+        "Automatic incremental backup of Gemini chats to Markdown files",
+        "Grok, ChatGPT, and Claude backup from the same accounts list",
+        "Multiple Google accounts, each archived separately",
+        "Project, notebook, and Gem conversation capture into project folders",
+        "Attachment and generated-image downloads into _attachments/",
+        "User notes in saved files preserved across resyncs",
+        "Customizable subfolder pattern inside one base folder",
+        "Account-safety pacing: jitter, weighted cool-offs, daily cap, hard stop on warning signals",
+        "Offline license-key verification; no account, server, or telemetry"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Manual sync of the last 7 days for every provider."
+        },
+        {
+          "@type": "Offer",
+          "name": "Founding lifetime license",
+          "price": "29",
+          "priceCurrency": "USD",
+          "description": "One-time payment, first ~100 licenses. Scheduled auto-sync, full history, attachment downloads. Regular price $39."
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime license",
+          "price": "39",
+          "priceCurrency": "USD",
+          "description": "One-time payment after founding licenses. Same features, no subscription."
+        }
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Keepsake upload my chats anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It uses your existing signed-in session in your browser — Gemini by default, or Grok, ChatGPT, or Claude if you select one — and writes only to the folder you pick. Opening Keepsake contacts only the selected provider; scheduled auto-sync (paid) contacts each account you have synced or included, one at a time, and you can switch any account out of auto-sync. See the privacy policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which chats can it back up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gemini first, including multiple signed-in Google accounts (each archives separately). The setup page's Accounts list also has Grok, ChatGPT, and Claude cards, each with its own sync history inside your one base folder, separated by the subfolder pattern (customizable in setup, with a live preview; changing it never moves existing files until they next save). The same free/paid plan applies to every provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a provider changes something and sync breaks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keepsake reads chats through the same internal web API each provider's own site uses, and Google, xAI, OpenAI, or Anthropic can change or block that at any time. We will make a best-effort attempt to fix it, but we will not promise permanence we cannot control. What we can promise is the files: everything already saved stays saved, in plain Markdown, whatever happens. More in the FAQ and license terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why crypto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It lets a one-time lifetime license work with no account, no card on file, and no license server. Your key is a signed code verified offline. See refunds and crypto in the FAQ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if it doesn't work for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The free tier runs on your real chats before you pay anything. Paid licenses have a 14-day refund policy — details in the FAQ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my key on another computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. There is no seat limit and no activation server; paste the same key into another install. Keep a copy somewhere safe — with no account, a lost key cannot be looked up for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who do I ask for help?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email slippery@muse.ai. One person reads it."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- ai-seo:end -->
 </head>
 <body>
 <div class="wrap">

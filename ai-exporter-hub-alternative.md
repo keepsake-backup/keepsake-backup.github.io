@@ -1,0 +1,40 @@
+<!-- Canonical: https://keepsake-backup.github.io/ai-exporter-hub-alternative.html | Markdown twin generated from the HTML page; do not edit by hand. -->
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# AI Exporter Hub alternatives: Keepsake, compared honestly
+
+AI Exporter Hub is a broad exporter for ChatGPT, Claude, Gemini, Perplexity, and Grok (paid), with bulk full-history export, attachments where the source exposes them, and paid auto-sync to Notion.
+
+## Where AI Exporter Hub is strong
+
+It covers more providers than Keepsake, exports to Notion as well as Markdown/PDF, and is in the Chrome Web Store with card payment via Paddle.
+
+## Where Keepsake differs
+
+It is Notion-centric: there is no evidence it writes directly into a local folder you choose, paid use needs an account, and lifetime is $129 (regular $159) against Keepsake's $29 founding / $39. Free is single-chat, up to 20 items a day. Keepsake wins on local-folder ownership and price; the Hub wins on breadth and Notion.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | AI Exporter Hub | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $7.90/mo; $129 lifetime | Free tier; $29 founding lifetime, regular $39 |
+| Install | See AI Exporter Hub | Direct ZIP, Developer mode + Load unpacked |
+
+Source for AI Exporter Hub claims: [https://www.chatgpt2notion.com/](https://www.chatgpt2notion.com/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.

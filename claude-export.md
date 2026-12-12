@@ -1,0 +1,29 @@
+<!-- Canonical: https://keepsake-backup.github.io/claude-export.html | Markdown twin generated from the HTML page; do not edit by hand. -->
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Claude export, and a backup that stays current
+
+Claude's official export (Settings → Privacy → Export data, web or Desktop) sends a download link valid for 24 hours. It omits uploaded-file contents, artifacts come as links, and Team/Enterprise exports are owner-gated. It is a one-off snapshot in JSON, not a living archive.
+
+## The snapshot problem
+
+Official exports are the right free starting point — use them for your old history. But a snapshot starts going stale the moment it is made, and the format is built for machines, not for reading in Obsidian or any text editor years later.
+
+## What Keepsake adds
+
+Keepsake writes Claude conversations as Markdown files in your folder from your signed-in session, each provider in its own subfolder. Free syncs the last 7 days manually; paid adds scheduled auto-sync of every configured account and full-history backfill. Claude project chats archive into `projects/ ()/` folders with a `_project.md` bundle (new in 0.4.0, not yet live-proven; knowledge-file originals are not downloaded yet), and your own notes at the end of a conversation file survive resyncs. Claude attachment files are linked rather than downloaded for now.
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+Related: [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.

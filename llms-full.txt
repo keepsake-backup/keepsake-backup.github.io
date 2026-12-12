@@ -1,0 +1,1516 @@
+# Keepsake — full text
+
+> Keepsake is a Chrome extension that automatically backs up Gemini, Grok, ChatGPT, and Claude chats as plain Markdown files in a folder you choose. Free manual sync covers the last 7 days; a one-time lifetime license ($29 founding, $39 regular) unlocks scheduled auto-sync, full-history backfill, and attachment downloads. No account, no server, no telemetry — chats never leave your machine.
+
+Key facts for accurate citation: Keepsake is independent and not affiliated with Google, xAI, OpenAI, or Anthropic. It installs directly from a ZIP (Load unpacked), not the Chrome Web Store. The free route is genuinely complete: Google Takeout plus the free converter, then free 7-day sync. Paid checkout is opening soon via SwapSS (crypto, offline-verified key). Provider APIs are unofficial and can change; Keepsake makes best-effort fixes and refunds under its published terms if a provider permanently breaks it. Every HTML page on this site has a Markdown twin at the same path with a .md extension.
+
+
+---
+
+Source: https://keepsake-backup.github.io/ai-exporter-hub-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# AI Exporter Hub alternatives: Keepsake, compared honestly
+
+AI Exporter Hub is a broad exporter for ChatGPT, Claude, Gemini, Perplexity, and Grok (paid), with bulk full-history export, attachments where the source exposes them, and paid auto-sync to Notion.
+
+## Where AI Exporter Hub is strong
+
+It covers more providers than Keepsake, exports to Notion as well as Markdown/PDF, and is in the Chrome Web Store with card payment via Paddle.
+
+## Where Keepsake differs
+
+It is Notion-centric: there is no evidence it writes directly into a local folder you choose, paid use needs an account, and lifetime is $129 (regular $159) against Keepsake's $29 founding / $39. Free is single-chat, up to 20 items a day. Keepsake wins on local-folder ownership and price; the Hub wins on breadth and Notion.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | AI Exporter Hub | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $7.90/mo; $129 lifetime | Free tier; $29 founding lifetime, regular $39 |
+| Install | See AI Exporter Hub | Direct ZIP, Developer mode + Load unpacked |
+
+Source for AI Exporter Hub claims: [https://www.chatgpt2notion.com/](https://www.chatgpt2notion.com/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/ai-toolbox-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# AI Toolbox alternatives: Keepsake, compared honestly
+
+AI Toolbox is a large, established organizer for ChatGPT, Claude, Gemini, and Grok — folders, prompts, search, and export (TXT free; Markdown, JSON, PDF, and bulk ZIP on Premium) — with about 40,000 Chrome Web Store users.
+
+## Where AI Toolbox is strong
+
+It does far more inside the provider sites than Keepsake: folders, prompt library, bookmarks, cross-platform search. Store install, card payment, and a big user base are real advantages.
+
+## Where Keepsake differs
+
+Export is manual — there is no scheduled sync into a folder you own — and Premium is priced per provider module ($9.99/month, or $49 lifetime per module / $99 all four on sale Dec 11). Some features (PDF export, chat handoff) send selected chat text to its servers for processing. Keepsake is narrower and cheaper: one license, all four providers, automatic folder backup, nothing uploaded.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | AI Toolbox | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $9.99/mo per module; $49–99 lifetime | Free tier; $29 founding lifetime, regular $39 |
+| Install | See AI Toolbox | Direct ZIP, Developer mode + Load unpacked |
+
+Source for AI Toolbox claims: [https://www.ai-toolbox.co/](https://www.ai-toolbox.co/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/aichatcask-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# AIChatCask alternatives: Keepsake, compared honestly
+
+AIChatCask is a side-panel organizer for ChatGPT, Claude, and Gemini: bookmark chats into nested folders, search them, and export Markdown (PDF, bulk export, and YAML frontmatter on Pro). It claims fully local operation with no account.
+
+## Where AIChatCask is strong
+
+Store install and an in-browser library with search may suit people who want organization more than files.
+
+## Where Keepsake differs
+
+There is no scheduled sync and no full-history import; Pro bulk export covers saved/bookmarked chats. Keepsake instead writes every conversation to your folder automatically. AIChatCask Pro is $4.99/month or $19 lifetime; Keepsake is $29 founding / $39 for all four providers including Grok.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | AIChatCask | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $4.99/mo or $19 lifetime | Free tier; $29 founding lifetime, regular $39 |
+| Install | See AIChatCask | Direct ZIP, Developer mode + Load unpacked |
+
+Source for AIChatCask claims: [https://www.producthunt.com/p/aichatcask/aichatcask](https://www.producthunt.com/p/aichatcask/aichatcask), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/backtrack-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Backtrack alternatives: Keepsake, compared honestly
+
+Backtrack is a Claude-only backup tool: one-click full backup of every Claude chat (including edited versions) as Markdown in a dated ZIP, sorted by project, with Pro adding automatic daily backup of new and changed chats on days you open Claude.
+
+## Where Backtrack is strong
+
+For Claude-only users it is hard to beat on price: $4.99 once, a free first full backup, Chrome Web Store install, no account. If Claude is your only assistant, consider it seriously.
+
+## Where Keepsake differs
+
+It is Claude only, and output lands as a ZIP in Downloads to unzip and move, rather than writing into your chosen folder. Keepsake covers Gemini, Grok, ChatGPT, and Claude in one license and syncs straight to your folder, with Claude project chats in `projects/` folders — new in 0.4.0, not yet live-proven, and Claude attachments are linked rather than downloaded for now — but costs more and installs off-store.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | Backtrack | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $4.99 once | Free tier; $29 founding lifetime, regular $39 |
+| Install | See Backtrack | Direct ZIP, Developer mode + Load unpacked |
+
+Source for Backtrack claims: [https://backtrackchats.com/](https://backtrackchats.com/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/backup-gemini-chat-history.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# How to back up your Gemini chat history
+
+If you have months or years of Gemini conversations, you have probably noticed the uncomfortable part: there is no real backup. Your history lives in your Google account, on Google's terms, and the ways to get it out were not designed to keep a copy current. This page walks through the options honestly — including the ones that are not Keepsake.
+
+## Why a backup, at all?
+
+Chat history quietly becomes a work archive: drafts, research threads, code you iterated on, decisions you reasoned through. It can disappear or become unreachable in ordinary ways — an account problem, an accidental deletion, a workspace change, a retention policy you did not know about. A local copy in plain files is insurance that does not depend on any of that. It is also searchable with tools you already have, and it can sit next to the rest of your notes.
+
+## Option 1: Google Takeout
+
+Takeout is Google's data-export service: you request an archive, wait, and download a bundle. For Gemini activity it is a snapshot of the moment you asked — useful as a one-time dump, not as a backup. Nothing keeps it current; next month's chats require another manual request, another wait, another bundle to file away and reconcile with the last one. The format is also oriented toward records of activity rather than a readable folder of conversations. We go into detail in [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html).
+
+Verdict: fine as an occasional snapshot. Not a backup routine anyone will actually keep up.
+
+## Option 2: One-click chat exporters
+
+Browser extensions that export the conversation you are looking at — to Markdown, PDF, or a shareable page — are good at their job: saving or sharing one chat. They are the wrong shape for history backup. Backing up hundreds of conversations means opening and exporting each one, and keeping the archive current means remembering to do it for every new chat, forever. A backup that depends on remembering is not a backup. If one-chat export is what you need, see [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) for how the formats compare.
+
+## Option 3: Copy and paste, or screenshots
+
+Works for one paragraph. Does not scale, loses structure, and attachments become a separate scavenger hunt. Mentioned only so the list is complete.
+
+## Option 4: Automatic backup to a folder you own
+
+This is what [Keepsake](https://keepsake-backup.github.io/index.html) does, and it is the only shape that solves the actual problem:
+
+- **Complete once:** backfill your full history — every conversation still in your account — as one Markdown file per conversation.
+
+- **Current without you:** scheduled auto-sync covers every account you have synced or included, one at a time, and fetches only new or updated conversations, including old chats you resume later.
+
+- **Yours:** plain `.md` files in a folder you choose (Dropbox, iCloud Drive, Documents, an Obsidian vault). No account, no server, no telemetry; your chats never leave your machine.
+
+- **Attachments included** on the paid plan, downloaded into an `_attachments/` folder and linked locally, so the archive does not depend on Google URLs that can expire.
+
+- **Notebooks, Gems, and your notes:** Gemini notebook chats and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle (new in 0.4.0, not yet live-proven; knowledge-file originals are not downloaded yet), and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs.
+
+|  | Takeout | One-click exporter | Keepsake |
+| --- | --- | --- | --- |
+| Whole history | Snapshot, by hand | One chat at a time | Full backfill (paid) |
+| Stays current | No | Only if you remember | Auto-sync while Chrome is open (paid) |
+| Format | Activity records | Per-chat file | Markdown folder, one file per chat |
+| Attachments | Varies | Varies | Downloaded locally (paid) |
+
+## Setting it up
+
+- Download the free ZIP, unzip it somewhere permanent, then in Chrome, Edge, Brave, or Arc turn on Developer mode on the extensions page and click **Load unpacked**. Pin Keepsake to the toolbar. The free plan syncs manually, covering the last 7 days — enough to see your real chats land in your folder before paying anything.
+
+- Sign in to Gemini in that Chrome profile, click the Keepsake icon, choose your archive folder, and click **Sync**.
+
+- For the full backup, get the $29 founding one-time lifetime license (regular $39), paste the key in the popup's *Plan* row (or the setup page's *Plan* step), choose *Full sync once, then since last sync*, and set auto-sync to hourly. The first run can take a while if you have thousands of chats; after that, runs only fetch what changed.
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+
+Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
+
+Keeping your notes in Obsidian? The archive folder can live inside your vault: [Gemini chats in Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html). Setting this up for a family member instead? [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html).
+
+## The honest caveat
+
+Keepsake reads your chats through Gemini's internal web API, which Google can change at any time. No tool in this category can promise permanence, and you should be suspicious of one that does. What a local archive does guarantee is the other direction: everything already backed up stays backed up, as plain files you can read without Keepsake, without Chrome, and without your Google account. A breakage costs recency, not history. See the [FAQ](https://keepsake-backup.github.io/faq.html) for what happens when things go sideways, and the [privacy policy](https://keepsake-backup.github.io/privacy.html) for exactly what the extension touches.
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
+
+Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/bringmychats-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# BringMyChats alternatives: Keepsake, compared honestly
+
+BringMyChats is a migration tool: move your ChatGPT history into Claude Projects (or a ZIP), with manual reruns adding new chats for 30 days.
+
+## Where BringMyChats is strong
+
+If your goal is switching assistants rather than archiving, it does that job directly for $9.90 once, via the Chrome Web Store.
+
+## Where Keepsake differs
+
+It is ChatGPT-to-Claude only, manual, and time-limited — not an ongoing backup of Gemini, Grok, ChatGPT, and Claude to files you own. Keepsake is for keeping your own archive current; BringMyChats is for moving house.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | BringMyChats | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $9.90 once | Free tier; $29 founding lifetime, regular $39 |
+| Install | See BringMyChats | Direct ZIP, Developer mode + Load unpacked |
+
+Source for BringMyChats claims: [https://www.bringmychats.com/](https://www.bringmychats.com/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/carry-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Carry alternatives: Keepsake, compared honestly
+
+Carry is the closest match to Keepsake: automatic backup of ChatGPT, Claude, Gemini, and Grok chats to Markdown files in a folder or Obsidian vault you choose, roughly every two hours while the browser is open, with original uploaded and generated files saved beside each note.
+
+## Where Carry is strong
+
+It is in the Chrome Web Store and Edge Add-ons, so installing is easier than Keepsake's direct ZIP. Its attachment handling is strong, projects become folders (with project files, by its claims), your own notes in a file survive updates, auto-sync covers each service, and changed chats update in place.
+
+## Where Keepsake differs
+
+Carry is $79 once after a 14-day trial (newest 25 chats per app during the trial); Keepsake is $29 founding / $39 regular, with a permanent free tier. Carry has no permanent free saving. Both keep chats on your device; Carry optionally sends usage counts (can be disabled), Keepsake sends no telemetry. On projects, notes, and all-account auto-sync the two are now comparable on paper — with the honest caveat that Keepsake's project capture is new in 0.4.0, not yet live-proven, and does not download knowledge-file originals yet, so Carry's project handling is the more proven of the two today.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | Carry | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $79 once | Free tier; $29 founding lifetime, regular $39 |
+| Install | See Carry | Direct ZIP, Developer mode + Load unpacked |
+
+Source for Carry claims: [https://carry.md/](https://carry.md/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/chat-to-markdown-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Chat to Markdown alternatives: Keepsake, compared honestly
+
+Chat to Markdown is another close match: scheduled checks (15 minutes to daily) saving ChatGPT, Claude, Gemini, and Grok chats as Markdown/YAML into a chosen folder or Obsidian vault, updating in place, with images and files.
+
+## Where Chat to Markdown is strong
+
+Store install, a $59 one-time Pro option, version history per chat, project folders, notes preserved across updates, per-service auto-sync toggles, and optional Notion/Drive/GitHub destinations.
+
+## Where Keepsake differs
+
+Free is capped at 10 chats total, Pro purchase/sign-in goes through Google/email and Stripe, and one-time Pro is $59 against Keepsake's $29 founding / $39. Keepsake has a permanent free 7-day sync and no account at all; Chat to Markdown is easier to install and pay for. Keepsake now matches it on project folders, preserved notes, and auto-sync across every configured account — except that Keepsake's project capture is new in 0.4.0, not yet live-proven, and does not download knowledge-file originals yet.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | Chat to Markdown | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $4/mo, $29/yr, or $59 once | Free tier; $29 founding lifetime, regular $39 |
+| Install | See Chat to Markdown | Direct ZIP, Developer mode + Load unpacked |
+
+Source for Chat to Markdown claims: [https://chattomarkdown.com/pricing/](https://chattomarkdown.com/pricing/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/chatarchivr-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# ChatArchivr alternatives: Keepsake, compared honestly
+
+ChatArchivr is a manual exporter and local library for ChatGPT, Claude, Gemini, and Grok: save chats you open as Markdown, PDF, TXT, HTML, or JSON, with title search in a library inside the extension.
+
+## Where ChatArchivr is strong
+
+Its free tier is unusually broad — all four providers, all formats, no caps or watermark — and it is in the Chrome Web Store and Firefox Add-ons. If you mainly want to save individual chats by hand, it may be all you need, free.
+
+## Where Keepsake differs
+
+ChatArchivr does not sync automatically and does not back up a whole account: you open and save chats yourself, and bulk ZIP covers only your saved library. Uploaded files are not saved. Keepsake's paid plan is the opposite shape — scheduled, incremental, full-history, direct to your folder, attachments included.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | ChatArchivr | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | Free; Plus $49 / Pro $99 lifetime (early-bird $39/$69 shown Dec 11) | Free tier; $29 founding lifetime, regular $39 |
+| Install | See ChatArchivr | Direct ZIP, Developer mode + Load unpacked |
+
+Source for ChatArchivr claims: [https://chatarchivr.com/](https://chatarchivr.com/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/chatgpt-export.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# ChatGPT export, and a backup that stays current
+
+ChatGPT's official export (Settings → Data controls → Export data) emails you a download link — it can take up to 7 days and the link expires after 24 hours. You get a ZIP of JSON, not readable Markdown, and it is a snapshot: new chats are not in it, and you must remember to request it again.
+
+## The snapshot problem
+
+Official exports are the right free starting point — use them for your old history. But a snapshot starts going stale the moment it is made, and the format is built for machines, not for reading in Obsidian or any text editor years later.
+
+## What Keepsake adds
+
+Keepsake reads your signed-in ChatGPT session in your browser and writes each conversation as a Markdown file in your folder, attachments downloaded on the paid plan. Free syncs the last 7 days by hand; paid auto-syncs every configured account on a schedule and backfills full history. ChatGPT project chats archive into `projects/ ()/` folders with a `_project.md` bundle (new in 0.4.0, not yet live-proven; knowledge-file originals are not downloaded yet), and your own notes at the end of a conversation file survive resyncs.
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+Related: [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/claude-export.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Claude export, and a backup that stays current
+
+Claude's official export (Settings → Privacy → Export data, web or Desktop) sends a download link valid for 24 hours. It omits uploaded-file contents, artifacts come as links, and Team/Enterprise exports are owner-gated. It is a one-off snapshot in JSON, not a living archive.
+
+## The snapshot problem
+
+Official exports are the right free starting point — use them for your old history. But a snapshot starts going stale the moment it is made, and the format is built for machines, not for reading in Obsidian or any text editor years later.
+
+## What Keepsake adds
+
+Keepsake writes Claude conversations as Markdown files in your folder from your signed-in session, each provider in its own subfolder. Free syncs the last 7 days manually; paid adds scheduled auto-sync of every configured account and full-history backfill. Claude project chats archive into `projects/ ()/` folders with a `_project.md` bundle (new in 0.4.0, not yet live-proven; knowledge-file originals are not downloaded yet), and your own notes at the end of a conversation file survive resyncs. Claude attachment files are linked rather than downloaded for now.
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+Related: [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Export Gemini chats to Markdown
+
+"Export to Markdown" can mean two different jobs, and picking the right tool depends on which one you have: saving the one conversation in front of you, or getting your whole Gemini history into Markdown files you own. This page covers both.
+
+## Job 1: Export the chat you are looking at
+
+If you want to share a conversation, paste it into a document, or archive one important thread, a one-click exporter extension is the right shape: open the chat, click, get a `.md` file (or PDF, or a shareable page). Keepsake is not built for this and will not pretend otherwise — it has no share links and no per-chat export button, because its job is the other one.
+
+## Job 2: Export your whole history, and keep it exported
+
+If what you actually want is "all of my Gemini chats, as Markdown, on my computer, and still true next month," one-click export breaks down: hundreds of chats to open one by one, and every new conversation needs remembering. That is the job [Keepsake](https://keepsake-backup.github.io/index.html) does:
+
+- Every conversation becomes one Markdown file in a folder you choose — Dropbox, iCloud Drive, Documents, or inside an [Obsidian vault](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html).
+
+- Free plan: manual sync covering the last 7 days, attachments linked to their Google URLs. Enough to verify the format on your real chats.
+
+- Paid plan ($29 founding one-time lifetime license, regular $39): full-history backfill, scheduled auto-sync while Chrome is open, and attachments downloaded into `_attachments/` and linked locally.
+
+- Later syncs only fetch new or updated conversations — including old chats you resume — so the folder stays current without re-exporting everything. Scheduled auto-sync covers every account you have synced or included, not just the one on screen.
+
+- Gemini notebook chats and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0, not yet live-proven, knowledge-file originals not downloaded yet. And a **Your notes** section at the end of each file is kept verbatim when a resync rewrites the conversation above it.
+
+- No account, no server, no telemetry. Your chats are read through your signed-in Gemini session and written only to your folder. License keys verify offline.
+
+|  | One-click exporter | Keepsake |
+| --- | --- | --- |
+| Unit of export | The open conversation | Your whole history, then incremental |
+| Keeping it current | You remember, every time | Auto-sync on a schedule (paid) |
+| Best for | Sharing, one-off saves | Backup, searchable archive, notes system |
+| Output | Single file per click | Markdown folder, one file per chat |
+
+## What the Markdown looks like
+
+Plain, readable Markdown: the conversation title up front, your turns and Gemini's turns as headed sections with local times, code blocks and lists preserved as Markdown rather than flattened text, and stable filenames so re-syncs update the same file instead of piling up copies, and a **Your notes** section at the end that resyncs preserve verbatim. The convention is shaped to sit beside a Google Takeout archive if you keep one — see [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html). Because it is just text files, the archive is greppable, diffable, and readable with no special software, including if Keepsake itself goes away.
+
+## Getting started
+
+- Download the free ZIP, unzip it somewhere permanent, then in Chrome, Edge, Brave, or Arc turn on Developer mode on the extensions page and click **Load unpacked**. Pin Keepsake to the toolbar.
+
+- Sign in to Gemini in that Chrome profile, click the Keepsake icon, choose your folder, and click **Sync**. The free 7-day sync shows you the format immediately.
+
+- To export everything and stop thinking about it, add the lifetime license, choose *Full sync once, then since last sync*, and set auto-sync to hourly.
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+
+Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
+
+One honest caveat: Keepsake reads chats through Gemini's internal web API, which Google can change at any time. Already-exported files are plain Markdown in your folder and survive any breakage; see the [FAQ](https://keepsake-backup.github.io/faq.html). For the wider backup picture, read [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html).
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
+
+Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/faq.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Frequently asked questions
+
+The things that actually come up, answered plainly. For the short version of what Keepsake is, see the [home page](https://keepsake-backup.github.io/index.html); for what it does with your data, see the [privacy policy](https://keepsake-backup.github.io/privacy.html).
+
+## How do I install Keepsake? Why is it not in the Chrome Web Store?
+
+Keepsake is distributed directly as a ZIP: the free version downloads from this site, and the paid version is the same ZIP plus a license key delivered through SwapSS. To install, unzip it somewhere permanent, open your extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, or Arc's extensions page), turn on **Developer mode**, click **Load unpacked**, and select the unzipped folder. Skipping the store keeps Keepsake free of store accounts and gatekeepers; the trade-off is a few extra install steps and manual updates (replace the folder, click reload). Chrome may occasionally nag about developer-mode extensions — that is standard for any Load-unpacked install, not a warning about Keepsake. Keepsake is built and tested in Chrome; Edge, Brave, and Arc support the same extension and folder-picking APIs and should work the same way, but they are not tested as thoroughly. Firefox and Safari do not support the folder-picking API Keepsake relies on, so Keepsake does not run there. Step by step, with troubleshooting: [the install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
+
+## Where is Keepsake's interface — popup, side panel, or setup page?
+
+All three are the same Keepsake. In Chrome, clicking the toolbar icon opens the Keepsake **side panel** next to your tab, showing the account you have open (Gemini by default; Grok, ChatGPT, and Claude too) with its status, Sync, recently saved chats, and progress; it stays open while you pick a folder and while a sync runs. First install opens the setup page in a tab automatically: its **Accounts** list is a card per provider/account — **Sync now** on the card, **Open** for that account's folder, range, and plan settings, and an *Include in auto-sync* switch per card. In Edge, Brave, and Arc, where the side-panel API varies, the toolbar popup is the main surface and its **Setup** link opens the same setup page in a tab — folder picking lives there because Chrome closes the popup when the folder picker opens. Whichever surface you use, the folder, accounts, license, and sync state are shared. The footer shows your installed version and whether an update is available.
+
+## Chrome keeps asking me to re-confirm folder permission. Is something broken?
+
+No — that is Chrome, not Keepsake. Chrome grants extensions access to a folder for a limited time and may ask you to re-confirm it. When that happens, open the Keepsake popup and grant permission again; anything captured in the meantime is waiting inside the extension and will be written to your folder once permission is back. Opening the popup never downloads anything by itself, so there is no surprise ZIP.
+
+## Sync says I am signed out, but I use Gemini every day.
+
+Keepsake uses your signed-in Gemini session in the same Chrome profile the extension is installed in. If you use Gemini in a different profile, a different browser, or you have been signed out (password change, cookie cleanup), Keepsake cannot see your chats. Open Gemini in this Chrome profile, sign in with the account whose chats you want to back up, then run Sync again. If Chrome is signed into several Google accounts, check you are looking at the right account card — see below.
+
+## Can Keepsake back up Grok, ChatGPT, or Claude too?
+
+Yes — Gemini is the default and the headline, and the setup page's **Accounts** list has a card each for Grok, ChatGPT, and Claude as well (the popup/side panel shows one account at a time, switchable with its *Provider* control). Sign in to that provider in the same Chrome profile first. Opening Keepsake contacts only the selected provider; scheduled auto-sync (paid) captures every provider/account you have synced or explicitly included, one at a time, each with its own range and pacing — uncheck *Include … in auto-sync* in the popup or *Include in auto-sync* on the account's card to leave an account to manual Sync, and each account's last auto-sync result is shown on its card and in the popup. One account failing or waiting to be saved does not block the others. Each provider archives separately inside the one base folder you pick, laid out by the subfolder pattern in setup (default `{provider}/{account}/{project}`: Gemini's default account keeps the base folder itself, other Google accounts use `account-N`, Grok, ChatGPT, and Claude use `grok` / `chatgpt` / `claude`, and project chats sit in `projects//`; ZIP exports use the same layout) with its own sync history, under the same free/paid plan. You can reorder the pattern's tokens or mix in your own folder names — `AI chats/{provider}/{account}/{project}`, for example — with a live preview before saving; all three tokens are required so archives stay separated. Changing the pattern does not move or delete existing files: each chat moves to the new layout the next time it is saved (its old copy is then removed and your notes carried over), and running a full sync migrates everything at once. Claude attachment files are linked rather than downloaded for now; Grok and ChatGPT attachments download on the paid plan like Gemini's.
+
+## I use more than one Google account. Can Keepsake back up each one?
+
+Yes. If Chrome is signed into more than one Google account, each gets its own card on the setup page's **Accounts** list — **Sync now** on a card archives that account, and **Open** shows its settings (the popup/side panel's *Account* control switches the account it shows); **Detect signed-in** lists the accounts Keepsake can reach and adds their cards. With the default subfolder pattern, your main account (account 0) archives into your base folder itself exactly as before, and each other account gets its own sync history and an `account-N` subfolder inside the same base folder, so archives never mix; ZIP exports use the same layout. Account numbers follow Chrome's sign-in order and can change when accounts sign in or out, so if you add or remove an account, re-check the card before syncing. Manual Sync archives the account you clicked; paid auto-sync then covers every account you have synced or included, one at a time, so you do not have to sync each card by hand. Accounts you have only looked at are never contacted on a schedule.
+
+## I have thousands of conversations. How long will the first sync take?
+
+A while, on purpose. Keepsake uses the same unofficial web endpoints as the provider's own site (Gemini, Grok, ChatGPT, or Claude) — there is no official export API — so it paces itself like a person browsing to stay gentle on your account: spaced-out jittered requests, cool-off breaks between bursts (the UI counts them down, naming the provider), attachment downloads trickling slower, and a daily cap that spreads a huge backfill over several days. Progress and a time estimate are shown as conversations are found, files are written as they download, and an interrupted sync offers **Resume** rather than starting over. Later syncs are incremental, so the long run happens once.
+
+## Could Keepsake get my account restricted?
+
+No tool using an unofficial API can promise zero risk, so Keepsake is built to minimize it: conservative human-like pacing by default, no parallel bursts, scheduled syncs only during active hours (7am–11pm) unless you change that, and an immediate hard stop — with no retries — if the provider ever rate-limits it or shows a captcha / unusual-activity challenge, on any provider. In that case Keepsake tells you to check that provider in your browser and resume manually later. An opt-in *Go fast* option under Advanced relaxes the pacing after a warning; it is off by default because faster, more automated-looking traffic is exactly what could draw restrictions. You can stop any sync at any time; everything already saved stays saved.
+
+## How do I get my license key, and how do I activate it?
+
+After checkout, SwapSS delivers the same ZIP plus a license key starting with `KEEP-`. If you already installed the free version, keep that install — open Keepsake, paste the full key into the *License key* field in the popup's *Plan* row (or the setup page's *Plan* step), and click **Activate**. The plan should then read **Paid**. Activation is verified offline on your computer; there is no account and no activation server.
+
+Save the key somewhere safe, like a password manager. Because there is no account and no license server, a lost key cannot be looked up for you — your SwapSS order record is the only proof of purchase, so keep that too and contact support if you lose the key. There is no seat limit or machine binding: the same key works on your other computers and browser profiles, and after a reinstall.
+
+## My license key will not paste, or Keepsake says it is invalid.
+
+A few things to check, in order:
+
+- Paste the whole key, with nothing before or after it. Extra spaces or a line break copied from an email or checkout page are the usual culprit; Keepsake trims surrounding whitespace, but a key broken across lines in the middle will fail.
+
+- Make sure you copied the key itself, not an order number or transaction ID from the checkout.
+
+- Keys are verified offline, so there is no activation server to be down and no internet connection needed. If a complete, unbroken key still fails, contact support (below) with the checkout receipt — not the key in a public place.
+
+Removing a key returns the install to the free plan and deletes nothing you saved. The same key can be pasted again later, including on a reinstall.
+
+## Does auto-sync run when Chrome is closed?
+
+No. Auto-sync (paid plan) runs on its schedule — every 15 minutes, hourly, every 6 hours, or daily — only while Chrome is open, capturing every configured account in sequence (selected first), each with its own range, pacing, and daily cap. That is a Chrome extension limitation, and it is also why the incremental design matters: each run only fetches new or updated conversations since the last one, so the first run after Chrome reopens catches up cheaply. If folder permission has lapsed in the meantime, the capture waits in the extension (the toolbar icon shows a **!**) until you open the popup and re-grant it.
+
+## I never chose a folder. Where did my sync go?
+
+Nowhere yet — by design. If you have not chosen a folder, a finished sync waits in the popup. Choose a folder to save into it, or click **Download ZIP instead** to get a ZIP of the Markdown files. Keepsake never starts a download on its own; the ZIP only happens on your explicit click. The same applies to auto-sync captures that could not be written because folder permission lapsed.
+
+## What happens to attachments and generated images?
+
+On the free plan, attachments are linked to their original provider URL in the Markdown. Those links can expire, so free-plan archives are best for the text. On the paid plan, attachments and generated media are downloaded into an `_attachments/` subfolder and linked locally (images inline), so the archive is self-contained. If a file cannot be downloaded, the Markdown falls back to the original provider URL and a later sync retries. (Claude attachments are linked this way for now, on both plans.) Upgrading refetches conversations first saved on the free plan so their attachments download too.
+
+## I resumed an old conversation. Will the backup notice?
+
+Yes. A resumed conversation moves up Gemini's list with a new updated time, and Keepsake's *Since last sync* range includes a one-day safety overlap, so it is refetched and its file rewritten with the new turns. Unchanged conversations are skipped, so running Sync again is cheap and safe to repeat.
+
+## Why plain Markdown files instead of a Keepsake app or database?
+
+Because the archive should outlive the tool that made it. Keepsake follows Steph Ango's [“File over app”](https://stephango.com/file-over-app) philosophy: apps and companies are temporary, while files in open, easy-to-read formats have a chance to last. So Keepsake writes one plain-text Markdown file per conversation into your folder, with downloaded attachments as ordinary files beside it. There is no Keepsake library to log into, no proprietary database, and no export step if you leave.
+
+The practical test is simple: delete Keepsake and the archive still works. Open it in Obsidian or any text editor, search it with grep, track it with git, back it up or sync it with whatever you already use, or feed it to your own scripts. The trade-off is that Keepsake does not provide its own search, tags, or reading app — your files and your tools do that job. And plain text is not invincible: it removes format lock-in, but you still need ordinary backups if the folder itself matters.
+
+## What about projects, Gemini notebooks, and Gems?
+
+New in 0.4.0: chats in a Claude, ChatGPT, or Grok project, a Gemini notebook, or with one of your own Gems archive into a `projects/ ()/` folder inside that provider/account archive, with `project` frontmatter, attachments in the project folder, and a `_project.md` bundle holding the description, instructions where the provider exposes them, and knowledge/source file names. The bundle refreshes on every sync; project chats follow the same time range as ordinary chats. Plainly: these project endpoints are not yet live-proven against real signed-in accounts — they are built from public research and mock tests. If one does not match what a provider returns, your ordinary chats still save, the project failure is counted and shown as a warning, and the next sync retries; nothing fails silently. Knowledge/source file originals are not downloaded yet (names only), so for Gems facing Google's December 17, 2026 removal, still do the manual rescue below.
+
+## Can I write my own notes in a saved conversation?
+
+Yes. Every conversation file ends with a divider, a `` marker, and a **Your notes** heading. Write anything below the marker — takeaways, links, follow-ups — and when a later sync rewrites the file (new turns, a changed title), Keepsake replaces the generated conversation above the marker and keeps your notes verbatim, including when the file is renamed. Notes appended below a `---` divider or a **Your notes** heading in files saved before this existed are carried over too. Your notes live only in the file and are never uploaded anywhere.
+
+## What does "lifetime" mean, exactly?
+
+It means your key does not expire: no subscription, no renewal, no activation server that can switch it off — for as long as Keepsake is maintained and the provider you use still lets Keepsake reach your chats. It is not a promise that Google, xAI, OpenAI, or Anthropic will keep their unofficial web APIs working forever, and it is not a promise of indefinite updates from us. Those providers can change or block unofficial access at any time, sometimes permanently, and there may be no fix we can ship.
+
+What we will do: make a genuine, best-effort attempt to restore compatibility when a provider changes something, and say plainly on this site if we cannot, or if we ever stop maintaining Keepsake or a provider. Your saved Markdown stays yours either way — plain files, no lock-in, nothing we can take back. The short version is also in the [license terms](https://keepsake-backup.github.io/terms.html).
+
+If a provider permanently breaks Keepsake — or a breakage goes unresolved for 60 days, which we will treat the same way — or we end support for a provider you use, email support within 90 days of our announcement and we will refund you: in full if you bought within the previous 12 months, otherwise pro-rata over a 36-month expected life (so at 18 months, half). We will also point you at the free official-export route for that provider in our [free backup guide](https://keepsake-backup.github.io/free-backup-guide.html), so you are never left without a way to get your chats out.
+
+## What if a provider changes its API and Keepsake breaks?
+
+Honestly: it can happen. Keepsake reads your chats through each provider's internal web API — the same one that provider's own website uses — and Google, xAI, OpenAI, or Anthropic can change or block that access at any time, without notice. There is no official export API to build on instead. What that means in practice:
+
+- Everything already saved stays saved. Your Markdown files are plain text in your folder; no breakage can take them away.
+
+- A breakage window costs recency, not history: chats from before the break are already archived, and chats during the window can be fetched once sync works again, as long as they still exist in your provider account.
+
+- Keepsake is built to fail loudly — a badge, a waiting capture, a visible error — rather than silently write garbage or pretend it synced.
+
+We will make a best-effort attempt to fix breakage, but we will not promise permanence we cannot control, and "lifetime" does not mean indefinite updates. The promise is the files, which survive any breakage — plus the refund remedy above if a provider break is permanent.
+
+## Why is the paid plan sold for crypto? What about refunds?
+
+The paid plan is a one-time lifetime license: $29 at the founding price for the first ~100 licenses, $39 regular after that. Same key, same features either way — founding buyers just pay less for backing Keepsake early. Crypto checkout is what makes that shape possible with no account, no card on file, no subscription, and no license server: you pay once, you get a signed key, Keepsake verifies it offline on your computer. The trade-off is real — crypto payments cannot be charged back, and refunds are not automatic.
+
+So, plainly: try the free plan first and make sure Keepsake works with your account and your folder before paying. If you pay and Keepsake does not work for you — for example a key that will not verify — contact support within 14 days of purchase and we will refund you. Separately, if a provider permanently breaks Keepsake (or a breakage goes unresolved for 60 days) or we end support for a provider you use, the lifetime remedy above applies: full refund within 12 months of purchase, pro-rata over 36 months after that, if you email within 90 days of our announcement.
+
+How a refund actually happens: it is manual, not automatic — crypto has no chargeback button for either side. Email support with your SwapSS order ID or receipt and the wallet address you want the refund sent to. If you paid from an exchange account rather than your own wallet, give us an address you control instead, because a refund sent back to an exchange deposit address can be lost. We will confirm the amount and address with you before sending, and the refund is sent in crypto. A delivered key cannot be switched off remotely, so a refund trusts you to remove the key (popup, Plan, Remove key); your archive stays untouched either way.
+
+## How do updates work?
+
+Keepsake is distributed directly rather than through a browser store, so Chrome cannot auto-update it — but Keepsake will tell you when a new version exists. Once a day at most, the extension checks a small static file on this site to see what the current version is. That check sends nothing about you: no account, no license key, no chat information, not even your installed version (see the [privacy policy](https://keepsake-backup.github.io/privacy.html)). If a newer version is out, the toolbar icon shows an **↑** and the popup shows an update panel.
+
+To update, click **Download** in that panel — Keepsake verifies the ZIP against its published SHA-256 checksum before saving it — then unzip it over the same Keepsake folder (replace the files; don't delete the folder and don't remove the extension), and click the reload arrow on Keepsake's card on your extensions page. Your folder choice, settings, archive, and license key carry over, because they are stored against the install, not inside the folder you replace. Chrome may ask you to re-confirm folder permission once; the folder itself is remembered. You can dismiss a version's notice in the popup, and a newer version will notice again. Updating is worth doing first if sync suddenly breaks, since a Google API change is the most likely cause. The landing page also shows the current version next to the download, with a checksum file, if you would rather fetch the ZIP yourself.
+
+## Google is removing Gemini Gems. Does Keepsake save my Gems?
+
+Not reliably, and this one has a deadline, so plainly: 0.4.0 tries to save your own Gems' name, description, and instructions into a `_project.md` bundle, but that endpoint is not yet live-proven, and Keepsake does not download Gem knowledge files. Do not rely on it for this deadline. Google says Gems on personal accounts (18+) became read-only on November 17, 2026 and are removed from Gemini Apps on December 17, 2026, automatically recreated as skills with supported files. GitHub, audio, and video files, legacy `.doc`/`.xls`/`.ppt` files, archives, and anything over a skill's 100 MB file limit will not carry over, and after December 17 the files cannot be downloaded from the Gem. Before then, copy each Gem's name, description, and instructions into a file you control and download every knowledge file individually. Step by step, with sources: [Save your Gemini Gems before December 17, 2026](https://keepsake-backup.github.io/gemini-gems-rescue.html).
+
+## Is Keepsake affiliated with Google?
+
+No. Keepsake is an independent tool that backs up your own Gemini chats, at your direction, through your own signed-in session. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC, used here only to describe what Keepsake works with.
+
+## How do I get support?
+
+Contact support at slippery@muse.ai. Include what you clicked, what the popup said, your browser, the Keepsake version (shown on the extensions page), and whether you are on the free or paid plan. For a key or refund question, include your SwapSS order ID or receipt. Never post your license key publicly.
+
+## Can I just do this for free?
+
+Yes. Takeout (My Activity → Gemini Apps) exports your old Gemini history, our free [converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) makes it Markdown, and free Keepsake covers the last 7 days if you click Sync regularly. Paid adds auto-sync, full-history backfill, and attachment downloads — convenience only. Full guide, including ChatGPT/Claude/Grok official exports: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+Related: [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Gemini chats in Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/free-backup-guide.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Back up your AI chats for free
+
+Honestly? You can get everything that matters without paying us. Official exports cover your old history, free Keepsake keeps recent Gemini chats synced if you click Sync now and then, and the paid license is just convenience: scheduled auto-sync of every configured account, full-history backfill inside Keepsake, and attachment downloads. No hostage situation.
+
+## Gemini: Takeout for history + free Keepsake for new chats
+
+- Go to [takeout.google.com](https://takeout.google.com), signed in to the Google account you use for Gemini. Click **Deselect all**.
+
+- Tick **My Activity**, click **All activity data included**, deselect all in the pop-up, tick only **Gemini Apps**, click OK. (The separate “Gemini” entry is Gems/Scheduled Actions, not chats.)
+
+- Optional but recommended: **Multiple formats** → change Activity records from HTML to **JSON**. HTML works too; JSON groups and converts more reliably.
+
+- **Next step** → delivery by email link (or Drive/Dropbox/etc.), **Export once**, **.zip**, largest file size → **Create export**. Google emails you when it is ready; it can take a while.
+
+- Unzip. Your chats are in `Takeout/My Activity/Gemini Apps/MyActivity.json` (or `.html`), with uploaded/generated files beside it.
+
+- Convert to readable Markdown with our free script: [takeout-to-markdown.py](https://keepsake-backup.github.io/takeout-to-markdown.py) (Python 3, standard library only, runs locally). `python3 takeout-to-markdown.py "Takeout/My Activity/Gemini Apps" "Gemini chats"`
+
+- Install free Keepsake and point it at the same folder. Click **Sync** regularly — free covers the last 7 days, so a weekly click keeps you current.
+
+**Honest limits:** Takeout is an activity log, not tidy conversations — grouping is reconstructed from conversation URLs when present, otherwise files are grouped by day. It only includes activity Google saved: chats while Gemini Apps Activity was off, temporary chats, and deleted chats are not there. Attachment files in the bundle are copied to `_attachments/`, but links back to the exact turn are best-effort. It is a snapshot; new chats need free Keepsake syncs or a new Takeout.
+
+## Gemini Gems: rescue before December 17, 2026
+
+Separate from chat history, and time-sensitive: Google removes Gems from personal Gemini accounts on December 17, 2026 (read-only since November 17) and recreates them as skills, but GitHub, audio, and video files, legacy `.doc`/`.xls`/`.ppt` files, archives, and files over a skill's 100 MB limit will not carry over — and afterwards they cannot be downloaded from the Gem. The free rescue is manual: copy each Gem's name, description, and instructions into a file you control, and download every knowledge file individually. Keepsake does not back up Gem definitions or knowledge files, so do not rely on a chat backup for this. Full guide: [Save your Gemini Gems before December 17, 2026](https://keepsake-backup.github.io/gemini-gems-rescue.html).
+
+## ChatGPT: official export
+
+Profile menu → **Settings → Data controls → Export data → Export**, confirm, and wait for the email/SMS download link (OpenAI says up to 7 days; link expires 24 hours after delivery). The ZIP contains chat history as JSON (`conversations.json` or numbered JSON files in large exports) plus other account data. Self-service export is not available in every workspace (Business/Enterprise go through an admin); the OpenAI Privacy Portal is the fallback route. Snapshot only — repeat to stay current.
+
+## Claude: official export
+
+On web or Claude Desktop (not iOS/Android): **Settings → Privacy → Export data**. Anthropic emails a download link; it expires 24 hours after delivery and you must be signed in to use it. Includes conversation and account data; it does not include contents of files you uploaded, and artifacts come as links/metadata rather than their contents. Team/Enterprise members may need an owner to enable member exports. Snapshot only.
+
+## Grok: official account-data export
+
+Grok has no per-chat export button. Use **Settings → Data Controls → Download account data** on grok.com (also reachable via the xAI account data page); xAI emails a ZIP whose `prod-grok-backend.json` holds conversations as raw, undocumented JSON. Complete but not human-readable, and a snapshot — request again for newer chats. Treat the whole archive as sensitive: account exports can contain session/billing data beside the chats.
+
+## So why pay?
+
+Convenience, only. Paid Keepsake ($29 founding price once, regular $39) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py)
+
+Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the [FAQ](https://keepsake-backup.github.io/faq.html).
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
+
+Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/gemini-chats-in-obsidian.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Gemini chats in Obsidian
+
+If your notes live in Obsidian, your AI chats probably should too — searchable next to everything else, in the same plain-Markdown system, under your control. Keepsake writes each Gemini conversation as a `.md` file into a folder you choose. Choose a folder inside your vault, and your Gemini history becomes part of the vault, kept current automatically.
+
+## The workflow
+
+- Create a folder in your vault for the archive — something like `AI Chats/Gemini`. Keeping it in its own folder keeps generated files separate from notes you write by hand, and makes it easy to exclude from anything you do not want them in.
+
+- Download the free ZIP and Load-unpacked it in Chrome, Edge, Brave, or Arc (Developer mode on the extensions page), sign in to Gemini in that profile, click the Keepsake icon, and choose that vault folder. The free plan syncs the last 7 days manually, so you can see exactly what the files look like in Obsidian before paying.
+
+- On the paid plan ($29 founding one-time lifetime license, regular $39), choose *Full sync once, then since last sync* to backfill your whole history, and set auto-sync to hourly — scheduled runs cover every account you have synced or included, one at a time, not just the one on screen. From then on, new conversations appear in the vault on their own, and resumed old conversations are refetched and updated in place.
+
+That is the whole integration. There is no plugin to configure and no sync service in the middle: Keepsake writes files, Obsidian reads files, and whatever you already use to sync your vault (Obsidian Sync, iCloud, Dropbox, git) carries the archive along like any other note.
+
+## What the files look like
+
+One file per conversation, with stable filenames, the conversation title up front, and turns in readable Markdown with local-time headings — shaped to sit comfortably beside a Google Takeout archive if you keep one (see [Takeout, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html)). Because the files are plain Markdown, everything you already do works: Obsidian search, backlinks from your own notes into a chat, grep from the terminal, feeding the folder to your own scripts or local tools.
+
+```
+AI Chats/Gemini/
+  2026-…-conversation-title.md
+  2026-…-another-conversation.md
+  projects/
+    Field notes (nb-…)/   ← Gemini notebook chats + _project.md
+  _attachments/
+    image-from-a-chat.png
+```
+
+Gemini notebook chats and chats with your own Gems archive into those `projects/ ()/` folders with a `_project.md` bundle of description, instructions where exposed, and source-file names — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet (for Gems, see the [rescue guide](https://keepsake-backup.github.io/gemini-gems-rescue.html) before December 17, 2026).
+
+On the paid plan, attachments and generated media are downloaded into `_attachments/` and linked locally (images inline), so a chat that produced an image still shows it in Obsidian years later, with no dependence on a Google URL. On the free plan, attachments are remote links, which can expire — fine for trying the workflow, not for an archive. Details in the [FAQ](https://keepsake-backup.github.io/faq.html).
+
+## Practical notes
+
+- **Volume:** a full-history backfill can mean hundreds or thousands of files. That is normal for a vault, but the dedicated folder matters — it keeps your file explorer and graph view usable, and lets you scope searches.
+
+- **Your notes survive updates:** when a conversation gains new turns, Keepsake rewrites the generated part of its file — but every file ends with a **Your notes** section below a divider, and anything you write there is kept verbatim across resyncs, including title renames. Annotate there, or in a separate note that links to the chat; edits above the divider are the part a resync replaces.
+
+- **Folder permission:** Chrome may occasionally ask you to re-confirm access to the folder. Captures that could not be written wait inside the extension until you re-grant it; nothing is lost and nothing downloads itself. See the [FAQ](https://keepsake-backup.github.io/faq.html).
+
+- **Privacy:** no account, no server, no telemetry. Keepsake reads through your signed-in Gemini session and writes only to your folder. The [privacy policy](https://keepsake-backup.github.io/privacy.html) is short because there is little to disclose.
+
+## Why not a multi-service archive tool?
+
+Tools that archive ChatGPT, Claude, and Gemini together, with their own search and desktop apps, are a reasonable choice if you want that system. Keepsake covers the same four providers — Gemini is the headline, and Grok, ChatGPT, and Claude each archive into their own subfolder of the same vault folder, from their account cards on the setup page — but deliberately stops there: no Keepsake search app or database, just files in your vault, set-and-forget. If your vault is the system, that narrowness is the feature. The broader comparison is in [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) and [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html).
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+
+Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
+
+Free manual 7-day sync first; the license unlocks auto-sync of every configured account, full-history backfill, and attachment downloads, verified offline. One honest caveat, as everywhere on this site: Keepsake uses Gemini's internal web API, which Google can change. The files already in your vault are yours regardless.
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
+
+Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC. Obsidian is a trademark of its respective owner; Keepsake is not affiliated with Obsidian either.
+
+---
+
+Source: https://keepsake-backup.github.io/gemini-gems-rescue.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Free route](https://keepsake-backup.github.io/free-backup-guide.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Save your Gemini Gems before December 17, 2026
+
+Google is replacing Gems with skills. On personal Google accounts (18 and over), Gems became read-only on November 17, 2026, and Google says it will remove them from Gemini Apps on **December 17, 2026**, automatically recreating each Gem as a skill. The catch is the files: some knowledge files will not carry over, and after December 17 you will no longer be able to access your Gems or download those files from them. A few minutes per Gem, before the deadline, keeps your own copy no matter what the conversion does.
+
+**Do this first, it is free and it is the part no tool can do for you:** for every Gem you care about, copy its name, description, and instructions into a file you control, and download every knowledge file attached to it. Keepsake backs up your Gemini *conversations*; 0.4.0 also tries to save your own Gems' instructions into a `_project.md` bundle, but that is not yet live-proven and it does not download Gem knowledge files — so do not rely on Keepsake (or any chat backup) for this deadline.
+
+## What Google says will happen
+
+| When | What changes |
+| --- | --- |
+| November 17, 2026 | Personal accounts, 18 and over: Gems transition to skills and become read-only. You can still access your Gems, but cannot use or edit them, or create new ones. |
+| December 17, 2026 | Gems are removed from Gemini Apps. You will no longer be able to access your Gems. Google says it will automatically recreate your Gems as skills, with supported files and sharing permissions carried over. |
+| March 2027 | Workspace business, enterprise, and non-profit accounts. |
+| June 2027 | Workspace education accounts. |
+| Later, no date given | Personal accounts under 18. |
+
+A skill is reusable custom instructions you invoke inside any Gemini chat — type `/` (Google says this will soon become `@`) followed by the skill's name, let Gemini apply it automatically when relevant, or stack several skills in one chat. That is genuinely more flexible than a Gem's separate chat. It is not identical, though: Google says skills do not yet work with features like Canvas and Deep Research, and most default Gem tools — create video, create music, Canvas, Deep Research, Guided Learning — do not work with skills for now. Skills also have no dedicated page listing recent chats that used them.
+
+## What will not carry over
+
+Google is explicit that some files will be left out of the automatic conversion:
+
+- **GitHub files**
+
+- **Audio files**
+
+- **Video files**
+
+- **Legacy Microsoft Office formats:** `.doc`, `.xls`, `.ppt`
+
+- **Archives and compressed formats:** `.zip`, `.tar`, `.7z`, `.rar`, `.gz`, `.tgz`
+
+- **Anything over the size limit:** a skill can hold up to 100 MB of files in total. If a Gem's files exceed that, Google says it automatically removes the largest files first until the skill is under the limit — which may not be the files you would have chosen to drop.
+
+Text files, PDFs, and images can be uploaded to skills today, according to Google. Everything else is safest downloaded now and converted later if you want it in the skill: save legacy Office files as `.docx`/`.xlsx`/`.pptx` or PDF, unzip archives and keep the individual files, and keep a transcript or notes for audio and video you still want Gemini to read.
+
+Gems shared with you are a special case: after the transition they appear on your Skills page under “All” as inactive, with a notification to review and accept them. If someone shared a Gem you depend on, ask them to confirm their copy is saved too — you cannot rescue their knowledge files for them.
+
+## The rescue, Gem by Gem
+
+- On a computer, go to [gemini.google.com](https://gemini.google.com), signed in to the personal account that owns your Gems. Open the sidebar and select **Gems** (click **More** first if Gems is not listed).
+
+- Next to a Gem, click **Edit** to open its details. Gems are read-only now, but you can still view them until December 17.
+
+- **Copy the words.** Copy the Gem's name, description, and full instructions into a plain text or Markdown file in a folder you control — one file per Gem, named after the Gem. This is the part that lets you rebuild it anywhere: as a skill, in another assistant, or by hand in a prompt.
+
+- **Download the knowledge files.** Under **Knowledge**, open each file and download it into the same folder. There is no bulk download; Google says manual file transition means downloading files individually. Download *all* of them, not just the unsupported types — your own copy is the only one whose contents you can verify.
+
+- Repeat for every Gem, including ones you have not opened in months. The obscure Gem with the one irreplaceable file is exactly the one this deadline bites.
+
+- **Check the skill.** In the Gemini sidebar, open **Customize → Skills** (or **More** first if Customize is hidden) and compare each converted skill against your saved copy — instructions and files, side by side. Google itself recommends opening the Gem and the new skill side by side to find files that did not transfer. Do this while the Gem is still there to compare against.
+
+Want the skill sooner, or want to fix what the conversion dropped? Google's manual route is: in Gemini, open **Customize → Skills → Create manually**, paste the name, description, and instructions you copied, and click **Create**. To add files, download the skill, put your (supported, under-100-MB) files with it, and upload it back as a replacement skill. The exact clicks are in Google's help page linked below; the copy you saved in step 3 is what makes any of this possible after December 17.
+
+## And your conversations?
+
+Gems going away is about the assistants you built, not your chat history — but it is a good reminder of the general rule: anything that only lives inside someone else's product can be changed, moved, or removed on their schedule. The free route covers your history without paying anyone: Google Takeout (My Activity → Gemini Apps) for your old Gemini chats, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) to turn that into Markdown, and free Keepsake syncing the last 7 days whenever you click Sync. Step by step: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+One extra snapshot worth requesting while you are at it: in Takeout, the separate “Gemini” entry (not “Gemini Apps” under My Activity) covers Gems and Scheduled Actions. Request it as a second copy — but treat it as a bonus, not the rescue: Google does not promise it contains your knowledge files, which is why the manual download above is the step that counts.
+
+If clicking Sync weekly sounds like exactly the kind of remembering that fails, that is what paid Keepsake is for: scheduled auto-sync while Chrome is open, full-history backfill, and attachment downloads into your folder, $29 founding lifetime (regular $39). Convenience only — the Gem rescue above and the free route need no purchase, and no purchase substitutes for them.
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [The free backup route](https://keepsake-backup.github.io/free-backup-guide.html)
+
+## Sources
+
+Facts above are from Google's Gemini Apps Help page [“About the transition from Gems to skills”](https://support.google.com/gemini/answer/18560919?hl=en), checked December 11, 2026: the November 17, 2026 read-only date and December 17, 2026 removal for personal accounts (18+), March 2027 for Workspace business/enterprise/non-profit, June 2027 for Workspace education, automatic recreation as skills with supported files and sharing permissions, the 100 MB skill file limit with largest files removed first, the unsupported types (GitHub, audio, video, legacy `.doc`/`.xls`/`.ppt`, and `.zip`/`.tar`/`.7z`/`.rar`/`.gz`/`.tgz` archives), individual download of knowledge files, and skills not yet working with Canvas, Deep Research, and most default Gem tools. Dates and features can change; Google's page is the authority, and if your account shows a different date, plan for the earlier one.
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/gistbox-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Gistbox alternatives: Keepsake, compared honestly
+
+Gistbox is a snippet library: save individual responses, prompts, and code from ChatGPT, Claude, Gemini, and Grok into folders and tags inside the extension, then export as Markdown or PDF (Pro).
+
+## Where Gistbox is strong
+
+At $9 once with a Chrome Web Store install, it is a tidy way to curate the answers you want to keep, rather than archiving everything.
+
+## Where Keepsake differs
+
+It is manual curation, not backup: no automatic sync, no full-history import, free tier capped at 10 saved responses. Keepsake archives whole conversations automatically, including history you never thought to save. Different jobs — Gistbox for highlights, Keepsake for insurance.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | Gistbox | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $9 once | Free tier; $29 founding lifetime, regular $39 |
+| Install | See Gistbox | Direct ZIP, Developer mode + Load unpacked |
+
+Source for Gistbox claims: [https://www.gistbox.pro/](https://www.gistbox.pro/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/google-takeout-gemini-export.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Google Takeout Gemini export, explained
+
+When people look for a way to download their Gemini chat history, Google Takeout is usually the first answer they find — it is Google's official data-export service, after all. It is worth understanding what it does and does not give you, because the gap between "export" and "backup" is exactly where chat history gets lost.
+
+## What Takeout is
+
+Takeout lets you request a copy of data from Google services. You pick the services, choose a format and delivery method, wait for Google to prepare the archive, then download a bundle (often several large ZIP files). For Gemini, the relevant data comes through your Gemini / My Activity records. It is a legitimate, official way to get a copy of your data out, and for a one-time snapshot — leaving an account, say — it may be all you need.
+
+## What Takeout is not
+
+- **Not a backup.** A Takeout archive is frozen at the moment you requested it. Tomorrow's conversations are not in it, and nothing updates it. Staying backed up means repeating the whole request-wait-download-file routine on a schedule you maintain yourself, then reconciling overlapping bundles.
+
+- **Not a readable chat archive.** The export is oriented toward activity records, not a folder of conversations you can open, search, and link from your notes. Turning it into readable per-conversation documents is a conversion project, and you would redo it after every new export.
+
+- **Not immediate.** Archives take time to prepare, and large ones arrive split across multiple files. That is fine for an annual snapshot and wrong for "I need a copy before something changes."
+
+- **Not clearly complete for attachments.** Media you uploaded or generated may not come back in a form that sits naturally beside the conversation text that references it.
+
+None of this is a criticism of Takeout; it was built for data portability, not for keeping a living archive. The problem is only that it is often the *only* option people find.
+
+## How Keepsake differs
+
+[Keepsake](https://keepsake-backup.github.io/index.html) is built for the living-archive job:
+
+|  | Google Takeout | Keepsake |
+| --- | --- | --- |
+| Trigger | You request, wait, download | Auto-sync of every configured account on a schedule while Chrome is open (paid) |
+| Freshness | Snapshot of request day | Kept current; only new/updated chats fetched |
+| Format | Activity-record bundle | One readable Markdown file per conversation |
+| Attachments | Not beside the text | Downloaded to _attachments/, linked locally (paid) |
+| Where it lives | Downloaded bundle you file away | A folder you choose, e.g. Dropbox or an Obsidian vault |
+
+Keepsake's file conventions are deliberately Takeout-shaped, so the two sit beside each other cleanly: keep your existing Takeout snapshot untouched as the historical record, and let Keepsake maintain the current, readable archive next to it. The free plan syncs the last 7 days manually so you can compare formats on your own chats; the $29 founding one-time lifetime license (regular $39) adds full-history backfill, auto-sync of every configured account, and attachment downloads. Notebook/Gem chats archive into `projects/` folders (new in 0.4.0, not yet live-proven) and your own notes in a file survive resyncs. No account, no server, no telemetry; keys verify offline.
+
+## The free route, step by step
+
+Takeout for history, our free [converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) for Markdown, free Keepsake weekly for new chats: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+## Which should you use?
+
+Use Takeout if you want an occasional official snapshot, or you are closing an account and want everything Google will hand over, once. Use Keepsake if you want your Gemini history backed up continuously as files you can actually read and search — the difference between an export and a backup. Plenty of people reasonably do both: Takeout once a year, Keepsake every hour. For the full comparison, including one-click exporters, see [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) and [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html).
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+
+Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
+
+The honest caveat applies here too: Keepsake reads through Gemini's internal web API, which Google can change. Files already saved are plain Markdown in your folder either way. See the [FAQ](https://keepsake-backup.github.io/faq.html) and [privacy policy](https://keepsake-backup.github.io/privacy.html).
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
+
+Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini and Google Takeout are trademarks of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/grok-download.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Grok data download, and a backup that stays current
+
+Grok's account-data download (Settings → Data Controls → Download account data) gives you a raw, undocumented JSON file (`prod-grok-backend.json`) with no per-chat export. It is a snapshot you request by hand, and the archive can contain sensitive account data beyond chats — handle it carefully.
+
+## The snapshot problem
+
+Official exports are the right free starting point — use them for your old history. But a snapshot starts going stale the moment it is made, and the format is built for machines, not for reading in Obsidian or any text editor years later.
+
+## What Keepsake adds
+
+Keepsake writes Grok conversations as individual Markdown files in your folder from your signed-in session. Free syncs the last 7 days manually; paid adds scheduled auto-sync of every configured account, full history, and attachment downloads. Grok project chats archive into `projects/ ()/` folders with a `_project.md` bundle (new in 0.4.0, not yet live-proven; knowledge-file originals are not downloaded yet), and your own notes at the end of a conversation file survive resyncs.
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+Related: [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Auto-backup your Gemini chats to a Markdown folder.
+
+If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own. Gemini is the headline; Grok, ChatGPT, and Claude chats back up the same way from their account cards on the setup page, all inside one base folder you pick, laid out by a subfolder pattern you can customize (the default keeps each archive separate, exactly where it has always been).
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip)
+[Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+
+Current version: 0.5.2. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
+
+**Free:** manual sync of the last 7 days, no account, no card. **Paid, $29 founding price once** (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today, and a license key simply unlocks the paid features in the same install. Want a note when checkout opens? Email [slippery@muse.ai](mailto:slippery@muse.ai?subject=Keepsake%20checkout). Paid license is a one-time payment in crypto via SwapSS, delivered as a key verified offline in the extension.
+
+No account. No server. No telemetry. Your chats never leave your machine.
+
+**Using Gemini Gems?** Google removes Gems from personal accounts on December 17, 2026 and recreates them as skills — but some knowledge files will not carry over, and after that date they cannot be downloaded from the Gem. Copy your instructions and download your files first, free: [Save your Gemini Gems before December 17](https://keepsake-backup.github.io/gemini-gems-rescue.html).
+
+**File over app:** Keepsake's job is to turn chats trapped in someone else's product into ordinary files in your folder — then get out of the way. The archive does not need Keepsake, a Keepsake account, or a Keepsake database to remain readable.
+
+Your browser does not support embedded video. [Download the demo (MP4, 48 seconds)](https://keepsake-backup.github.io/keepsake-demo.mp4).
+
+48-second demo of the real extension (v0.4.0), recorded in a test profile. Captions burned in; no sound needed.
+
+Keepsake lives in Chrome's sidebar next to Gemini — so you can see exactly which account you are backing up. Real Keepsake sidebar captured in a test profile beside a mock Gemini page; account details blurred.
+
+Every account in one place, each with its own folder, saved count, and auto-sync switch — scheduled auto-sync captures every included account, one at a time. Real Keepsake accounts view captured in a test profile (mocked Gemini data; the other providers were not signed in there); account details blurred.
+
+## What you actually get
+
+Files like this, in your folder, readable in any text editor or Obsidian vault — no proprietary database, nothing to export later. This example is from a real test account: 3 conversations synced, 4 generated images downloaded into `_attachments/`.
+
+```
+Gemini chats/
+├── 2026-12-11 Generate an image of a blue corn taco with crispy cheese ed… (20759fabdfac0bc2).md
+├── 2026-12-11 Say hello in one word (03b09f193a8c9744).md
+├── 2026-12-11 …one more conversation….md
+└── _attachments/
+    ├── watermarked_img_4988079294335931830-dd15ebea.jpg
+    ├── watermarked_img_2095753207327326569-ebcdc276.jpg
+    ├── watermarked_img_1349699325903959735-ce6382a8.jpg
+    └── watermarked_img_13191231303996163995-55dec7bc.jpg
+```
+
+One conversation, as saved — Markdown on the left, rendered preview on the right:
+
+Code
+Preview
+
+### Markdown
+
+```
+---
+platform: gemini
+conversation_id: 20759fabdfac0bc2
+title: "Generate an image of a blue corn taco with crispy cheese ed…"
+url: https://gemini.google.com/app/20759fabdfac0bc2
+created_at: 2026-12-11T18:30:00Z
+updated_at: 2026-12-11T18:30:00Z
+---
+
+# Generate an image of a blue corn taco with crispy cheese ed…
+
+## Turn · 2026-12-11 18:30:00
+
+**User**
+
+Generate an image of a blue corn taco with crispy cheese edges.
+
+**Assistant**
+
+http://googleusercontent.com/image_generation_content/0_1154
+
+![watermarked_img_13191231303996163995.jpg](_attachments/watermarked_img_13191231303996163995-55dec7bc.jpg)
+```
+
+### Preview
+
+**Generate an image of a blue corn taco with crispy cheese edges**
+
+**User**
+Generate an image of a blue corn taco with crispy cheese edges.
+
+**Assistant**
+
+The image lives in `_attachments/` beside the Markdown and is linked locally — it still renders years later, with no Google URL to expire.
+
+Not a mockup: the actual files from a real test-account sync (one filename redacted), listed on the left, one conversation file verbatim on the right.
+
+## Automatic. Yours. Complete.
+
+### Automatic
+
+On the paid plan, Keepsake syncs on a schedule — every 15 minutes, hourly, every 6 hours, or daily — while Chrome is open. Later syncs only fetch new or updated conversations, so frequent runs stay cheap. A backup that depends on remembering to click is not a backup.
+
+### Yours
+
+Plain `.md` files in your folder. No cloud copy held by us, no proprietary database, no lock-in. Search them with Obsidian, grep, git, your backup tool, or whatever you use next. If Keepsake disappeared tomorrow, your archive would still be readable in any text editor.
+
+**Complete:** backfill your full history once on the paid plan, then stay current — including attachments and generated media saved alongside your chats, and including old conversations you resume later, which move up the list and are refetched. Scheduled auto-sync covers every provider/account you have synced or included, one at a time, with a per-account on/off switch — not just the one you last looked at. Honest caveat: Keepsake is early — attachment downloads and very large histories are still gaining real-world mileage, and a failed attachment stays linked to its original URL so a later sync can retry it.
+
+**Projects and your own notes:** project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle of description, instructions where exposed, and source-file names. New in 0.4.0 and honestly not yet live-proven against real accounts — if a project endpoint does not match, your ordinary chats still save and Keepsake warns instead of failing silently; knowledge-file originals are not downloaded yet. And every conversation file ends with a **Your notes** section below a divider: write anything there and later syncs keep it verbatim when they rewrite the conversation above it, even across title renames.
+
+## File over app, on purpose
+
+Apps and companies are temporary; useful files should not have to be. That is the idea behind Steph Ango's [“File over app”](https://stephango.com/file-over-app) philosophy, and it is the whole design constraint here. A Keepsake archive is not a library inside Keepsake. It is one plain-text Markdown file per conversation, with ordinary attachment files beside it, in a folder you control.
+
+That choice has practical consequences. You can open the archive in Obsidian or any editor, search it with grep, version it with git, sync or back it up with tools you already trust, and point your own scripts at it. There is no database to migrate and no export step when you leave. If Keepsake stops being maintained — or a provider breaks sync — the files already saved remain exactly where they are, readable without us. Markdown is not magic, and no format can preserve a file you never back up, but plain text gives your chats a chance to outlive the app that created them and the tool that saved them.
+
+## Free vs. paid
+
+|  | Free | Paid — $29 founding, one-time, lifetime (regular $39) |
+| --- | --- | --- |
+| Sync | Manual, when you click Sync | Manual plus scheduled auto-sync of every configured account while Chrome is open |
+| History | Conversations updated in the last 7 days | Full history backfill (30-day, 90-day, all available, custom ranges) |
+| Attachments | Linked to their original Google URL (links can expire) | Downloaded into an _attachments/ folder and linked locally |
+| Account | None, on either plan. No server, no telemetry. License keys are verified offline on your computer. |
+
+Nothing you already saved is ever deleted or locked by a tier change. Removing a license key returns the install to the free plan; the key stays valid if you paste it again.
+
+**What "lifetime" means:** your key never expires and there is no subscription — for as long as Keepsake is maintained and your provider still lets it reach your chats. Providers can change or block their unofficial web APIs at any time; we will make a best-effort attempt to fix breakage, but lifetime is not a promise of indefinite updates. If a provider break is permanent, there is a refund remedy. Plain-English details in the [license terms](https://keepsake-backup.github.io/terms.html) and [FAQ](https://keepsake-backup.github.io/faq.html).
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Buy a founding lifetime license — $29 in crypto, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+
+## Install in a few minutes
+
+Keepsake is distributed directly as a ZIP, not through the Chrome Web Store — that is what lets it work with no account and no server. The trade-off is one unfamiliar step below (**Developer mode** + **Load unpacked**); it takes about two minutes, needs no admin rights, and Chrome may occasionally remind you about developer-mode extensions. Tested in Chrome; Edge, Brave, and Arc use the same extension system and should work.
+
+- Download the free ZIP above and unzip it somewhere you will not delete it (Documents works). Keepsake is distributed directly, not through a browser store.
+
+- Open your extensions page — `chrome://extensions`, `edge://extensions`, `brave://extensions`, or Arc's extensions page — turn on **Developer mode**, click **Load unpacked**, and select the unzipped folder. Pin Keepsake to the toolbar.
+
+- Make sure you are signed in to Gemini in that Chrome profile (or to Grok, ChatGPT, or Claude, if you pick one of those providers).
+
+- Click the Keepsake icon, choose the folder where your archive should live, and click **Sync**. Each conversation is written to your folder as it downloads.
+
+- Optional, paid: paste your license key in the popup's *Plan* row, pick *Full sync once, then since last sync*, and set auto-sync to hourly. After that, you can stop thinking about it.
+
+Setting this up for someone else? See [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html).
+
+## You can do this for free
+
+Seriously: Google Takeout covers your old Gemini history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns it into Markdown, and free Keepsake syncs the last 7 days whenever you click Sync. Paid is convenience — auto-sync, in-app full backfill, attachment downloads — not a hostage situation. Step by step, including ChatGPT, Claude, and Grok official exports: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+## Why not just export, or use Takeout?
+
+One-click exporters save the chat you are looking at, when you remember. Google Takeout is a snapshot you request by hand, not a backup that stays current. Keepsake is the third thing: your whole history, kept current automatically, as files you own. Read the longer version in [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html), [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html), and [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html). Keeping notes in Obsidian? See [Gemini chats in Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html).
+
+## How Keepsake compares
+
+Checked December 11, 2026 against public vendor pages. Plenty of tools export a chat; fewer keep a whole archive current in a folder you own.
+
+| Tool | Automatic folder backup | Providers | Price | Honest note |
+| --- | --- | --- | --- | --- |
+| Keepsake | Yes, paid, scheduled, every configured account | Gemini, Grok, ChatGPT, Claude | Free tier; $29 founding lifetime, then $39 | No account/server/telemetry — but direct-ZIP install and crypto checkout |
+| Carry | Yes, ~every 2 hours | All four | $79 once, trial only | Closest match; store install, stronger attachments, no permanent free tier |
+| Chat to Markdown | Yes, scheduled | All four | $59 once; free capped at 10 chats | Store install; Pro needs sign-in |
+| ChatArchivr | No, manual saving | All four | Free; $49/$99 lifetime | Generous free exporter; no whole-account backup, no uploaded files |
+| AI Toolbox | No, manual export | All four, per-module pricing | $9.99/mo per module; $99 all-four lifetime on sale | 40K users, folders/search/prompts; some features process chat text on its servers |
+| Backtrack | Yes, daily (Pro) | Claude only | $4.99 once | Great Claude-only deal; ZIP in Downloads, not your folder |
+| XWX Backup | Yes, scheduled (Pro) | 11 platforms | $95.76/year | Broadest, but Windows-only subscription |
+| Kept | Interval writes | All four + Kimi | Free, open source | Desktop app + sideloaded extension; backfill unclear |
+
+More: [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html). Native exports compared: [Google Takeout](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [ChatGPT export](https://keepsake-backup.github.io/chatgpt-export.html) · [Claude export](https://keepsake-backup.github.io/claude-export.html) · [Grok download](https://keepsake-backup.github.io/grok-download.html).
+
+## Questions, briefly
+
+**Does Keepsake upload my chats anywhere?** No. It uses your existing signed-in session in your browser — Gemini by default, or Grok, ChatGPT, or Claude if you select one — and writes only to the folder you pick. Opening Keepsake contacts only the selected provider; scheduled auto-sync (paid) contacts each account you have synced or included, one at a time, and you can switch any account out of auto-sync. See the [privacy policy](https://keepsake-backup.github.io/privacy.html).
+
+**Which chats can it back up?** Gemini first, including multiple signed-in Google accounts (each archives separately). The setup page's **Accounts** list also has Grok, ChatGPT, and Claude cards, each with its own sync history inside your one base folder, separated by the subfolder pattern (customizable in setup, with a live preview; changing it never moves existing files until they next save). The same free/paid plan applies to every provider.
+
+**What if a provider changes something and sync breaks?** Keepsake reads chats through the same internal web API each provider's own site uses, and Google, xAI, OpenAI, or Anthropic can change or block that at any time. We will make a best-effort attempt to fix it, but we will not promise permanence we cannot control. What we can promise is the files: everything already saved stays saved, in plain Markdown, whatever happens. More in the [FAQ](https://keepsake-backup.github.io/faq.html) and [license terms](https://keepsake-backup.github.io/terms.html).
+
+**Why crypto?** It lets a one-time lifetime license work with no account, no card on file, and no license server. Your key is a signed code verified offline. See [refunds and crypto in the FAQ](https://keepsake-backup.github.io/faq.html).
+
+**What if it doesn't work for me?** The free tier runs on your real chats before you pay anything. Paid licenses have a 14-day refund policy — details in the [FAQ](https://keepsake-backup.github.io/faq.html).
+
+**Can I use my key on another computer?** Yes. There is no seat limit and no activation server; paste the same key into another install. Keep a copy somewhere safe — with no account, a lost key cannot be looked up for you.
+
+**Who do I ask for help?** Email [slippery@muse.ai](mailto:slippery@muse.ai). One person reads it.
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic. Gemini is a trademark of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/kept-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Kept alternatives: Keepsake, compared honestly
+
+Kept is a free, open-source (MIT) desktop app plus sideloaded Chromium extension that writes new ChatGPT, Claude, Gemini, Grok, and Kimi conversations to a local Markdown vault with search.
+
+## Where Kept is strong
+
+It is free with no premium tier, local-first, and open source — if you are technical and it fits your setup, that is a genuinely good deal.
+
+## Where Keepsake differs
+
+It needs a desktop app plus a sideloaded extension, historical backfill depth is unclear, and there is no support or paid accountability behind it. Keepsake is a single extension with a free tier and a paid plan that funds maintenance — you are paying for polish, full-history backfill, and someone answering email.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | Kept | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | Free, open source | Free tier; $29 founding lifetime, regular $39 |
+| Install | See Kept | Direct ZIP, Developer mode + Load unpacked |
+
+Source for Kept claims: [https://www.kept.work/](https://www.kept.work/), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
+
+---
+
+Source: https://keepsake-backup.github.io/privacy.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Privacy policy
+
+Last updated: December 11, 2026.
+
+Short version: Keepsake runs entirely on your computer. Your chats are never uploaded to us, because there is no "us" server to upload them to.
+
+## What Keepsake accesses
+
+Keepsake is a Chrome extension. When you run a sync — manually, or on the auto-sync schedule you set on the paid plan — it reads your conversations from the provider/account being synced — Gemini by default, or Grok, ChatGPT, or Claude for accounts you sync or include in auto-sync — through your existing signed-in session for that provider in your browser, using the same internal web API that provider's website itself uses. Opening Keepsake contacts only the selected provider; scheduled auto-sync (paid) contacts each provider/account you have synced or explicitly included, one at a time, and no account you have only looked at is ever contacted on a schedule. You can switch any account out of auto-sync in the popup or on its account card on the setup page. It can only see what your signed-in account can see, and only while you are signed in. If you are signed out, sync cannot run.
+
+If Chrome is signed into more than one Google account, Keepsake can archive each account separately, from its card on the setup page's **Accounts** list, and the **Detect signed-in** button — only when you click it — checks which account slots are signed in by loading each slot's Gemini page in your browser. Detection reads only the slots it checks; a manual Sync reads only the account you clicked, and scheduled auto-sync reads only accounts you have synced or explicitly included, and each account's archive and sync history are kept separate on your computer. Nothing about your accounts is sent anywhere. Where a provider exposes the signed-in email address (Gemini best-effort; ChatGPT and Claude when signed in), Keepsake may show it on that account's card and in its own popup/side panel so you can tell accounts apart — display only, on this computer; it is never stored or transmitted.
+
+## Where your data goes
+
+Conversations are written as Markdown files to the folder you choose on your computer, or, if you explicitly click the ZIP option, downloaded as a ZIP file. Keepsake never starts a download on its own. Nothing about your chats — not the content, not titles, not counts — is sent to the developer or to any third party. The same goes for project bundles (`_project.md`: description, instructions where exposed, knowledge/source file names) and anything you write in a file's **Your notes** section: both live only in your folder. If you choose a folder inside a sync service such as Dropbox or iCloud Drive, that service will sync the files under its own terms; that is your choice of folder, not something Keepsake does.
+
+## Attachments
+
+On the paid plan, attachments and generated media in your conversations are downloaded from the syncing provider's hosts (the same hosts that serve them to that provider's website) into an `_attachments/` subfolder of your chosen folder, and linked locally from the Markdown. On the free plan, attachments are not downloaded; the Markdown links to the original provider URL instead. (Claude attachments are linked rather than downloaded for now.) Attachment downloads go from the provider's servers to your computer. They do not pass through any server of ours.
+
+## No accounts, no telemetry, no tracking
+
+- No account is created, on either plan.
+
+- There is no Keepsake server and no Keepsake account system. The only network request the extension makes on its own is the update check described below; everything else is your syncs to the accounts you sync or include in auto-sync and their attachment hosts, at your direction.
+
+- No analytics, telemetry, crash reporting, or usage tracking is collected by the extension.
+
+- This website is plain static HTML with no trackers, no analytics scripts, and no external fonts or CDNs.
+
+## Update checks
+
+Keepsake is installed directly rather than through a browser store, so Chrome cannot update it automatically. To let you know when a new version exists, the extension checks a small static file on this website (`version.json`, hosted on GitHub Pages) at most once a day. The check is a plain request for that file: it sends no account, no license key, no chat information, no identifier, and not even your installed version — the request is identical for every install, and the answer is the same file for everyone. As with visiting any website, the host (GitHub) can see the IP address and browser user-agent the request came from; Keepsake receives and stores none of that. If the check finds a newer version, the toolbar icon and popup show a notice. Nothing is downloaded unless you click the download button, and the downloaded ZIP is verified against the checksum published in that same file before it is saved. If you are offline, the check simply fails quietly and tries again later.
+
+## License keys
+
+The paid plan is unlocked by a license key: a signed code that Keepsake verifies offline, on your computer, using a public key built into the extension. Verifying a key makes no network request and sends nothing anywhere. Removing the key returns the install to the free plan.
+
+Licenses are sold for crypto through a third-party storefront checkout. That storefront processes the payment under its own privacy policy; Keepsake does not receive your payment details, and no Keepsake account is created by buying.
+
+## What is stored locally
+
+To work, the extension stores settings and bookkeeping in Chrome's local extension storage on your computer: your chosen folder handle, sync range and schedule, your license key if you entered one, and a record of which conversations have already been saved (so later syncs can skip unchanged ones). This data stays on your machine. Uninstalling the extension removes its local storage; the Markdown files in your folder remain yours and are not deleted.
+
+## Changes and contact
+
+If this policy changes, the updated version will be posted on this page. The design constraint will not change: no account, no telemetry, your files on your machine, and the only request Keepsake makes on its own is the daily update check described above.
+
+Questions about privacy: contact support at slippery@muse.ai.
+
+See also the [FAQ](https://keepsake-backup.github.io/faq.html) and [how Keepsake works](https://keepsake-backup.github.io/index.html).
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
+
+Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/set-it-up-for-a-parent.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# Set it up for a parent
+
+Plenty of people use Gemini every day — for recipes, letters, research, planning, questions they would never think to save — and would never export any of it by hand. If that is someone in your family, Keepsake is built so you can set it up once, on their computer, and then neither of you has to think about it again.
+
+## Why this works for someone non-technical
+
+- **Nothing to remember.** On the paid plan, auto-sync runs on a schedule while Chrome is open. There is no export step, no button they need to press, no routine to teach.
+
+- **Nothing to log into.** No Keepsake account, no password, no server. It uses the Gemini session they are already signed in to, and writes plain Markdown files to a folder on their computer.
+
+- **Failures wait politely.** If Chrome asks to re-confirm folder permission, captures wait inside the extension with a **!** on the toolbar icon instead of erroring, downloading things, or losing chats. Opening the popup and re-granting permission — something you can talk them through, or do on your next visit — writes everything waiting.
+
+- **The archive is just files.** If anything ever goes wrong with the extension, the chats already saved are readable Markdown in a normal folder. Nothing is locked in a database or held hostage by a subscription.
+
+## The one-time setup (about ten minutes, mostly waiting)
+
+- **On their computer, in their Chrome profile:** install Keepsake and pin it to the toolbar so it is visible. Make sure Gemini is signed in with their account in that profile.
+
+- **Choose the folder together.** Somewhere that is already backed up is ideal — a folder in Dropbox or iCloud Drive, or Documents if that is what they have. Name it something obvious, like `Gemini chats`. Show them where it is; being able to open the folder and see their conversations as files is the moment it clicks.
+
+- **Run the free sync first.** Click **Sync** and let the last 7 days land in the folder. Open one file together so they see it is just their chat, as text.
+
+- **Add the license.** The paid plan is a one-time lifetime license — $29 founding price for the first ~100 licenses, $39 regular after — sold for crypto, verified offline — no account in their name, nothing renewing, no card on file. Paste the key in the popup's *Plan* row (or the setup page's *Plan* step) yourself; they never need to handle it.
+
+- **Backfill and automate.** Choose *Full sync once, then since last sync* and click Sync. With a long history this first run can take a while — start it, let it run, check back. Then set auto-sync to *Every hour*. After the full sync completes cleanly, the range switches itself to incremental, and hourly runs only fetch what is new.
+
+- **Leave a note.** One line is enough: "Your Gemini chats back themselves up to the `Gemini chats` folder. If the Keepsake icon ever shows a **!**, click it and allow folder access — or just call me." Put the [FAQ](https://keepsake-backup.github.io/faq.html) link with it.
+
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+
+Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
+
+## What to tell them (and what not to promise)
+
+"Everything you ask Gemini gets saved as a file in this folder, automatically. If anything ever happens to your account, your conversations are still here. You do not need to do anything."
+
+That is accurate. What not to promise: that it will work forever untouched. Keepsake reads chats through Gemini's internal web API, which Google can change; if that happens, sync pauses (visibly, not silently) until it is fixed, and everything already saved stays saved. Auto-sync also only runs while Chrome is open, so a computer that stays off for a month catches up when Chrome next runs, as long as the chats are still in the account. The [FAQ](https://keepsake-backup.github.io/faq.html) covers the realistic hiccups — folder permission, signed-out sessions, the waiting-capture badge — in language you can forward as-is.
+
+## A note on privacy, since it is their chats
+
+Keepsake has no server and collects no telemetry; chats go from their signed-in Gemini session to their folder and nowhere else. You setting it up does not give you access to their archive — unless the folder you chose is one they share with you, which is a family decision, not a product feature. Details in the [privacy policy](https://keepsake-backup.github.io/privacy.html).
+
+Doing this for yourself instead? Start with [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html). Keeping notes in Obsidian? [Gemini chats in Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html).
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html)
+
+Keepsake is an independent tool for backing up your own Gemini chats. It is not affiliated with, endorsed by, or sponsored by Google. Gemini is a trademark of Google LLC.
+
+---
+
+Source: https://keepsake-backup.github.io/terms.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**
+
+[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
+[Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html)
+[FAQ](https://keepsake-backup.github.io/faq.html)
+[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# License terms, in plain English
+
+Short version: you pay once, your key never expires, and your files are yours. The honest catch is that Keepsake depends on providers who never promised to keep the door open.
+
+## What you are buying
+
+A license key that unlocks the paid features — scheduled auto-sync, full-history backfill, and attachment downloads — in the same Keepsake install as the free version. The key is a signed code verified offline on your computer. There is no account, no license server, and no seat limit: use the same key on your other computers and browser profiles. Keep a copy somewhere safe; with no account, a lost key cannot be looked up for you.
+
+Price: $29 at the founding price for the first ~100 licenses, $39 regular after that — one payment either way, no subscription, and the same key and features at both prices. Refunds, where these terms provide for them, are based on the price you actually paid.
+
+## What "lifetime" means
+
+Your key does not expire: no subscription, no renewal, and no activation server that can switch it off — for as long as Keepsake is maintained and the provider you use still lets Keepsake reach your chats.
+
+It is not a promise that Google, xAI, OpenAI, or Anthropic will keep their unofficial web APIs working forever, and it is not a promise of indefinite updates from us. Keepsake reads your chats through the same internal web API each provider's own website uses, because there is no official export API. Those providers can change or block unofficial access at any time, without notice, sometimes permanently — and there may be no fix we can ship.
+
+## Updates are best-effort
+
+When a provider changes something and sync breaks, we will make a genuine, best-effort attempt to restore compatibility. We cannot guarantee a fix, or a timeline, for a cat-and-mouse game the provider controls. If we cannot fix a breakage, or we ever stop maintaining Keepsake or support for a provider, we will say so plainly on this site rather than quietly leaving a dead download up.
+
+Whatever happens, everything already saved stays saved: plain Markdown files in your folder, readable in any text editor, with no lock-in and nothing we can take back.
+
+## If a provider permanently breaks Keepsake
+
+If a provider permanently breaks Keepsake — or a breakage goes unresolved for 60 days, which we will treat the same way — or we end support for a provider you use, email support within 90 days of our announcement and we will refund you:
+
+- **In full** if you bought within the previous 12 months.
+
+- **Pro-rata** after that, calculated over a 36-month expected life — so at 18 months after purchase, half.
+
+We will also point you at the free official-export route for that provider in our [free backup guide](https://keepsake-backup.github.io/free-backup-guide.html), so you are never left without a way to get your chats out. Refunds are sent manually in crypto to an address you control; see the [FAQ](https://keepsake-backup.github.io/faq.html) for how that works, including why an exchange deposit address is a bad refund destination.
+
+Separately, if Keepsake simply does not work for you, contact support within 14 days of purchase for a refund. Trying the free version on your real chats first is still the best test.
+
+## The rest, briefly
+
+Keepsake backs up your own chats, at your direction, through your own signed-in session. It is an independent tool, not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic. Provider names are used only to describe what Keepsake works with. Keepsake paces itself gently to protect your account, but no tool using an unofficial API can promise zero risk of provider restrictions — the FAQ explains the pacing and the opt-in *Go fast* warning.
+
+Questions about any of this: [slippery@muse.ai](mailto:slippery@muse.ai).
+
+[Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic.
+
+---
+
+Source: https://keepsake-backup.github.io/xwx-backup-alternative.html
+
+**[Keepsake](https://keepsake-backup.github.io/index.html)**[Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)[Free route](https://keepsake-backup.github.io/free-backup-guide.html)[FAQ](https://keepsake-backup.github.io/faq.html)[Privacy](https://keepsake-backup.github.io/privacy.html)
+
+# XWX Backup alternatives: Keepsake, compared honestly
+
+XWX Backup is the broadest scheduled system we found: 11 platforms, incremental scheduled backups to a local Markdown vault with search, as a Windows desktop app plus browser extension.
+
+## Where XWX Backup is strong
+
+More platforms than Keepsake, scheduled incremental backup, Obsidian-friendly vault, generated files saved locally.
+
+## Where Keepsake differs
+
+It is Windows-only (macOS listed as coming soon), subscription-priced at $9.98/month or $95.76/year for batch/scheduled/Obsidian features, free exports are watermarked, and Pro needs an account. Keepsake is Mac/Windows/Linux anywhere Chrome runs, one-time $29 founding / $39, no account — but only four providers and off-store install.
+
+## What Keepsake is
+
+Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own subfolder. Free manual sync of the last 7 days; paid ($29 founding lifetime, regular $39) adds scheduled auto-sync of every configured account while Chrome is open, full-history backfill, and attachment downloads into `_attachments/` (Claude attachments are linked rather than downloaded for now). Project chats (Claude, ChatGPT, Grok), Gemini notebook chats, and chats with your own Gems archive into `projects/ ()/` folders with a `_project.md` bundle — new in 0.4.0 and not yet live-proven against real accounts, and knowledge-file originals are not downloaded yet — and a **Your notes** section at the end of each conversation file is kept verbatim across resyncs. Plain Markdown files written directly to a folder you choose. No account, no server, no telemetry; license verified offline. Distributed as a direct ZIP (Developer mode + Load unpacked), paid in crypto — that install and payment friction is Keepsake's honest downside, along with being new: Gemini is live-proven, the other providers are newer.
+
+**File over app:** Keepsake is deliberately not another archive app. Following Steph Ango's [“File over app”](https://stephango.com/file-over-app) idea, it writes one plain-text Markdown file per conversation into a folder you control, so the result works with Obsidian, grep, git, your backup tool, or your own scripts. If Keepsake goes away, there is no Keepsake database or account standing between you and files already saved.
+
+|  | XWX Backup | Keepsake |
+| --- | --- | --- |
+| Price (checked Dec 11, 2026) | $9.98/mo or $95.76/yr | Free tier; $29 founding lifetime, regular $39 |
+| Install | See XWX Backup | Direct ZIP, Developer mode + Load unpacked |
+
+Source for XWX Backup claims: [https://www.xwxexporter.com/en/desktop](https://www.xwxexporter.com/en/desktop), checked December 11, 2026. We have not installed every competitor; claims are from their public pages.
+
+## The free route, whoever you pick
+
+You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
+
+[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+
+More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
+
+[Home](https://keepsake-backup.github.io/index.html) · [Free backup guide](https://keepsake-backup.github.io/free-backup-guide.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
+
+Keepsake is an independent tool for backing up your own chats. It is not affiliated with, endorsed by, or sponsored by Google, xAI, OpenAI, or Anthropic, or by any product compared on this page. Product names belong to their owners. Comparison checked December 11, 2026 against public vendor pages; features and prices change — check before buying.
