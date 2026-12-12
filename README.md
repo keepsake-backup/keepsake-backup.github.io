@@ -18,7 +18,7 @@ extension package only. The extension source code is not published here.
 
 ## Current package
 
-- Version: 0.5.2
+- Version: 0.5.3
 - Packaged: 2026-12-11
 - File: `keepsake.zip`
 - SHA256: `c6a9f8acfc93a36d90b2e4207ab58f7bcfdb9c6a42b1cde5082dbe371ad8b313`
@@ -37,7 +37,7 @@ Free manual sync of the last 7 days; a $29 founding one-time lifetime license (r
 scheduled auto-sync of every configured account, full-history backfill, and attachment downloads.
 Project/notebook/Gem chats archive into `projects/<Name> (<id>)/` folders with `_project.md`
 bundles (new in 0.4.0, endpoints not yet live-proven — see the FAQ), and notes you write below
-the divider in a conversation file survive resyncs. New in 0.5.2: one base folder with a
+the divider in a conversation file survive resyncs. New in 0.5.3: one base folder with a
 customizable subfolder pattern (`{provider}/{account}/{project}` by default, which keeps the
 previous layout exactly); changing the pattern never moves existing files until they next save.
 No account, no server, no telemetry.
