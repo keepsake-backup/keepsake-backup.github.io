@@ -69,7 +69,7 @@ One extra snapshot worth requesting while you are at it: in Takeout, the separat
 
 If clicking Sync weekly sounds like exactly the kind of remembering that fails, that is what paid Keepsake is for: scheduled auto-sync while Chrome is open, full-history backfill, and attachment downloads into your folder, $29 founding lifetime (regular $39). Convenience only — the Gem rescue above and the free route need no purchase, and no purchase substitutes for them.
 
-[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [The free backup route](https://keepsake-backup.github.io/free-backup-guide.html)
+[Download Keepsake free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip) [The free backup route](https://keepsake-backup.github.io/free-backup-guide.html)
 
 ## Sources
 

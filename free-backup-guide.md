@@ -49,7 +49,7 @@ Grok has no per-chat export button. Use **Settings → Data Controls → Downloa
 
 Convenience, only. Paid Keepsake ($29 founding price once, regular $39) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py)
+[Download free ZIP](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py)
 
 Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the [FAQ](https://keepsake-backup.github.io/faq.html).
 

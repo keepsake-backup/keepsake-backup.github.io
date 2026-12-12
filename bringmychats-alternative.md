@@ -31,7 +31,7 @@ Source for BringMyChats claims: [https://www.bringmychats.com/](https://www.brin
 
 You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
 
-[Download Keepsake free](https://keepsake-backup.github.io/keepsake.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
+[Download Keepsake free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.5/keepsake-0.5.5-chrome.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html)
 
 More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [AIChatCask alternative](https://keepsake-backup.github.io/aichatcask-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
 
