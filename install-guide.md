@@ -1,8 +1,8 @@
 # Installing Keepsake
 
-Keepsake auto-backs up your Gemini chats to a Markdown folder on
-your own computer. It is distributed directly as a ZIP — there is
-no Chrome Web Store listing, and that is deliberate: no store
+Keepsake auto-backs up your Gemini, Grok, ChatGPT, and Claude
+chats to a Markdown folder on your own computer. It is
+distributed directly as a ZIP — there is no Chrome Web Store listing, and that is deliberate: no store
 account, no gatekeeper, the same file for everyone.
 
 - **Free:** download `keepsake.zip` from the landing page:
@@ -13,7 +13,7 @@ account, no gatekeeper, the same file for everyone.
   [landing page](https://keepsake-backup.github.io/), the
   free version is the way in. If you already installed the free
   version, you do not need to reinstall — just paste the key
-  into the popup (see [Upgrading](#upgrading-to-paid-29-lifetime)).
+  into Keepsake (see [Upgrading](#upgrading-to-paid-29-lifetime)).
 
 Install is "Load unpacked": unzip somewhere permanent, turn on
 Developer mode in your browser's extensions page, and point the
@@ -23,10 +23,11 @@ Chrome; the other Chromium browsers support the same APIs and
 should work the same way, but are not tested as thoroughly.
 Updates are manual, but Keepsake notices them for you: it checks
 a static version file on the website at most once a day (sending
-nothing about you) and shows an ↑ badge and popup panel when a
-newer version exists — download from the panel, replace the
-folder's contents, click reload. The landing page shows the current
-version (0.1.2) next to the download, with a
+nothing about you) and shows an ↑ badge and an update notice in
+the side panel / setup page when a newer version exists —
+download from the notice, replace the folder's contents, click
+reload. The landing page shows the current version next to the
+download, with a
 [SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256)
 so you can verify the file you got.
 
@@ -38,13 +39,14 @@ so you can verify the file you got.
   supports Manifest V3 extensions and the File System Access
   API — folder picking needs it). Firefox and Safari do not
   support the folder-picking API Keepsake relies on.
-- A signed-in [Gemini](https://gemini.google.com) session in that
-  browser. Keepsake uses your existing session; it never asks for
-  your password.
-- A folder for the archive — for example a new `Gemini Chats`
+- A signed-in session for each provider you want to archive
+  ([Gemini](https://gemini.google.com), Grok, ChatGPT, or Claude)
+  in that browser. Keepsake uses your existing sessions; it never
+  asks for your password.
+- One base folder for the archive — for example a new `AI Chats`
   folder inside Dropbox, iCloud Drive, Documents, or an Obsidian
-  vault. You pick it during setup; nothing is written anywhere
-  else.
+  vault. You pick it during setup; Keepsake creates the provider /
+  account / project subfolders inside it and writes nowhere else.
 
 ## Install (Load unpacked)
 
@@ -78,8 +80,9 @@ reload arrow on the Keepsake card. Your folder choice, settings,
 archive, and license key are unaffected — the archive lives in
 the folder you chose, not in the extension. There are no
 automatic updates in direct distribution, but Keepsake checks
-the website's version file daily and shows an ↑ badge and popup
-panel when a new version is out; updating is the first thing to
+the website's version file daily and shows an ↑ badge and an
+update notice in the side panel / setup page when a new version
+is out; updating is the first thing to
 try if sync suddenly breaks (see
 [Troubleshooting](#troubleshooting)).
 
@@ -106,18 +109,20 @@ specifically; choose to keep it.
    the folder picker opens, which is why setup doesn't live
    there).
 3. In setup, choose one **base folder** for every provider and
-   account (create it first if needed), confirm the provider
-   (Gemini by default; the *Provider* picker in the side
-   panel/setup page and the popup also offers Grok, ChatGPT,
-   and Claude) and Google account, optionally activate
-   a license key, and run the first sync from the same page.
+   account (create it first if needed). The **Accounts** list
+   shows a card per provider/account, named by email (rename any
+   card to e.g. "Work" or "Personal" — the name is only a label
+   and never changes its folder). Open the card you want,
+   optionally activate a license key, and run the first sync
+   from there.
    Chrome asks you to confirm read/write access — allow it. You
    only do this once; Keepsake remembers the folder. (Chrome may
    occasionally ask you to re-confirm later — that's normal, see
    [Troubleshooting](#troubleshooting).) Progress shows
-   *Saving X of Y*; afterwards the popup/panel lists the last
-   few chats saved, the last sync result, and how many of the
-   account's conversations are saved.
+   *Saving X of Y*; afterwards the side panel / account card
+   lists the last few chats saved, the last sync result, any
+   errors, and how many of the account's conversations are saved.
+   The installed version is shown in the footer.
 4. Leave *Range* on **Since last sync (recommended)** and click
    **Sync**.
    - On the **free** plan this covers conversations updated in
@@ -150,8 +155,9 @@ memory resets so the new folder gets a full copy — nothing in the
 old folder is touched.
 
 If you sync before choosing a folder, the finished capture waits
-in the popup: choose a folder to save into, or click **Download
-ZIP instead**. Keepsake never starts a download on its own.
+inside Keepsake: choose a folder to save into, or click
+**Download ZIP instead**. Keepsake never starts a download on
+its own.
 
 **Folder layout:** everything archives inside the one base
 folder, laid out by the **subfolder pattern** in setup step 1.
@@ -180,7 +186,7 @@ full-history ranges (30 days, 90 days, *All available*, and
 *Full sync once, then since last sync*), and attachment
 downloads into an `_attachments/` subfolder.
 
-1. Click **Upgrade to paid** in the popup's *Plan* section, or
+1. Click **Upgrade to paid** in Keepsake's *Plan* section, or
    use the buy link on the
    [landing page](https://keepsake-backup.github.io/)
    (checkout opening soon). Checkout is a one-time payment ($29 founding price for the first ~100 licenses, $39 regular after)
@@ -194,8 +200,9 @@ downloads into an `_attachments/` subfolder.
    works on your other computers and after a reinstall. If
    you already installed the free version, keep that install;
    the key unlocks it in place.
-3. Open the Keepsake popup, paste the full key into the
-   *License key* field, and click **Activate**.
+3. Open Keepsake, paste the full key into the *License key*
+   field, and click **Activate**. (Paste tolerates email line
+   wrapping around the key.)
 4. The *Plan* section should now read **Paid**. The
    key is verified on your computer — no account, no license
    server, works fully offline.
@@ -213,36 +220,40 @@ again if you paste it back.
 
 ## Troubleshooting
 
-**The popup says I'm not signed in / offers "Sign in to Gemini".**
-Keepsake uses your browser's Gemini session. Sign in at
-[gemini.google.com](https://gemini.google.com) in the same Chrome
-profile, then reopen the popup. If you use multiple Google
-accounts, pick the account in the popup's *Account* row (or
-click *Detect signed-in* to see which accounts Keepsake can
-reach). With the default subfolder pattern, account 0 (the
-default account) archives into your base folder itself and
-every other account into its own `account-N` subfolder, each
-with its own sync history, so accounts never mix. Account numbers follow Chrome's
-sign-in order (the `N` in `gemini.google.com/u/N/`) and can
-change if you sign accounts in or out — after doing so, check
-the selected number still matches the account you mean before
-syncing.
+**Keepsake says I'm not signed in / offers a sign-in button.**
+Keepsake uses your browser's existing provider sessions. Sign in
+to that provider in the same Chrome profile, then reopen
+Keepsake. If you use multiple Google accounts, each one gets its
+own card in the **Accounts** list, named by its email — rename
+cards so you can tell them apart at a glance, and check the
+email on the card before syncing. Signed-in Google accounts are
+detected automatically; *Detect signed-in* refreshes the list.
+With the default subfolder pattern, your main Google account
+archives into your base folder itself and every other account
+into its own `account-N` subfolder, each with its own sync
+history, so accounts never mix. (Folder names follow Chrome's
+sign-in order, which can change if you sign accounts in or out —
+the email on the card is the identity to trust, not the folder
+number.)
 
 **Folder shows "(needs permission)", or the toolbar icon shows
 "!".**
 Chrome lets folder permission lapse, especially after restarts.
-Open the popup and click **Grant folder permission to save** —
+Open Keepsake and click **Grant folder permission to save** —
 your captured chats are waiting inside the extension and nothing
-has been lost. Opening the popup never downloads anything by
+has been lost. Opening Keepsake never downloads anything by
 itself; if you'd rather not re-grant, **Download ZIP instead** is
 the explicit way out. This is expected behaviour, not an error:
 auto-sync captures keep happening, they just wait for permission
 before writing.
 
 **Sync seems stuck, or I closed Chrome mid-sync.**
-Reopen the popup and click **Resume** — it picks up where it left
-off. Conversations already written to your folder stay written,
-and re-running Sync skips unchanged conversations.
+Just press **Sync** again on that account's card — an interrupted
+run resumes automatically, and the card also offers **Resume** /
+**Discard** explicitly. Conversations already written to your
+folder stay written, and re-running Sync skips unchanged
+conversations. Errors are shown on the card and in the side
+panel, with details, not swallowed.
 
 **My license key "didn't verify".**
 Paste the *full* key from your purchase, including the `KEEP-`
@@ -267,13 +278,14 @@ locally; if a download fails, the Markdown keeps the remote link
 and a later sync retries.
 
 **Sync suddenly stopped working entirely.**
-Keepsake reads chats through Gemini's internal web API, which
-Google can change at any time. If Sync breaks after working
-before, that's the likely cause. Your existing archive is plain
+Keepsake reads chats through each provider's internal web API,
+which the provider can change at any time. If Sync breaks
+after working before, that's the likely cause. Your existing archive is plain
 Markdown in your folder and is unaffected either way. Check for
 an updated version (updates are manual — see
 [Install](#install-load-unpacked)), and if it's still broken,
-report it to support with what the popup shows.
+report it to support with the error Keepsake shows (the side
+panel has a copy-diagnostics button for exactly this).
 
 **I moved or renamed my archive folder.**
 Use **Change base folder…** in setup and pick the folder at
@@ -283,8 +295,9 @@ newly chosen folder.
 
 ## Support and refunds
 
-Support: **slippery@muse.ai** — include what you clicked, what
-the popup said, your browser, the Keepsake version, and your
+Support: **slippery@muse.ai** — include what you clicked, the
+error Keepsake showed, your browser, the Keepsake version
+(shown in the footer), and your
 SwapSS order ID for key or refund questions. Never post your
 license key publicly.
 
@@ -299,4 +312,5 @@ sending. Full policy in the
 ---
 
 Keepsake is not affiliated with, endorsed by, or sponsored by
-Google. Gemini is a trademark of Google LLC.
+Google, xAI, OpenAI, or Anthropic. Gemini, Grok, ChatGPT, and
+Claude are trademarks of their respective owners.
