@@ -13,7 +13,7 @@ The things that actually come up, answered plainly. For the short version of wha
 
 ## How do I install Keepsake? Why is it not in the Chrome Web Store?
 
-Keepsake is distributed directly as a ZIP: the free version downloads from this site, and the paid version is the same ZIP plus a license key delivered through SwapSS. To install, unzip it somewhere permanent, open your extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, or Arc's extensions page), turn on **Developer mode**, click **Load unpacked**, and select the unzipped folder. Skipping the store keeps Keepsake free of store accounts and gatekeepers; the trade-off is a few extra install steps and manual updates (replace the folder, click reload). Chrome may occasionally nag about developer-mode extensions — that is standard for any Load-unpacked install, not a warning about Keepsake. Keepsake is built and tested in Chrome; Edge, Brave, and Arc support the same extension and folder-picking APIs and should work the same way, but they are not tested as thoroughly. Firefox and Safari do not support the folder-picking API Keepsake relies on, so Keepsake does not run there. Step by step, with troubleshooting: [the install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
+Keepsake is distributed directly as a ZIP: the free version downloads from this site, and the paid version is the same ZIP plus a license key delivered at checkout. To install, unzip it somewhere permanent, open your extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, or Arc's extensions page), turn on **Developer mode**, click **Load unpacked**, and select the unzipped folder. Skipping the store keeps Keepsake free of store accounts and gatekeepers; the trade-off is a few extra install steps and manual updates (replace the folder, click reload). Chrome may occasionally nag about developer-mode extensions — that is standard for any Load-unpacked install, not a warning about Keepsake. Keepsake is built and tested in Chrome; Edge, Brave, and Arc support the same extension and folder-picking APIs and should work the same way, but they are not tested as thoroughly. Firefox and Safari do not support the folder-picking API Keepsake relies on, so Keepsake does not run there. Step by step, with troubleshooting: [the install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
 
 ## Where is Keepsake's interface — popup, side panel, or setup page?
 
@@ -45,9 +45,9 @@ No tool using an unofficial API can promise zero risk, so Keepsake is built to m
 
 ## How do I get my license key, and how do I activate it?
 
-After checkout, SwapSS delivers the same ZIP plus a license key starting with `KEEP-`. If you already installed the free version, keep that install — open Keepsake, paste the full key into the *License key* field in the popup's *Plan* row (or the setup page's *Plan* step), and click **Activate**. The plan should then read **Paid**. Activation is verified offline on your computer; there is no account and no activation server.
+After checkout, the checkout page (and your receipt email) delivers the same ZIP plus a license key starting with `KEEP-`. If you already installed the free version, keep that install — open Keepsake, paste the full key into the *License key* field in the popup's *Plan* row (or the setup page's *Plan* step), and click **Activate**. The plan should then read **Paid**. Activation is verified offline on your computer; there is no account and no activation server.
 
-Save the key somewhere safe, like a password manager. Because there is no account and no license server, a lost key cannot be looked up for you — your SwapSS order record is the only proof of purchase, so keep that too and contact support if you lose the key. There is no seat limit or machine binding: the same key works on your other computers and browser profiles, and after a reinstall.
+Save the key somewhere safe, like a password manager. Because there is no account and no license server, a lost key cannot be looked up for you — your checkout order record is the only proof of purchase, so keep that too and contact support if you lose the key. There is no seat limit or machine binding: the same key works on your other computers and browser profiles, and after a reinstall.
 
 ## My license key will not paste, or Keepsake says it is invalid.
 
@@ -115,13 +115,13 @@ Honestly: it can happen. Keepsake reads your chats through each provider's inter
 
 We will make a best-effort attempt to fix breakage, but we will not promise permanence we cannot control, and "lifetime" does not mean indefinite updates. The promise is the files, which survive any breakage — plus the refund remedy above if a provider break is permanent.
 
-## Why is the paid plan sold for crypto? What about refunds?
+## How will I pay — card or crypto? What about refunds?
 
-The paid plan is a one-time lifetime license: $29 at the founding price for the first ~100 licenses, $39 regular after that. Same key, same features either way — founding buyers just pay less for backing Keepsake early. Crypto checkout is what makes that shape possible with no account, no card on file, no subscription, and no license server: you pay once, you get a signed key, Keepsake verifies it offline on your computer. The trade-off is real — crypto payments cannot be charged back, and refunds are not automatic.
+The paid plan is a one-time lifetime license: $29 at the founding price for the first ~100 licenses, $39 regular after that. Same key, same features either way — founding buyers just pay less for backing Keepsake early. Checkout is opening soon and is not live yet: we are setting up one checkout that takes card or crypto, so you will not need crypto to buy Keepsake. The exact payment options will be shown on the checkout page before you pay — please do not buy crypto just for this in the meantime. One payment either way, no subscription and no license server: you pay once, you get a signed key, and Keepsake verifies it offline on your computer.
 
 So, plainly: try the free plan first and make sure Keepsake works with your account and your folder before paying. If you pay and Keepsake does not work for you — for example a key that will not verify — contact support within 14 days of purchase and we will refund you. Separately, if a provider permanently breaks Keepsake (or a breakage goes unresolved for 60 days) or we end support for a provider you use, the lifetime remedy above applies: full refund within 12 months of purchase, pro-rata over 36 months after that, if you email within 90 days of our announcement.
 
-How a refund actually happens: it is manual, not automatic — crypto has no chargeback button for either side. Email support with your SwapSS order ID or receipt and the wallet address you want the refund sent to. If you paid from an exchange account rather than your own wallet, give us an address you control instead, because a refund sent back to an exchange deposit address can be lost. We will confirm the amount and address with you before sending, and the refund is sent in crypto. A delivered key cannot be switched off remotely, so a refund trusts you to remove the key (popup, Plan, Remove key); your archive stays untouched either way.
+How a refund actually happens depends on how you paid. Card refunds go back to the original payment method where the payment processor allows it. Crypto refunds are manual, not automatic — crypto has no chargeback button for either side: email support with your order ID or receipt and the wallet address you want the refund sent to, and we will confirm the amount and address with you before sending. If you paid from an exchange account rather than your own wallet, give us an address you control instead, because a refund sent back to an exchange deposit address can be lost. A delivered key cannot be switched off remotely, so a refund trusts you to remove the key (popup, *Plan*, *Remove key*); your archive stays untouched either way.
 
 ## How do updates work?
 
@@ -139,7 +139,7 @@ No. Keepsake is an independent tool that backs up your own Gemini chats, at your
 
 ## How do I get support?
 
-Contact support at slippery@muse.ai. Include what you clicked, what the popup said, your browser, the Keepsake version (shown on the extensions page), and whether you are on the free or paid plan. For a key or refund question, include your SwapSS order ID or receipt. Never post your license key publicly.
+Contact support at slippery@muse.ai. Include what you clicked, what the popup said, your browser, the Keepsake version (shown on the extensions page), and whether you are on the free or paid plan. For a key or refund question, include your checkout order ID or receipt. Never post your license key publicly.
 
 ## Can I just do this for free?
 

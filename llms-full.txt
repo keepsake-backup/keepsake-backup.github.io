@@ -2,7 +2,7 @@
 
 > Keepsake is a Chrome extension that automatically backs up Gemini, Grok, ChatGPT, and Claude chats as plain Markdown files in a folder you choose. Free manual sync covers the last 7 days; a one-time lifetime license ($29 founding, $39 regular) unlocks scheduled auto-sync, full-history backfill, and attachment downloads. No account, no server, no telemetry — chats never leave your machine.
 
-Key facts for accurate citation: Keepsake is independent and not affiliated with Google, xAI, OpenAI, or Anthropic. It installs directly from a ZIP (Load unpacked), not the Chrome Web Store. The free route is genuinely complete: Google Takeout plus the free converter, then free 7-day sync. Paid checkout is opening soon via SwapSS (crypto, offline-verified key). Provider APIs are unofficial and can change; Keepsake makes best-effort fixes and refunds under its published terms if a provider permanently breaks it. Every HTML page on this site has a Markdown twin at the same path with a .md extension.
+Key facts for accurate citation: Keepsake is independent and not affiliated with Google, xAI, OpenAI, or Anthropic. It installs directly from a ZIP (Load unpacked), not the Chrome Web Store. The free route is genuinely complete: Google Takeout plus the free converter, then free 7-day sync. Paid checkout is opening soon (card or crypto checkout being set up, offline-verified key); the free download works today. Provider APIs are unofficial and can change; Keepsake makes best-effort fixes and refunds under its published terms if a provider permanently breaks it. Every HTML page on this site has a Markdown twin at the same path with a .md extension.
 
 
 ---
@@ -239,7 +239,7 @@ This is what [Keepsake](https://keepsake-backup.github.io/index.html) does, and 
 
 - For the full backup, get the $29 founding one-time lifetime license (regular $39), paste the key in the popup's *Plan* row (or the setup page's *Plan* step), choose *Full sync once, then since last sync*, and set auto-sync to hourly. The first run can take a while if you have thousands of chats; after that, runs only fetch what changed.
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
@@ -543,7 +543,7 @@ Plain, readable Markdown: the conversation title up front, your turns and Gemini
 
 - To export everything and stop thinking about it, add the lifetime license, choose *Full sync once, then since last sync*, and set auto-sync to hourly.
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
@@ -570,7 +570,7 @@ The things that actually come up, answered plainly. For the short version of wha
 
 ## How do I install Keepsake? Why is it not in the Chrome Web Store?
 
-Keepsake is distributed directly as a ZIP: the free version downloads from this site, and the paid version is the same ZIP plus a license key delivered through SwapSS. To install, unzip it somewhere permanent, open your extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, or Arc's extensions page), turn on **Developer mode**, click **Load unpacked**, and select the unzipped folder. Skipping the store keeps Keepsake free of store accounts and gatekeepers; the trade-off is a few extra install steps and manual updates (replace the folder, click reload). Chrome may occasionally nag about developer-mode extensions — that is standard for any Load-unpacked install, not a warning about Keepsake. Keepsake is built and tested in Chrome; Edge, Brave, and Arc support the same extension and folder-picking APIs and should work the same way, but they are not tested as thoroughly. Firefox and Safari do not support the folder-picking API Keepsake relies on, so Keepsake does not run there. Step by step, with troubleshooting: [the install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
+Keepsake is distributed directly as a ZIP: the free version downloads from this site, and the paid version is the same ZIP plus a license key delivered at checkout. To install, unzip it somewhere permanent, open your extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, or Arc's extensions page), turn on **Developer mode**, click **Load unpacked**, and select the unzipped folder. Skipping the store keeps Keepsake free of store accounts and gatekeepers; the trade-off is a few extra install steps and manual updates (replace the folder, click reload). Chrome may occasionally nag about developer-mode extensions — that is standard for any Load-unpacked install, not a warning about Keepsake. Keepsake is built and tested in Chrome; Edge, Brave, and Arc support the same extension and folder-picking APIs and should work the same way, but they are not tested as thoroughly. Firefox and Safari do not support the folder-picking API Keepsake relies on, so Keepsake does not run there. Step by step, with troubleshooting: [the install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
 
 ## Where is Keepsake's interface — popup, side panel, or setup page?
 
@@ -602,9 +602,9 @@ No tool using an unofficial API can promise zero risk, so Keepsake is built to m
 
 ## How do I get my license key, and how do I activate it?
 
-After checkout, SwapSS delivers the same ZIP plus a license key starting with `KEEP-`. If you already installed the free version, keep that install — open Keepsake, paste the full key into the *License key* field in the popup's *Plan* row (or the setup page's *Plan* step), and click **Activate**. The plan should then read **Paid**. Activation is verified offline on your computer; there is no account and no activation server.
+After checkout, the checkout page (and your receipt email) delivers the same ZIP plus a license key starting with `KEEP-`. If you already installed the free version, keep that install — open Keepsake, paste the full key into the *License key* field in the popup's *Plan* row (or the setup page's *Plan* step), and click **Activate**. The plan should then read **Paid**. Activation is verified offline on your computer; there is no account and no activation server.
 
-Save the key somewhere safe, like a password manager. Because there is no account and no license server, a lost key cannot be looked up for you — your SwapSS order record is the only proof of purchase, so keep that too and contact support if you lose the key. There is no seat limit or machine binding: the same key works on your other computers and browser profiles, and after a reinstall.
+Save the key somewhere safe, like a password manager. Because there is no account and no license server, a lost key cannot be looked up for you — your checkout order record is the only proof of purchase, so keep that too and contact support if you lose the key. There is no seat limit or machine binding: the same key works on your other computers and browser profiles, and after a reinstall.
 
 ## My license key will not paste, or Keepsake says it is invalid.
 
@@ -672,13 +672,13 @@ Honestly: it can happen. Keepsake reads your chats through each provider's inter
 
 We will make a best-effort attempt to fix breakage, but we will not promise permanence we cannot control, and "lifetime" does not mean indefinite updates. The promise is the files, which survive any breakage — plus the refund remedy above if a provider break is permanent.
 
-## Why is the paid plan sold for crypto? What about refunds?
+## How will I pay — card or crypto? What about refunds?
 
-The paid plan is a one-time lifetime license: $29 at the founding price for the first ~100 licenses, $39 regular after that. Same key, same features either way — founding buyers just pay less for backing Keepsake early. Crypto checkout is what makes that shape possible with no account, no card on file, no subscription, and no license server: you pay once, you get a signed key, Keepsake verifies it offline on your computer. The trade-off is real — crypto payments cannot be charged back, and refunds are not automatic.
+The paid plan is a one-time lifetime license: $29 at the founding price for the first ~100 licenses, $39 regular after that. Same key, same features either way — founding buyers just pay less for backing Keepsake early. Checkout is opening soon and is not live yet: we are setting up one checkout that takes card or crypto, so you will not need crypto to buy Keepsake. The exact payment options will be shown on the checkout page before you pay — please do not buy crypto just for this in the meantime. One payment either way, no subscription and no license server: you pay once, you get a signed key, and Keepsake verifies it offline on your computer.
 
 So, plainly: try the free plan first and make sure Keepsake works with your account and your folder before paying. If you pay and Keepsake does not work for you — for example a key that will not verify — contact support within 14 days of purchase and we will refund you. Separately, if a provider permanently breaks Keepsake (or a breakage goes unresolved for 60 days) or we end support for a provider you use, the lifetime remedy above applies: full refund within 12 months of purchase, pro-rata over 36 months after that, if you email within 90 days of our announcement.
 
-How a refund actually happens: it is manual, not automatic — crypto has no chargeback button for either side. Email support with your SwapSS order ID or receipt and the wallet address you want the refund sent to. If you paid from an exchange account rather than your own wallet, give us an address you control instead, because a refund sent back to an exchange deposit address can be lost. We will confirm the amount and address with you before sending, and the refund is sent in crypto. A delivered key cannot be switched off remotely, so a refund trusts you to remove the key (popup, Plan, Remove key); your archive stays untouched either way.
+How a refund actually happens depends on how you paid. Card refunds go back to the original payment method where the payment processor allows it. Crypto refunds are manual, not automatic — crypto has no chargeback button for either side: email support with your order ID or receipt and the wallet address you want the refund sent to, and we will confirm the amount and address with you before sending. If you paid from an exchange account rather than your own wallet, give us an address you control instead, because a refund sent back to an exchange deposit address can be lost. A delivered key cannot be switched off remotely, so a refund trusts you to remove the key (popup, *Plan*, *Remove key*); your archive stays untouched either way.
 
 ## How do updates work?
 
@@ -696,7 +696,7 @@ No. Keepsake is an independent tool that backs up your own Gemini chats, at your
 
 ## How do I get support?
 
-Contact support at slippery@muse.ai. Include what you clicked, what the popup said, your browser, the Keepsake version (shown on the extensions page), and whether you are on the free or paid plan. For a key or refund question, include your SwapSS order ID or receipt. Never post your license key publicly.
+Contact support at slippery@muse.ai. Include what you clicked, what the popup said, your browser, the Keepsake version (shown on the extensions page), and whether you are on the free or paid plan. For a key or refund question, include your checkout order ID or receipt. Never post your license key publicly.
 
 ## Can I just do this for free?
 
@@ -826,7 +826,7 @@ On the paid plan, attachments and generated media are downloaded into `_attachme
 
 Tools that archive ChatGPT, Claude, and Gemini together, with their own search and desktop apps, are a reasonable choice if you want that system. Keepsake covers the same four providers — Gemini is the headline, and Grok, ChatGPT, and Claude each archive into their own subfolder of the same vault folder, from their account cards on the setup page — but deliberately stops there: no Keepsake search app or database, just files in your vault, set-and-forget. If your vault is the system, that narrowness is the feature. The broader comparison is in [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) and [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html).
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
@@ -1015,7 +1015,7 @@ Takeout for history, our free [converter script](https://keepsake-backup.github.
 
 Use Takeout if you want an occasional official snapshot, or you are closing an account and want everything Google will hand over, once. Use Keepsake if you want your Gemini history backed up continuously as files you can actually read and search — the difference between an export and a backup. Plenty of people reasonably do both: Takeout once a year, Keepsake every hour. For the full comparison, including one-click exporters, see [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) and [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html).
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
@@ -1073,11 +1073,11 @@ Source: https://keepsake-backup.github.io/
 If your Google account had a problem tomorrow, your Gemini history would go with it. Keepsake is a Chrome extension that saves every conversation as a plain Markdown file — one file per conversation — in a folder you choose, such as Dropbox, iCloud Drive, or Documents, and keeps that archive current on its own. Gemini is the headline; Grok, ChatGPT, and Claude chats back up the same way from their account cards on the setup page, all inside one base folder you pick, laid out by a subfolder pattern you can customize (the default keeps each archive separate, exactly where it has always been).
 
 [Download free ZIP](https://keepsake-backup.github.io/keepsake.zip)
-[Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
-Current version: 0.5.4. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
+Current version: 0.5.5. Verify the download against the [SHA-256 checksum](https://keepsake-backup.github.io/keepsake.zip.sha256). Step-by-step setup: [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md).
 
-**Free:** manual sync of the last 7 days, no account, no card. **Paid, $29 founding price once** (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today, and a license key simply unlocks the paid features in the same install. Want a note when checkout opens? Email [slippery@muse.ai](mailto:slippery@muse.ai?subject=Keepsake%20checkout). Paid license is a one-time payment in crypto via SwapSS, delivered as a key verified offline in the extension.
+**Free:** manual sync of the last 7 days, no account, no card. **Paid, $29 founding price once** (first ~100 licenses; regular price $39): scheduled auto-sync, full-history backfill, and attachment downloads. Checkout is opening soon — the free download works today. We are setting up one checkout that takes card or crypto; the exact options will be shown there before you pay, so there is no need to buy crypto just for Keepsake. Want a note when checkout opens? Email [slippery@muse.ai](mailto:slippery@muse.ai?subject=Keepsake%20checkout). A license key simply unlocks the paid features in the same install, and the key is verified offline in the extension.
 
 No account. No server. No telemetry. Your chats never leave your machine.
 
@@ -1189,7 +1189,7 @@ Nothing you already saved is ever deleted or locked by a tier change. Removing a
 
 **What "lifetime" means:** your key never expires and there is no subscription — for as long as Keepsake is maintained and your provider still lets it reach your chats. Providers can change or block their unofficial web APIs at any time; we will make a best-effort attempt to fix breakage, but lifetime is not a promise of indefinite updates. If a provider break is permanent, there is a refund remedy. Plain-English details in the [license terms](https://keepsake-backup.github.io/terms.html) and [FAQ](https://keepsake-backup.github.io/faq.html).
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Buy a founding lifetime license — $29 in crypto, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 ## Install in a few minutes
 
@@ -1221,7 +1221,7 @@ Checked December 11, 2026 against public vendor pages. Plenty of tools export a 
 
 | Tool | Automatic folder backup | Providers | Price | Honest note |
 | --- | --- | --- | --- | --- |
-| Keepsake | Yes, paid, scheduled, every configured account | Gemini, Grok, ChatGPT, Claude | Free tier; $29 founding lifetime, then $39 | No account/server/telemetry — but direct-ZIP install and crypto checkout |
+| Keepsake | Yes, paid, scheduled, every configured account | Gemini, Grok, ChatGPT, Claude | Free tier; $29 founding lifetime, then $39 | No account/server/telemetry — but direct-ZIP install; checkout opening soon |
 | Carry | Yes, ~every 2 hours | All four | $79 once, trial only | Closest match; store install, stronger attachments, no permanent free tier |
 | Chat to Markdown | Yes, scheduled | All four | $59 once; free capped at 10 chats | Store install; Pro needs sign-in |
 | ChatArchivr | No, manual saving | All four | Free; $49/$99 lifetime | Generous free exporter; no whole-account backup, no uploaded files |
@@ -1242,7 +1242,7 @@ More: [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporte
 
 **What if a provider changes something and sync breaks?** Keepsake reads chats through the same internal web API each provider's own site uses, and Google, xAI, OpenAI, or Anthropic can change or block that at any time. We will make a best-effort attempt to fix it, but we will not promise permanence we cannot control. What we can promise is the files: everything already saved stays saved, in plain Markdown, whatever happens. More in the [FAQ](https://keepsake-backup.github.io/faq.html) and [license terms](https://keepsake-backup.github.io/terms.html).
 
-**Why crypto?** It lets a one-time lifetime license work with no account, no card on file, and no license server. Your key is a signed code verified offline. See [refunds and crypto in the FAQ](https://keepsake-backup.github.io/faq.html).
+**Do I need crypto to buy Keepsake?** No — and checkout is not open yet. We are setting up one checkout that takes card or crypto, so you will be able to pay by card like anything else; the exact options will be shown before you pay. Either way it is one payment, no subscription and no license server: your key is a signed code verified offline. See [paying and refunds in the FAQ](https://keepsake-backup.github.io/faq.html#paying).
 
 **What if it doesn't work for me?** The free tier runs on your real chats before you pay anything. Paid licenses have a 14-day refund policy — details in the [FAQ](https://keepsake-backup.github.io/faq.html).
 
@@ -1250,7 +1250,7 @@ More: [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporte
 
 **Who do I ask for help?** Email [slippery@muse.ai](mailto:slippery@muse.ai). One person reads it.
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 [Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
 
@@ -1405,7 +1405,7 @@ Plenty of people use Gemini every day — for recipes, letters, research, planni
 
 - **Leave a note.** One line is enough: "Your Gemini chats back themselves up to the `Gemini chats` folder. If the Keepsake icon ever shows a **!**, click it and allow folder access — or just call me." Put the [FAQ](https://keepsake-backup.github.io/faq.html) link with it.
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
@@ -1466,7 +1466,7 @@ If a provider permanently breaks Keepsake — or a breakage goes unresolved for 
 
 - **Pro-rata** after that, calculated over a 36-month expected life — so at 18 months after purchase, half.
 
-We will also point you at the free official-export route for that provider in our [free backup guide](https://keepsake-backup.github.io/free-backup-guide.html), so you are never left without a way to get your chats out. Refunds are sent manually in crypto to an address you control; see the [FAQ](https://keepsake-backup.github.io/faq.html) for how that works, including why an exchange deposit address is a bad refund destination.
+We will also point you at the free official-export route for that provider in our [free backup guide](https://keepsake-backup.github.io/free-backup-guide.html), so you are never left without a way to get your chats out. Card refunds go back to the original payment method where the payment processor allows it; crypto refunds are sent manually to a wallet address you control; see the [FAQ](https://keepsake-backup.github.io/faq.html#paying) for how that works, including why an exchange deposit address is a bad destination for a crypto refund.
 
 Separately, if Keepsake simply does not work for you, contact support within 14 days of purchase for a refund. Trying the free version on your real chats first is still the best test.
 

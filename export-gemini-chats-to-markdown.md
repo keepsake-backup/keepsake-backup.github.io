@@ -50,7 +50,7 @@ Plain, readable Markdown: the conversation title up front, your turns and Gemini
 
 - To export everything and stop thinking about it, add the lifetime license, choose *Full sync once, then since last sync*, and set auto-sync to hourly.
 
-[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html)
+[Download free ZIP](https://keepsake-backup.github.io/keepsake.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 

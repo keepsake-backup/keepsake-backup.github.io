@@ -37,7 +37,7 @@ If a provider permanently breaks Keepsake — or a breakage goes unresolved for 
 
 - **Pro-rata** after that, calculated over a 36-month expected life — so at 18 months after purchase, half.
 
-We will also point you at the free official-export route for that provider in our [free backup guide](https://keepsake-backup.github.io/free-backup-guide.html), so you are never left without a way to get your chats out. Refunds are sent manually in crypto to an address you control; see the [FAQ](https://keepsake-backup.github.io/faq.html) for how that works, including why an exchange deposit address is a bad refund destination.
+We will also point you at the free official-export route for that provider in our [free backup guide](https://keepsake-backup.github.io/free-backup-guide.html), so you are never left without a way to get your chats out. Card refunds go back to the original payment method where the payment processor allows it; crypto refunds are sent manually to a wallet address you control; see the [FAQ](https://keepsake-backup.github.io/faq.html#paying) for how that works, including why an exchange deposit address is a bad destination for a crypto refund.
 
 Separately, if Keepsake simply does not work for you, contact support within 14 days of purchase for a refund. Trying the free version on your real chats first is still the best test.
 
