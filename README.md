@@ -7,19 +7,19 @@ This repository hosts the public Keepsake website and the downloadable
 extension package only. The extension source code is not published here.
 
 - Website: https://keepsake-backup.github.io/
-- Download: https://keepsake-backup.github.io/keepsake-v0.5.23.zip
+- Download: https://keepsake-backup.github.io/keepsake-v0.5.24.zip
 - Install guide: [install-guide.md](install-guide.md)
-- Checksum: [keepsake-v0.5.23.zip.sha256](keepsake-v0.5.23.zip.sha256)
+- Checksum: [keepsake-v0.5.24.zip.sha256](keepsake-v0.5.24.zip.sha256)
 - Version manifest: [version.json](version.json) — installed
   copies check this static file at most once a day to notice new
   versions; it is published together with the ZIP it points at.
 
 ## Current package
 
-- Version: 0.5.23
+- Version: 0.5.24
 - Packaged: 2026-12-13
-- File: `keepsake-v0.5.23.zip`
-- SHA256: `3edb883a4ed09d1451d9caeac49da2f1273c34cc5710e6682780199a2095b201`
+- File: `keepsake-v0.5.24.zip`
+- SHA256: `7aa525c5b5426b923afe2dc70e56c0f35ef1b9dc258de6a91268fde64c0a94c0`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
@@ -28,7 +28,7 @@ updated with it.
 Verify a download with:
 
 ```sh
-shasum -a 256 -c keepsake-v0.5.23.zip.sha256
+shasum -a 256 -c keepsake-v0.5.24.zip.sha256
 ```
 
 Free manual sync of the last 7 days; a $29 founding one-time lifetime license (regular $39) adds
