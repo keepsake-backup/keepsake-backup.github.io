@@ -5,6 +5,12 @@ chats to a Markdown folder on your own computer. It is
 distributed directly as a ZIP — there is no Chrome Web Store listing, and that is deliberate: no store
 account, no gatekeeper, the same file for everyone.
 
+Plainly, Keepsake is new: Gemini is live-proven; the other
+providers are newer (mock-proven in tests, not yet live-proven
+against real accounts). Check your first sync's saved count,
+and keep your provider's own export as a backup until you've
+seen a sync land correctly.
+
 - **Free:** download the current `keepsake-vX.Y.Z.zip` from the
   [landing page](https://keepsake-backup.github.io/) (the version in
   the filename is whatever is current there).
@@ -45,10 +51,20 @@ so you can verify the file you got.
   ([Gemini](https://gemini.google.com), Grok, ChatGPT, or Claude)
   in that browser. Keepsake uses your existing sessions; it never
   asks for your password.
-- One base folder for the archive — for example a new `AI Chats`
-  folder inside Dropbox, iCloud Drive, Documents, or an Obsidian
-  vault. You pick it during setup; Keepsake creates the provider /
-  account / project subfolders inside it and writes nowhere else.
+- One **archive folder** for your saved chats — for example a new
+  `AI chats archive` folder inside Dropbox, iCloud Drive,
+  Documents, or an Obsidian vault. You pick it during setup;
+  Keepsake creates the provider / account / project subfolders
+  inside it and writes nowhere else.
+- Two folders, never the same one: the **extension folder** is
+  where you unzip Keepsake itself and point Load unpacked; the
+  **archive folder** is where your chats are saved. Name them
+  differently (for example `Keepsake-extension` and
+  `AI chats archive`) so you never mix them up. Keepsake reads
+  only the provider you sync and writes only to the archive
+  folder you choose; Developer mode is needed because this is a
+  direct ZIP install, not a Web Store install, and no account —
+  Web Store or Keepsake — is required.
 
 ## Install (Load unpacked)
 
@@ -57,10 +73,13 @@ so you can verify the file you got.
    checkout delivery if you bought the paid license. Optionally
    verify the checksum published next to the download.
 2. Unzip it somewhere you won't delete it — for example, a
-   `Keepsake` folder in Documents. The browser loads the
-   extension from that folder, so it needs to stay put; don't
-   run it from your Downloads folder and don't delete it after
-   installing.
+   `Keepsake-extension` folder in Documents. That is the
+   **extension folder**: the browser loads Keepsake from it, so
+   it needs to stay put; don't run it from your Downloads
+   folder and don't delete it after installing. It is not your
+   archive folder — your saved chats go in a separate folder
+   you choose during setup, and the two must never be the same
+   folder.
 3. Open your browser's extensions page:
    - Chrome: `chrome://extensions`
    - Edge: `edge://extensions`
@@ -69,18 +88,24 @@ so you can verify the file you got.
      (Arc uses Chrome's extensions UI)
 4. Turn on **Developer mode** (top-right corner in Chrome/Brave;
    left sidebar in Edge).
-5. Click **Load unpacked** and select the unzipped folder — the
-   one that directly contains `manifest.json`. If the browser
-   says the manifest is missing, you picked the parent folder;
-   go one level deeper.
+5. Click **Load unpacked** and select the extension folder —
+   the one that directly contains `manifest.json`. If unzipping
+   nested it (a folder inside a folder) or the browser says the
+   manifest is missing, you picked the parent folder; go one
+   level deeper, to the folder with `manifest.json` directly
+   inside it.
 6. Pin **Keepsake** to the toolbar (puzzle-piece icon → pin).
 7. Continue to [First sync](#first-sync) below.
 
-**Updating:** download the new ZIP, unzip it over the same folder
-(replace the files), then open the extensions page and click the
-reload arrow on the Keepsake card. Your folder choice, settings,
-archive, and license key are unaffected — the archive lives in
-the folder you chose, not in the extension. There are no
+**Updating:** download the new ZIP, unzip it, and move the new
+files into your existing extension folder, replacing the old
+files. Don't delete the extension folder and don't remove the
+extension from Chrome — your archive-folder choice, settings,
+and license key are stored against this install and carry over
+only if it stays in place. Then open the extensions page and
+click the reload arrow on the Keepsake card. Your archive is
+unaffected either way — it lives in your archive folder, not in
+the extension folder. There are no
 automatic updates in direct distribution, but Keepsake checks
 the website's version file daily and shows an ↑ badge and an
 update notice in the side panel / setup page when a new version
@@ -104,38 +129,57 @@ specifically; choose to keep it.
    sign-in button instead of **Sync**.
 2. Click the Keepsake toolbar icon. In Chrome this opens the
    Keepsake **side panel**; first install also opens the setup
-   page in a tab. In Edge, Brave, and Arc — where the side-panel
+   page in a tab. *Expect: a Keepsake setup tab (and/or side
+   panel) asking you to choose a folder — that tab staying open
+   is normal.* In Edge, Brave, and Arc — where the side-panel
    API varies — the popup is the main surface and its **Setup**
    link opens the same setup page in a tab. Either way, setup
    stays open while you pick a folder (the popup closes when
    the folder picker opens, which is why setup doesn't live
    there).
-3. In setup, choose one **base folder** for every provider and
-   account. Create one named **Keepsake** first if you don't
-   have one yet. Already archiving into a folder with another
-   name (such as “Gemini chats”)? Keep using it — upgrading
-   never renames or moves your archive, and no migration is
-   needed. If you do rename the folder yourself, pick it again
-   with **Change base folder…** (see Troubleshooting). The **Accounts** list
-   shows a card per provider/account, named by email (rename any
-   card to e.g. "Work" or "Personal" — the name is only a label
-   and never changes its folder). Open the card you want,
-   optionally activate a license key, and run the first sync
-   from there.
-   Chrome asks you to confirm read/write access — allow it. You
-   only do this once; Keepsake remembers the folder. (Chrome may
-   occasionally ask you to re-confirm later — that's normal, see
-   [Troubleshooting](#troubleshooting).) Progress shows
-   *Saving X of Y*; afterwards the side panel / account card
-   lists the last few chats saved, the last sync result, any
-   errors, and how many of the account's conversations are saved.
-   The installed version is shown in the footer.
+3. In setup, choose one **archive folder** (the "base folder")
+   for every provider and account. Create a new folder for your
+   saved chats first if you don't have one yet — for example
+   `AI chats archive`. **Never pick the extension folder** you
+   loaded Keepsake from; the archive folder and the extension
+   folder must not be the same folder. Already archiving into a
+   folder with another name (such as “Gemini chats”)? Keep using
+   it — upgrading never renames or moves your archive, and no
+   migration is needed. If you do rename the folder yourself,
+   pick it again with **Change base folder…** (see
+   Troubleshooting). The **Accounts** list shows a card per
+   provider/account, named by email (rename any card to e.g.
+   "Work" or "Personal" — the name is only a label and never
+   changes its folder). Open the card you want and optionally
+   activate a license key.
+   *Expect: Chrome asks you to confirm read/write access to the
+   archive folder — click **Allow**.* You only do this once;
+   Keepsake remembers the folder. (Chrome may occasionally ask
+   you to re-confirm later — that's normal, see
+   [Troubleshooting](#troubleshooting).)
 4. Leave *Range* on **Since last sync (recommended)** and click
-   **Sync**.
+   **Sync now**.
+   - *Expect: progress reading* Saving X of Y *(striped while
+     Keepsake is still listing, because the total is a lower
+     bound), then a done banner with the saved count. The side
+     panel / account card then lists the last few chats saved,
+     the last sync result, any errors, and how many of the
+     account's conversations are saved. The installed version
+     is shown next to the Keepsake name.*
    - On the **free** plan this covers conversations updated in
      the last 7 days, synced manually whenever you click Sync.
+     *Expect: if it saves 0 but says some conversations were
+     listed and all are older than the free 7-day window, that
+     is the free window working as designed, not a failure —
+     your chats exist, they're just older than 7 days. The
+     paid plan covers full history.*
    - Each conversation is written to your folder as a `.md` file
      as it downloads, so you can watch the folder fill up.
+   - *How long:* a first free sync (last 7 days) is usually a
+     few minutes. A paid full-history backfill is deliberately
+     gentle — spaced requests, cool-off breaks, a daily cap —
+     so a large history can take hours and spread over days.
+     Progress and Resume make it safe to stop and continue.
 5. Open the folder and check a file: one Markdown file per
    conversation, named `YYYY-MM-DD Title (conversation-id).md`,
    with frontmatter and one section per turn.
@@ -166,14 +210,19 @@ inside Keepsake: choose a folder to save into, or click
 **Download ZIP instead**. Keepsake never starts a download on
 its own.
 
-**Folder layout:** everything archives inside the one base
-folder, laid out by the **subfolder pattern** in setup step 1.
-The default pattern, `{provider}/{account}/{project}`, lays
-every archive out as provider/account inside the base folder:
-`gemini/account-0/`, `gemini/account-1/` for another Google
-account, `grok/account-0/`, `claude/account-0/`, and project
-chats in `projects/<name (id)>/` inside their archive
-(attachments in `_attachments/` beside each chat). Older
+**Folder layout:** everything archives inside the one archive
+(base) folder, laid out by the **subfolder pattern** in setup
+Advanced settings. The default pattern,
+`{provider}/{account}/{project}`, lays every archive out as
+provider/account inside the archive folder. The account folder
+is the account email when the provider exposes it:
+`gemini/you@example.com/`, `chatgpt/you@example.com/`,
+`claude/you@example.com/`. Grok exposes no email, so it archives
+to `grok/account-0/`; any account whose email Keepsake can't
+see falls back to `account-0` (or `account-1`, … for another
+Google account slot). Project chats land in
+`projects/<name (id)>/` inside their archive (attachments in
+`_attachments/` beside each chat). Older
 archives keep their recorded paths and migrate on next save. You can reorder the
 tokens or mix in your own folder names — for example
 `AI chats/{provider}/{account}/{project}` — with a live
@@ -216,7 +265,7 @@ downloads into an `_attachments/` subfolder.
    key is verified on your computer — no account, no license
    server, works fully offline.
 5. Recommended next step: set *Range* to **Full sync once, then
-   since last sync (paid)** and click **Sync** once to backfill
+   since last sync** and click **Sync** once to backfill
    your whole history. When it completes cleanly, the range
    switches itself to *Since last sync* and hourly auto-sync
    (the default) keeps everything current from there.
@@ -237,13 +286,14 @@ own card in the **Accounts** list, named by its email — rename
 cards so you can tell them apart at a glance, and check the
 email on the card before syncing. Signed-in Google accounts are
 detected automatically; *Detect signed-in* refreshes the list.
-With the default subfolder pattern, your main Google account
-archives into your base folder itself and every other account
-into its own `account-N` subfolder, each with its own sync
-history, so accounts never mix. (Folder names follow Chrome's
-sign-in order, which can change if you sign accounts in or out —
-the email on the card is the identity to trust, not the folder
-number.)
+With the default subfolder pattern, each account archives into
+its own folder inside the archive folder — named by the account
+email when Keepsake can see it (`gemini/you@example.com/`), or
+`account-N` when it can't (Grok is always `grok/account-0/`) —
+each with its own sync history, so accounts never mix. (Google
+account slots follow Chrome's sign-in order, which can change if
+you sign accounts in or out — the email on the card is the
+identity to trust.)
 
 **Folder shows "(needs permission)", or the toolbar icon shows
 "!".**
@@ -306,7 +356,7 @@ newly chosen folder.
 
 Support: **slippery@muse.ai** — include what you clicked, the
 error Keepsake showed, your browser, the Keepsake version
-(shown in the footer), and your
+(shown next to the Keepsake name), and your
 storefront order ID for key or refund questions. Never post your
 license key publicly.
 

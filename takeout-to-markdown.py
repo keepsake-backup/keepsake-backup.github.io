@@ -5,7 +5,8 @@ Free companion to Keepsake. Standard library only; runs locally, uploads
 nothing.
 
 Usage:
-  python3 takeout-to-markdown.py <export> [output-folder] [--dry-run] [--force]
+  python3 takeout-to-markdown.py <export> [output-folder]
+      [--account-email you@example.com] [--dry-run] [--force]
 
 <export> may be a Takeout .zip, an unzipped Takeout folder, or a single
 MyActivity.json / MyActivity.html file. In Takeout, chats live under
@@ -14,16 +15,19 @@ Actions, not chats). JSON is recommended; HTML (English) also works.
 
 Output: one Markdown file per conversation when the export carries a
 conversation URL, otherwise one file per day (undated turns without a
-URL get their own file), written under <output>/gemini/account-0/ —
-the same layout Keepsake itself uses for a first Gemini account, so
-point Keepsake at <output> as its base folder. Files end with a
+URL get their own file), written under
+<output>/gemini/<account>/, where <account> is --account-email
+(sanitized exactly as the extension sanitizes it) when given —
+that is the folder Keepsake itself syncs into, e.g.
+gemini/you@example.com/ — and account-0 when the flag is omitted.
+Point Keepsake at <output> as its archive (base) folder. Files end with a
 "## Your notes" section; re-running preserves anything you wrote
 under that heading, and removes older generated copies of the same
 conversation (including pre-layout copies in <output> itself) so a
 rerun never leaves duplicates. Existing files that this script did
 not generate are never overwritten unless --force is given. Only
 media files actually referenced by a chat are copied to
-gemini/account-0/_attachments/; symlinks are never followed. An
+gemini/<account>/_attachments/; symlinks are never followed. An
 export containing both MyActivity.json and MyActivity.html is read
 from both, with duplicate turns merged (JSON wins).
 """
@@ -44,7 +48,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 MEDIA_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif",
               ".tiff", ".heic", ".heif", ".avif", ".mp4", ".mov", ".webm",
@@ -57,6 +61,34 @@ MAX_MEDIA_BYTES = 2 << 30
 NOTES_HEADING = "## Your notes"
 NOTES_MARKER = "<!-- keepsake:notes -->"
 ARCHIVE_SUBDIR = Path("gemini") / "account-0"
+RESERVED_SEGMENTS = {"_attachments", "projects"}
+
+
+def account_segment(email):
+    """Folder segment for --account-email, sanitized exactly as the
+    extension sanitizes the account email it syncs into
+    (framework/folder-pattern.ts accountSegmentForEmail), so
+    converted history lands in the same folder as live sync.
+    Returns None for an address that cannot be a folder segment;
+    the caller rejects it instead of guessing."""
+    if not email:
+        return None
+    cleaned = re.sub(r'[<>:"|?*\\/\x00-\x1f\x7f]', "-",
+                     email.strip().lower()).rstrip(". ")
+    if (not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", cleaned)
+            or cleaned in (".", "..") or cleaned in RESERVED_SEGMENTS
+            or cleaned in WINDOWS_RESERVED):
+        return None
+    if len(cleaned) <= 80:
+        return cleaned
+    # Long emails: readable prefix + FNV-1a hash of the full
+    # address, matching the extension, so two accounts differing
+    # only past the cut still land in different folders.
+    h = 0x811C9DC5
+    for ch in cleaned:
+        h ^= ord(ch)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return f"{cleaned[:71].rstrip('. ')}-{h:08x}"
 WINDOWS_RESERVED = {"con", "prn", "aux", "nul"} | {
     f"{p}{n}" for p in ("com", "lpt") for n in range(1, 10)}
 # Abbreviations in Takeout HTML timestamps. The abbreviation itself encodes
@@ -1059,11 +1091,13 @@ def dedupe_entries(entries):
 
 
 def existing_generated(out, archive_dir):
-    """Index generated files by conversation_id, in the archive folder
-    and in the output root (pre-layout copies), for notes carry-over
-    and duplicate removal. Foreign files are never indexed."""
+    """Index generated files by conversation_id, in the archive folder,
+    the default account-0 folder (copies from a run without
+    --account-email), and the output root (pre-layout copies), for
+    notes carry-over and duplicate removal. Foreign files are never
+    indexed."""
     index = defaultdict(list)
-    for folder in (archive_dir, out):
+    for folder in (archive_dir, out / ARCHIVE_SUBDIR, out):
         try:
             children = sorted(folder.iterdir()) if folder.is_dir() else []
         except OSError:
@@ -1087,13 +1121,21 @@ def existing_generated(out, archive_dir):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Convert a Google Takeout Gemini Apps export to Markdown. "
-                    "Writes under <output>/gemini/account-0/, the layout "
-                    "Keepsake uses for a first Gemini account.")
+                    "Writes under <output>/gemini/<account>/ — the account "
+                    "email folder Keepsake syncs into when --account-email "
+                    "is given, else gemini/account-0/.")
     parser.add_argument("export", help="Takeout .zip, folder, MyActivity.json, "
                                        "or MyActivity.html")
     parser.add_argument("output", nargs="?", default="Keepsake",
-                        help="base output folder (default: Keepsake); files "
-                             "land in <output>/gemini/account-0/")
+                        help="archive (base) output folder (default: "
+                             "Keepsake); files land in "
+                             "<output>/gemini/<account>/")
+    parser.add_argument("--account-email", metavar="EMAIL",
+                        help="Google account email for this export; files "
+                             "land in <output>/gemini/<email>/, the same "
+                             "folder Keepsake syncs that account into. "
+                             "Without it, files land in "
+                             "<output>/gemini/account-0/.")
     parser.add_argument("--dry-run", action="store_true",
                         help="report what would be written; write nothing")
     parser.add_argument("--force", action="store_true",
@@ -1102,9 +1144,17 @@ def main(argv=None):
                         version=f"%(prog)s {__version__}")
     args = parser.parse_args(argv)
 
+    segment = "account-0"
+    if args.account_email is not None:
+        segment = account_segment(args.account_email)
+        if segment is None:
+            parser.error(
+                f"--account-email {args.account_email!r} is not a usable "
+                "email address for a folder name; pass the Google "
+                "account email for this export, e.g. you@example.com")
     src = Path(args.export).expanduser()
     out = Path(args.output).expanduser()
-    archive_dir = out / ARCHIVE_SUBDIR
+    archive_dir = out / "gemini" / segment
     try:
         src_resolved, out_resolved = src.resolve(), out.resolve()
     except OSError:

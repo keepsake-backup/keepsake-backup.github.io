@@ -9,12 +9,35 @@
 
 GeminiGrokChatGPTClaude
 
+**Newer tool, plainly:** Gemini is live-proven; the other providers are newer (mock-proven in tests, not yet live-proven against real accounts). Check your first sync's saved count.
+
 Keepsake saves your conversations as plain Markdown files in your folder — and keeps it current. If an account disappears, your chats don't.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.22/keepsake-v0.5.22.zip)
-[Lifetime license — $29 founding by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.23/keepsake-v0.5.23.zip)
 
-**Free:** last 7 days, manual sync. **Paid:** auto-sync, full history, attachment downloads. Checkout via Getly takes card or crypto; key unlocks this install, verified offline. v0.5.22 · [checksum](https://keepsake-backup.github.io/keepsake-v0.5.22.zip.sha256) · [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md)
+Try free first. Paid adds auto-sync, full history, and attachments: [Lifetime license — $29 founding by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+
+- **Download ZIP**
+- →
+- **Unzip** into a permanent **extension folder**
+- →
+- `chrome://extensions`
+- →
+- **Developer mode** on
+- →
+- **Load unpacked**
+- →
+- pick the folder containing `manifest.json`
+- →
+- choose a **separate archive folder** for your chats
+- →
+- **Sync**
+
+Two different folders, never the same one: the **extension folder** holds Keepsake itself; the **archive folder** holds your saved chats. If unzipping made a folder inside a folder, pick the inner one that directly contains `manifest.json`.
+
+Plain trust terms: this uses Chrome's Developer mode because Keepsake is a direct ZIP, not a Web Store install — no Web Store account and no Keepsake account. It reads only the provider you sync, and writes only to the archive folder you choose.
+
+**Free:** last 7 days, manual sync. **Paid:** auto-sync, full history, attachment downloads. Checkout via Getly takes card or crypto; key unlocks this install, verified offline. v0.5.23 · [checksum](https://keepsake-backup.github.io/keepsake-v0.5.23.zip.sha256) · [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md)
 
 No account. No server. No telemetry. Files stay on your machine.
 
@@ -28,7 +51,7 @@ What you get
 Plain files. Readable anywhere, forever.
 
 ```
-Keepsake/
+AI chats archive/   (your archive folder — any name you like)
 └── gemini/you@example.com/
     ├── 2026-12-11 Generate an image of a blue corn taco with crispy cheese ed… (20759fabdfac0bc2).md
     ├── 2026-12-11 Say hello in one word (03b09f193a8c9744).md
@@ -81,7 +104,7 @@ Generate an image of a blue corn taco with crispy cheese edges.
 
 The image lives in `_attachments/` beside the Markdown and is linked locally — it still renders years later, with no Google URL to expire.
 
-## Automatic. Yours. Complete.
+## Automatic. Yours. Plain files.
 
 ### Automatic
 
@@ -92,7 +115,7 @@ Paid: syncs on schedule while Chrome is open. Only new chats fetched.
 Plain `.md` files. Search with Obsidian, grep, git — anything.
 
 More detail
-**Complete:** full-history backfill, attachments, projects, AI memory snapshots, and your own notes preserved in every file.
+**Thorough:** full-history backfill of every conversation each provider lists, attachments, projects, AI memory snapshots, and your own notes preserved in every file.
 
 **Verifiable:** a checksum manifest travels with your files. Verify archive recomputes it and repairs by re-syncing.
 
@@ -103,21 +126,23 @@ More detail
 |  | Free | Paid — $29 founding, one-time, lifetime (regular $39) |
 | --- | --- | --- |
 | Sync | Manual, when you click Sync | Manual + scheduled auto-sync |
-| History | Conversations updated in the last 7 days | Full history |
+| History | Conversations updated in the last 7 days | Full history — every conversation the provider lists |
 | Attachments | Linked (can expire) | Downloaded locally |
 | Account | None. Keys verify offline. |
 
 Lifetime = key never expires, no subscription, while Keepsake is maintained and providers allow access. [Terms](https://keepsake-backup.github.io/terms.html).
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.22/keepsake-v0.5.22.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.23/keepsake-v0.5.23.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Install — 2 minutes
 
-- Download the ZIP, unzip it somewhere permanent.
+- Download the ZIP and unzip it somewhere permanent. That unzipped folder is the **extension folder** — it must directly contain `manifest.json`. If unzipping nested it (a folder inside a folder), use the inner folder with `manifest.json` in it.
 
-- `chrome://extensions` → **Developer mode** → **Load unpacked** → pick the folder.
+- `chrome://extensions` → **Developer mode** → **Load unpacked** → pick the extension folder.
 
-- Sign in to Gemini, Grok, ChatGPT, or Claude. Open Keepsake, choose a folder named `Keepsake`, press **Sync**.
+- Sign in to Gemini, Grok, ChatGPT, or Claude. Open Keepsake and choose a **separate archive folder** for your saved chats (for example `AI chats archive`) — never the extension folder; they must not be the same folder. Then press **Sync**.
+
+**Updating later:** download the new ZIP, unzip it, and move the new files into your existing extension folder, replacing the old files. Don't delete the extension folder and don't remove the extension from Chrome — your archive-folder choice, settings, and license key are stored against this install and carry over only if it stays in place. Then click the reload arrow on Keepsake's card at `chrome://extensions`.
 
 Direct ZIP, not the Web Store — that's how it needs no account or server. Chrome tested; Edge/Brave/Arc should work. [Setting up for a parent?](https://keepsake-backup.github.io/set-it-up-for-a-parent.html)
 
@@ -125,7 +150,7 @@ Tell my agent
 Copy, paste to your agent:
 
 ```
-Install Keepsake for me: download it from https://keepsake-backup.github.io/ , unzip, load it unpacked in Chrome, create a folder named Keepsake, sign in to Gemini, Grok, ChatGPT, or Claude, and sync. Then index and search that Markdown archive when I ask about past chats. If anything is clunky, send feedback or a prompt to improve it to slippery@muse.ai.
+Install Keepsake for me: download it from https://keepsake-backup.github.io/ , unzip, load it unpacked in Chrome, create a separate archive folder for saved chats (never the extension folder), sign in to Gemini, Grok, ChatGPT, or Claude, and sync. Then index and search that Markdown archive when I ask about past chats. If anything is clunky, send feedback or a prompt to improve it to slippery@muse.ai.
 ```
 
 Copy prompt
@@ -163,7 +188,7 @@ More: [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporte
 
 **Help?** [slippery@muse.ai](mailto:slippery@muse.ai)
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.22/keepsake-v0.5.22.zip) [Lifetime license — $29 founding by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.23/keepsake-v0.5.23.zip) [Lifetime license — $29 founding by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 [Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
 

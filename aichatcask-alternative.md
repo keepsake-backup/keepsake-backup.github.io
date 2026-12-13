@@ -12,7 +12,7 @@ Store install and an in-browser library with search may suit people who want org
 
 ## Where Keepsake differs
 
-There is no scheduled sync and no full-history import; Pro bulk export covers saved/bookmarked chats. Keepsake instead writes every conversation to your folder automatically. AIChatCask Pro is $4.99/month or $19 lifetime; Keepsake is $29 founding / $39 for all four providers including Grok.
+There is no scheduled sync and no full-history import; Pro bulk export covers saved/bookmarked chats. Keepsake instead writes every conversation the provider lists to your folder automatically. AIChatCask Pro is $4.99/month or $19 lifetime; Keepsake is $29 founding / $39 for all four providers including Grok.
 
 ## What Keepsake is
 
@@ -31,7 +31,7 @@ Source for AIChatCask claims: [https://www.producthunt.com/p/aichatcask/aichatca
 
 You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.22/keepsake-v0.5.22.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.23/keepsake-v0.5.23.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 More comparisons: [Carry alternative](https://keepsake-backup.github.io/carry-alternative.html) · [ChatArchivr alternative](https://keepsake-backup.github.io/chatarchivr-alternative.html) · [AI Toolbox alternative](https://keepsake-backup.github.io/ai-toolbox-alternative.html) · [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporter-hub-alternative.html) · [Backtrack alternative](https://keepsake-backup.github.io/backtrack-alternative.html) · [Gistbox alternative](https://keepsake-backup.github.io/gistbox-alternative.html) · [BringMyChats alternative](https://keepsake-backup.github.io/bringmychats-alternative.html) · [XWX Backup alternative](https://keepsake-backup.github.io/xwx-backup-alternative.html) · [Chat to Markdown alternative](https://keepsake-backup.github.io/chat-to-markdown-alternative.html) · [Kept alternative](https://keepsake-backup.github.io/kept-alternative.html)
 

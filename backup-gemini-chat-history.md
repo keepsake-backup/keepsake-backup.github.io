@@ -31,7 +31,7 @@ Works for one paragraph. Does not scale, loses structure, and attachments become
 
 This is what [Keepsake](https://keepsake-backup.github.io/index.html) does, and it is the only shape that solves the actual problem:
 
-- **Complete once:** backfill your full history — every conversation still in your account — as one Markdown file per conversation.
+- **Backfill once:** your full history — every conversation Gemini lists in your account — as one Markdown file per conversation.
 
 - **Current without you:** scheduled auto-sync covers every account you have synced or included, one at a time, and fetches only new or updated conversations, including old chats you resume later.
 
@@ -56,7 +56,7 @@ This is what [Keepsake](https://keepsake-backup.github.io/index.html) does, and 
 
 - For the full backup, get the $29 founding one-time lifetime license (regular $39), paste the key in the popup's *Plan* row (or the setup page's *Plan* step), choose *Full sync once, then since last sync*, and set auto-sync to hourly. The first run can take a while if you have thousands of chats; after that, runs only fetch what changed.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.22/keepsake-v0.5.22.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.23/keepsake-v0.5.23.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 

@@ -7,7 +7,7 @@
 
 # Privacy policy
 
-Last updated: December 12, 2026.
+Last updated: December 13, 2026.
 
 Short version: Keepsake runs entirely on your computer. Your chats are never uploaded to us, because there is no "us" server to upload them to.
 
@@ -18,6 +18,38 @@ Keepsake is a Chrome extension. When you run a sync — manually, or on the auto
 If Chrome is signed into more than one Google account, Keepsake can archive each account separately, from its card on the setup page's **Accounts** list, and the **Detect signed-in** button — only when you click it — checks which account slots are signed in by loading each slot's Gemini page in your browser. Detection reads only the slots it checks; a manual Sync reads only the account you clicked, and scheduled auto-sync reads only accounts you have synced or explicitly included, and each account's archive and sync history are kept separate on your computer. Nothing about your accounts is sent anywhere. Where a provider exposes the signed-in email address (Gemini best-effort; ChatGPT and Claude when signed in), Keepsake may show it on that account's card and in its own popup/side panel so you can tell accounts apart. It is never transmitted to us or any third party and never written into your archive; the one local exception is ChatGPT, whose short-lived access-token cache (below) keeps the email beside the token in session storage so the card can show it without re-probing.
 
 To talk to a provider the way its own website does, Keepsake uses session material your browser already holds: your signed-in cookies, plus provider-issued tokens it reads from the provider (Gemini's page token, ChatGPT's short-lived access token, Claude's organization id). Those tokens, conversation metadata such as titles, and pacing state may be cached in Chrome's *session* storage — local to this browser profile, cleared when the browser closes, and cleared for an account when you remove it or reset Keepsake. They are sent only back to the provider that issued them, never to us or anyone else, and Keepsake never sees or stores your password.
+
+## Why each permission and host
+
+Chrome shows Keepsake's permissions as a list with no reasons attached, so here is the reason for each one. Host permissions only let Keepsake talk to that host; a host is contacted only when you sync (or auto-sync includes) that provider, download its attachments on the paid plan, or — for this website — run the daily update check.
+
+- `storage` — settings, sync index, and unsaved chats waiting to be written, all local (see "What is stored locally").
+
+- `alarms` — the paid auto-sync schedule and the once-a-day update check.
+
+- `offscreen` — a hidden extension page that writes files to your chosen folder in the background, so auto-sync can save without a popup open.
+
+- `downloads` — only for downloads you explicitly click: a ZIP export instead of a folder, or a verified update ZIP. Keepsake never downloads on its own.
+
+- `sidePanel` — the setup/status side panel in Chrome.
+
+- `gemini.google.com` — list and read your Gemini conversations (and notebooks/Gems chats) through your signed-in session, when you sync Gemini.
+
+- `lh3.googleusercontent.com`, `lh3.google.com`, `contribution.usercontent.google.com` — Google hosts that serve Gemini's generated images and uploaded-file attachments; contacted only to download attachments on the paid plan.
+
+- `grok.com` — list and read your Grok conversations through your signed-in session, when you sync Grok.
+
+- `assets.grok.com` — Grok's attachment host; paid-plan attachment downloads only.
+
+- `chatgpt.com` — list and read your ChatGPT conversations (and projects/memory snapshot) through your signed-in session, when you sync ChatGPT.
+
+- `*.oaiusercontent.com` — OpenAI's attachment/generated-image hosts; paid-plan attachment downloads only.
+
+- `claude.ai` — list and read your Claude conversations (and projects/memory snapshot) through your signed-in session, and download workspace/project files where Claude exposes them, when you sync Claude.
+
+- `keepsake-backup.github.io` — this website: the daily `version.json` update check, and the update ZIP itself if you click to download it. Nothing about you is sent (see "Update checks").
+
+That is the whole list. There is no permission for your browsing history, your tabs' contents, or any other site, and no host is contacted for a provider you don't sync.
 
 ## Where your data goes
 
@@ -49,7 +81,7 @@ Licenses are sold through Getly checkout, which takes card or crypto. That store
 
 ## What is stored locally
 
-To work, the extension stores settings and bookkeeping locally on your computer, in Chrome's extension storage and IndexedDB: your chosen folder handle, sync range and schedule, account labels you set, your license key if you entered one, update-check and pending-run state, and a sync index recording which conversations have already been saved — including each saved conversation's title and filename, which powers the recently-saved list. Captures that could not be written yet (for example while folder permission has lapsed, or an interrupted run) wait in a local buffer holding the full Markdown, titles included, and any downloaded attachment bytes, until you save them to your folder or a ZIP, resume, or discard them. Session-scoped caches (provider tokens, conversation metadata) are described above. All of this stays on your machine; removing an account forgets its index, buffer, and session caches, and resetting Keepsake clears the lot — neither touches files already in your folder. Uninstalling the extension removes its local storage; the Markdown files in your folder remain yours and are not deleted.
+To work, the extension stores settings and bookkeeping locally on your computer, in Chrome's extension storage and IndexedDB: your chosen folder handle, sync range and schedule, account labels you set, your license key if you entered one, update-check and pending-run state, and a sync index recording which conversations have already been saved — including each saved conversation's title and filename, which powers the recently-saved list. Captures that could not be written yet (for example while folder permission has lapsed, or an interrupted run) wait locally as unsaved chats holding the full Markdown, titles included, and any downloaded attachment bytes, until you save them to your folder or a ZIP, resume, or discard them. Session-scoped caches (provider tokens, conversation metadata) are described above. All of this stays on your machine; removing an account forgets its index, unsaved chats, and session caches, and resetting Keepsake clears the lot — neither touches files already in your folder. Uninstalling the extension removes its local storage; the Markdown files in your folder remain yours and are not deleted.
 
 One deliberate exception you control: **Copy diagnostics** (in Advanced) puts a small support summary on your clipboard — version, counts, and recent error text with emails, URLs' query strings, license keys, and token-shaped strings redacted. Nothing is sent unless you paste it somewhere yourself.
 
