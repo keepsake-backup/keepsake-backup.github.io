@@ -45,7 +45,7 @@ Keepsake is installed directly rather than through a browser store, so Chrome ca
 
 The paid plan is unlocked by a license key: a signed code that Keepsake verifies offline, on your computer, using a public key built into the extension. Verifying a key makes no network request and sends nothing anywhere. Removing the key returns the install to the free plan.
 
-Licenses will be sold through a third-party storefront checkout that is being set up to take card or crypto; checkout is not open yet. That storefront processes the payment under its own privacy policy; Keepsake does not receive your payment details, and no Keepsake account is created by buying.
+Licenses are sold through Getly checkout, which takes card or crypto. That storefront processes the payment under its own privacy policy; Keepsake does not receive your payment details, and no Keepsake account is created by buying.
 
 ## What is stored locally
 

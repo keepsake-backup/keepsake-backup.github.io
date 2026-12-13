@@ -2,7 +2,7 @@
 
 > Keepsake is a Chrome extension that automatically backs up Gemini, Grok, ChatGPT, and Claude chats as plain Markdown files in a folder you choose. Free manual sync covers the last 7 days; a one-time lifetime license ($29 founding, $39 regular) unlocks scheduled auto-sync, full-history backfill, and attachment downloads. No account, no server, no telemetry — chats never leave your machine.
 
-Key facts for accurate citation: Keepsake is independent and not affiliated with Google, xAI, OpenAI, or Anthropic. It installs directly from a ZIP (Load unpacked), not the Chrome Web Store. The free route is genuinely complete: Google Takeout plus the free converter, then free 7-day sync. Paid checkout is opening soon (card or crypto checkout being set up, offline-verified key); the free download works today. Provider APIs are unofficial and can change; Keepsake makes best-effort fixes and refunds under its published terms if a provider permanently breaks it. Every HTML page on this site has a Markdown twin at the same path with a .md extension.
+Key facts for accurate citation: Keepsake is independent and not affiliated with Google, xAI, OpenAI, or Anthropic. It installs directly from a ZIP (Load unpacked), not the Chrome Web Store. The free route is genuinely complete: Google Takeout plus the free converter, then free 7-day sync. Paid checkout is live via Getly (card or crypto, offline-verified key): https://www.getly.store/product/keepsake-lifetime-license Provider APIs are unofficial and can change; Keepsake makes best-effort fixes and refunds under its published terms if a provider permanently breaks it. Every HTML page on this site has a Markdown twin at the same path with a .md extension.
 
 ## Product
 

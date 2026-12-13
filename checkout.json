@@ -1,8 +1,11 @@
 {
-  "provider": "",
-  "providerLabel": "",
-  "checkoutUrl": "",
-  "paymentMethods": [],
+  "provider": "getly",
+  "providerLabel": "Getly",
+  "checkoutUrl": "https://www.getly.store/product/keepsake-lifetime-license",
+  "paymentMethods": [
+    "card",
+    "crypto"
+  ],
   "pendingHref": "faq.html#paying",
   "pendingSuffix": " (checkout opening soon)",
   "foundingPriceUsd": 29,

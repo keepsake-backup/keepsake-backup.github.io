@@ -9,11 +9,11 @@ account, no gatekeeper, the same file for everyone.
   [landing page](https://keepsake-backup.github.io/) (the version in
   the filename is whatever is current there).
 - **Paid ($29 founding lifetime, regular $39):** the same ZIP plus a
-  license key. Checkout is opening soon and is not live yet; it is
-  being set up to take card or crypto, and the exact payment options
-  will be shown there before you pay — there is no need to buy crypto
-  just for Keepsake. Until the buy link is live on the landing page,
-  the free version is the way in. If you already installed the free
+  license key. Checkout is live on
+  [Getly](https://www.getly.store/product/keepsake-lifetime-license)
+  and takes card or crypto; the exact payment options are shown
+  there before you pay — there is no need to buy crypto
+  just for Keepsake. If you already installed the free
   version, you do not need to reinstall — just paste the key
   into Keepsake (see [Upgrading](#upgrading-to-paid-29-lifetime)).
 
@@ -196,12 +196,11 @@ downloads into an `_attachments/` subfolder.
 
 1. Click **Upgrade to paid** in Keepsake's *Plan* section, or
    use the buy link on the
-   [landing page](https://keepsake-backup.github.io/)
-   (checkout opening soon — not live yet). Checkout will be a
-   one-time payment ($29 founding price for the first ~100 licenses,
-   $39 regular after) through a third-party storefront being set up
-   to take card or crypto; the exact options will be shown before
-   you pay. There is no account and no subscription.
+   [landing page](https://keepsake-backup.github.io/).
+   Checkout is a one-time payment ($29 founding price for the
+   first ~100 licenses, $39 regular after) through Getly, by
+   card or crypto; the exact options are shown before you pay.
+   There is no account and no subscription.
 2. After payment, the storefront delivers the ZIP and a license key that
    starts with `KEEP-`. Save the key somewhere safe (a password manager is ideal) —
    with no account and no license server, a lost key can't be
@@ -311,8 +310,9 @@ error Keepsake showed, your browser, the Keepsake version
 storefront order ID for key or refund questions. Never post your
 license key publicly.
 
-Refunds: within 14 days of purchase, if Keepsake does not work
-for you, email support with your order ID/receipt. Card refunds go
+Refunds: within 30 days of purchase, if Keepsake does not work
+for you, request one from your Getly order (My Library) or email
+support with your order ID/receipt. Card refunds go
 back to the original payment method where the payment processor
 allows it. Crypto refunds are manual, not automatic: include the
 wallet address you want the refund sent to (an address you control,

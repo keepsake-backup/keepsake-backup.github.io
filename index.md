@@ -11,10 +11,10 @@ GeminiGrokChatGPTClaude
 
 Keepsake saves your conversations as plain Markdown files in your folder — and keeps it current. If an account disappears, your chats don't.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.12/keepsake-v0.5.12.zip)
-[Lifetime license — $29 founding, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.13/keepsake-v0.5.13.zip)
+[Lifetime license — $29 founding by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
-**Free:** last 7 days, manual sync. **Paid:** auto-sync, full history, attachment downloads. Checkout opening soon; free works today. [Email for a note when it opens.](mailto:slippery@muse.ai?subject=Keepsake%20checkout) v0.5.12 · [checksum](https://keepsake-backup.github.io/keepsake-v0.5.12.zip.sha256) · [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md)
+**Free:** last 7 days, manual sync. **Paid:** auto-sync, full history, attachment downloads. Checkout via Getly takes card or crypto; key unlocks this install, verified offline. v0.5.13 · [checksum](https://keepsake-backup.github.io/keepsake-v0.5.13.zip.sha256) · [install guide](https://github.com/keepsake-backup/keepsake-backup.github.io/blob/main/install-guide.md)
 
 No account. No server. No telemetry. Files stay on your machine.
 
@@ -109,7 +109,7 @@ More detail
 
 Lifetime = key never expires, no subscription, while Keepsake is maintained and providers allow access. [Terms](https://keepsake-backup.github.io/terms.html).
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.12/keepsake-v0.5.12.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.13/keepsake-v0.5.13.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Install — 2 minutes
 
@@ -138,7 +138,7 @@ Checked Dec 11, 2026.
 
 | Tool | Automatic folder backup | Providers | Price | Honest note |
 | --- | --- | --- | --- | --- |
-| Keepsake | Yes, paid, scheduled, every configured account | Gemini, Grok, ChatGPT, Claude | Free tier; $29 founding lifetime, then $39 | No account/server/telemetry — but direct-ZIP install; checkout opening soon |
+| Keepsake | Yes, paid, scheduled, every configured account | Gemini, Grok, ChatGPT, Claude | Free tier; $29 founding lifetime, then $39 | No account/server/telemetry — but direct-ZIP install; card or crypto checkout |
 | Carry | Yes, ~every 2 hours | All four | $79 once, trial only | Closest match; store install, stronger attachments, no permanent free tier |
 | Chat to Markdown | Yes, scheduled | All four | $59 once; free capped at 10 chats | Store install; Pro needs sign-in |
 | ChatArchivr | No, manual saving | All four | Free; $49/$99 lifetime | Generous free exporter; no whole-account backup, no uploaded files |
@@ -157,13 +157,13 @@ More: [AI Exporter Hub alternative](https://keepsake-backup.github.io/ai-exporte
 
 **Sync breaks?** Providers can change their APIs. Best-effort fixes; saved files stay saved. [FAQ](https://keepsake-backup.github.io/faq.html).
 
-**Need crypto?** No. Checkout will take card or crypto.
+**Need crypto?** No. Checkout via Getly takes card or crypto.
 
-**Refunds?** 14 days. **Other computers?** Same key, no seat limit — keep a copy safe.
+**Refunds?** 30 days. **Other computers?** Same key, no seat limit — keep a copy safe.
 
 **Help?** [slippery@muse.ai](mailto:slippery@muse.ai)
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.12/keepsake-v0.5.12.zip) [Lifetime license — $29 founding, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.13/keepsake-v0.5.13.zip) [Lifetime license — $29 founding by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 [Home](https://keepsake-backup.github.io/index.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html) · [Export to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html) · [Obsidian](https://keepsake-backup.github.io/gemini-chats-in-obsidian.html) · [Takeout explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Set it up for a parent](https://keepsake-backup.github.io/set-it-up-for-a-parent.html) · [FAQ](https://keepsake-backup.github.io/faq.html) · [Privacy](https://keepsake-backup.github.io/privacy.html) · [License terms](https://keepsake-backup.github.io/terms.html)
 

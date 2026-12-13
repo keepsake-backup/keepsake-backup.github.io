@@ -7,19 +7,19 @@ This repository hosts the public Keepsake website and the downloadable
 extension package only. The extension source code is not published here.
 
 - Website: https://keepsake-backup.github.io/
-- Download: https://keepsake-backup.github.io/keepsake-v0.5.12.zip
+- Download: https://keepsake-backup.github.io/keepsake-v0.5.13.zip
 - Install guide: [install-guide.md](install-guide.md)
-- Checksum: [keepsake-v0.5.12.zip.sha256](keepsake-v0.5.12.zip.sha256)
+- Checksum: [keepsake-v0.5.13.zip.sha256](keepsake-v0.5.13.zip.sha256)
 - Version manifest: [version.json](version.json) — installed
   copies check this static file at most once a day to notice new
   versions; it is published together with the ZIP it points at.
 
 ## Current package
 
-- Version: 0.5.12
+- Version: 0.5.13
 - Packaged: 2026-12-12
-- File: `keepsake-v0.5.12.zip`
-- SHA256: `66fb90e89e48975cbb0727e5903f8eb8fcf5ed9c3519f3a63a6c03e34e1b1a65`
+- File: `keepsake-v0.5.13.zip`
+- SHA256: `a865085f7d9a3296f9502c245f07fdcdd302afb50afc5c0230c81f5c401e66f3`
 
 This package is the obfuscated build (license gate in WebAssembly).
 When a new version ships, the version, date, and checksum above are
@@ -28,7 +28,7 @@ updated with it.
 Verify a download with:
 
 ```sh
-shasum -a 256 -c keepsake-v0.5.12.zip.sha256
+shasum -a 256 -c keepsake-v0.5.13.zip.sha256
 ```
 
 Free manual sync of the last 7 days; a $29 founding one-time lifetime license (regular $39) adds
@@ -49,9 +49,10 @@ file per conversation in a folder you control, readable with Obsidian,
 any editor, grep, git, or your own tools — including if Keepsake
 itself goes away. No Keepsake database, account, or export step.
 
-Checkout for the paid license is opening soon (being set up to take
-card or crypto; not live yet) — the free download works today.
-Support: slippery@muse.ai. Refund policy (14 days; card refunds to
+Checkout for the paid license is live via
+[Getly](https://www.getly.store/product/keepsake-lifetime-license)
+(card or crypto) — the free download works today too.
+Support: slippery@muse.ai. Refund policy (30 days; card refunds to
 the original payment method where the processor allows it, crypto
 refunds manual) is in the [FAQ](https://keepsake-backup.github.io/faq.html).
 

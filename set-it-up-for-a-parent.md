@@ -27,13 +27,13 @@ Plenty of people use Gemini every day — for recipes, letters, research, planni
 
 - **Run the free sync first.** Click **Sync** and let the last 7 days land in the folder. Open one file together so they see it is just their chat, as text.
 
-- **Add the license.** The paid plan is a one-time lifetime license — $29 founding price for the first ~100 licenses, $39 regular after — checkout opening soon, planned to take card or crypto, key verified offline — no account in their name and nothing renewing. Paste the key in the popup's *Plan* row (or the setup page's *Plan* step) yourself; they never need to handle it.
+- **Add the license.** The paid plan is a one-time lifetime license — $29 founding price for the first ~100 licenses, $39 regular after — sold by card or crypto through Getly, verified offline — no account in their name and nothing renewing. Paste the key in the popup's *Plan* row (or the setup page's *Plan* step) yourself; they never need to handle it.
 
 - **Backfill and automate.** Choose *Full sync once, then since last sync* and click Sync. With a long history this first run can take a while — start it, let it run, check back. Then set auto-sync to *Every hour*. After the full sync completes cleanly, the range switches itself to incremental, and hourly runs only fetch what is new.
 
 - **Leave a note.** One line is enough: "Your AI chats back themselves up to the `Keepsake` folder. If the Keepsake icon ever shows a **!**, click it and allow folder access — or just call me." Put the [FAQ](https://keepsake-backup.github.io/faq.html) link with it.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.12/keepsake-v0.5.12.zip) [Get a founding lifetime license — $29, then $39 (checkout opening soon)](https://keepsake-backup.github.io/faq.html#paying)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.13/keepsake-v0.5.13.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
