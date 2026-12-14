@@ -33,7 +33,7 @@ Plenty of people use Gemini every day — for recipes, letters, research, planni
 
 - **Leave a note.** One line is enough: "Your AI chats back themselves up to the `Keepsake` folder. If the Keepsake icon ever shows a **!**, click it and allow folder access — or just call me." Put the [FAQ](https://keepsake-backup.github.io/faq.html) link with it.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.32/keepsake-v0.5.32.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.33/keepsake-v0.5.33.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
