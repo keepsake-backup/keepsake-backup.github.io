@@ -1,7 +1,7 @@
 {
-  "version": "0.5.31",
-  "zipUrl": "https://keepsake-backup.github.io/keepsake-v0.5.31.zip",
-  "sha256": "2851449231081ca08d1a4e5d0cf74037612bdf1f61b815ef45e593047bd7c8e5",
+  "version": "0.5.32",
+  "zipUrl": "https://keepsake-backup.github.io/keepsake-v0.5.32.zip",
+  "sha256": "a11ae43de0bf0c712d84a8c6bd20062aeaf7f65ab605e87e647fa0cc13034b55",
   "notesUrl": "https://keepsake-backup.github.io/faq.html#updates",
   "releasedAt": "2026-12-14"
 }
