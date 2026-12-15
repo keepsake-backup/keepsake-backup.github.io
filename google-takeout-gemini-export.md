@@ -47,7 +47,7 @@ Takeout for history, our free [converter script](https://keepsake-backup.github.
 
 Use Takeout if you want an occasional official snapshot, or you are closing an account and want everything Google will hand over, once. Use Keepsake if you want your Gemini history backed up continuously as files you can actually read and search — the difference between an export and a backup. Plenty of people reasonably do both: Takeout once a year, Keepsake every hour. For the full comparison, including one-click exporters, see [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) and [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html).
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.46/keepsake-v0.5.46.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.47/keepsake-v0.5.47.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 

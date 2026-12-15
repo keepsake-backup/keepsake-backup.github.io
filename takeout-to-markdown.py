@@ -73,22 +73,28 @@ def account_segment(email):
     the caller rejects it instead of guessing."""
     if not email:
         return None
+    lowered = email.strip().lower()
     cleaned = re.sub(r'[<>:"|?*\\/\x00-\x1f\x7f]', "-",
-                     email.strip().lower()).rstrip(". ")
+                     lowered).rstrip(". ")
     if (not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", cleaned)
             or cleaned in (".", "..") or cleaned in RESERVED_SEGMENTS
             or cleaned in WINDOWS_RESERVED):
         return None
-    if len(cleaned) <= 80:
+    # Plain lowercase-ASCII needing no sanitizing is verbatim;
+    # anything else (sanitized, long, non-ASCII, or already
+    # ending in ~<16 hex>) carries a 64-bit SHA-256 suffix of
+    # the full address, matching the extension, so distinct
+    # accounts never merge into one folder.
+    if (cleaned == lowered and len(cleaned) <= 80
+            and re.fullmatch(r"[!-~]+", cleaned)
+            and not re.search(r"~[0-9a-f]{16}$", cleaned)):
         return cleaned
-    # Long emails: readable prefix + FNV-1a hash of the full
-    # address, matching the extension, so two accounts differing
-    # only past the cut still land in different folders.
-    h = 0x811C9DC5
-    for ch in cleaned:
-        h ^= ord(ch)
-        h = (h * 0x01000193) & 0xFFFFFFFF
-    return f"{cleaned[:71].rstrip('. ')}-{h:08x}"
+    digest = hashlib.sha256(
+        lowered.encode("utf-8", "replace")).hexdigest()[:16]
+    prefix = re.sub(r"[\ud800-\udfff]", "", cleaned)
+    prefix = prefix.encode("utf-8")[:63].decode(
+        "utf-8", "ignore").rstrip(". ")
+    return f"{prefix}~{digest}"
 WINDOWS_RESERVED = {"con", "prn", "aux", "nul"} | {
     f"{p}{n}" for p in ("com", "lpt") for n in range(1, 10)}
 # Abbreviations in Takeout HTML timestamps. The abbreviation itself encodes
