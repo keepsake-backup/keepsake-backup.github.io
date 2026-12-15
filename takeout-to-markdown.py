@@ -48,7 +48,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 
 MEDIA_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif",
               ".tiff", ".heic", ".heif", ".avif", ".mp4", ".mov", ".webm",
@@ -1055,7 +1055,13 @@ def dedupe_entries(entries):
     conversation, instant, and prompt; formatting may differ), and an
     undated copy of a dated turn all merge. JSON sources come first,
     so the JSON rendering is the one kept. Legitimately repeated
-    prompts at different times never merge.
+    prompts at different times never merge — and neither do distinct
+    answers to the same prompt in the same export second (a
+    regenerated or repeated turn): within one source file, or with
+    no conversation id to prove it is the same conversation, a
+    different answer is a different turn and is kept. Only a copy
+    from another source file (the other rendering of the same
+    export) may merge on conversation + instant + prompt alone.
     """
     kept, by_dated, by_content = [], {}, {}
 
@@ -1065,6 +1071,16 @@ def dedupe_entries(entries):
             if not target.get(field) and entry.get(field):
                 target[field] = entry[field]
 
+    def same_turn(candidate, entry, cid):
+        cand_resp = _norm_text(candidate["response"])
+        resp = _norm_text(entry["response"])
+        if not cand_resp or not resp or cand_resp == resp:
+            return True
+        # Formatting may differ between renderings of one turn, but
+        # only another source file can be another rendering; a second
+        # distinct answer in the same file is a distinct turn.
+        return bool(cid) and candidate.get("source") is not entry.get("source")
+
     for entry in entries:
         cid = conversation_id(entry["url"])
         prompt_norm = _norm_text(entry["prompt"])
@@ -1073,7 +1089,12 @@ def dedupe_entries(entries):
         if entry["time"] and prompt_norm:
             dated_key = (cid, entry["time"].astimezone(timezone.utc).isoformat(),
                          prompt_norm)
-        target = by_dated.get(dated_key) if dated_key else None
+        target = None
+        if dated_key:
+            for candidate in by_dated.get(dated_key, ()):
+                if same_turn(candidate, entry, cid):
+                    target = candidate
+                    break
         if target is None and (not entry["time"] or content_key in by_content):
             # Undated copy of a known turn (or dated copy of an undated
             # one): same conversation + prompt + response.
@@ -1084,13 +1105,15 @@ def dedupe_entries(entries):
         if target is not None:
             merge_into(target, entry)
             if target["time"] and prompt_norm:
-                by_dated.setdefault(
+                siblings = by_dated.setdefault(
                     (cid, target["time"].astimezone(timezone.utc).isoformat(),
-                     prompt_norm), target)
+                     prompt_norm), [])
+                if not any(s is target for s in siblings):
+                    siblings.append(target)
             continue
         kept.append(entry)
         if dated_key:
-            by_dated[dated_key] = entry
+            by_dated.setdefault(dated_key, []).append(entry)
         if cid and prompt_norm:
             by_content.setdefault(content_key, entry)
     return kept, len(entries) - len(kept)
