@@ -33,7 +33,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 MAX_MANIFEST_BYTES = 512 << 20
 MAX_FILE_BYTES = 2 << 30
 NOTES_HEADING = "## Your notes"
@@ -153,9 +153,15 @@ def group_turns(manifest):
                 or not isinstance(turn.get("content"), str):
             raise ExportError(f"turn {index} has an unsupported shape")
         turn_id = turn.get("turn_id")
-        if turn_id in seen_ids:
-            continue
-        seen_ids.add(turn_id)
+        # Only a real id dedupes. Absent/null/empty ids are not an
+        # identity: treating them as one kept just the first such
+        # turn and silently dropped every later id-less turn.
+        if isinstance(turn_id, (str, int)) and not isinstance(turn_id, bool) \
+                and turn_id != "":
+            key = (type(turn_id).__name__, turn_id)
+            if key in seen_ids:
+                continue
+            seen_ids.add(key)
         transcript = turn.get("transcript_file") or "main"
         groups[str(transcript)].append(turn)
     for turns in groups.values():
