@@ -45,7 +45,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 MAX_DB_BYTES = 2 << 30
 MAX_FILE_BYTES = 64 << 20
 MAX_JSONL_BYTES = 1 << 30
@@ -182,8 +182,27 @@ def render_tool_calls(raw):
 
 def render_session(session, messages):
     """session/messages are dicts; returns (filename, markdown, digest)."""
-    sid = str(session.get("id") or session.get("session_id") or "unknown")
-    digest = hashlib.sha256(sid.encode()).hexdigest()[:12]
+    raw_id = session.get("id") or session.get("session_id")
+    if isinstance(raw_id, (str, int)) and not isinstance(raw_id, bool) \
+            and str(raw_id).strip():
+        sid = str(raw_id)
+        digest = hashlib.sha256(sid.encode()).hexdigest()[:12]
+    else:
+        # No real id is not an identity. Hashing a shared
+        # "unknown" placeholder gave every id-less session the
+        # same filename digest, and the older-copy cleanup in
+        # write_generated then deleted each earlier id-less
+        # session when the next one was written. Derive the
+        # digest from the session content instead: distinct
+        # sessions get distinct files, and re-converting the
+        # same export still lands on the same file.
+        sid = "unknown"
+        canonical = json.dumps(
+            {"session": {k: v for k, v in session.items()
+                         if k != "messages"},
+             "messages": messages},
+            sort_keys=True, ensure_ascii=False, default=str)
+        digest = hashlib.sha256(canonical.encode()).hexdigest()[:12]
     first_user = next((content_text(m.get("content")) for m in messages
                        if m.get("role") == "user"), "")
     title = clean_title(session.get("title") or first_user, "Hermes chat")
