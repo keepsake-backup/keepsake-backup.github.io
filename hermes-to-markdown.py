@@ -17,7 +17,9 @@ Telegram/Discord) in <home>/state.db (SQLite: sessions + messages),
 persona in SOUL.md, curated memory in memories/MEMORY.md and
 memories/USER.md, and skills as skills/**/SKILL.md. Named profiles
 under profiles/<name>/ each have their own home and are converted
-to hermes/profile-<name>/; the default profile goes to
+to hermes/profile-<name>/ (a short hash is appended when the name
+is not already a plain slug, so distinct profiles whose names
+slugify alike never merge); the default profile goes to
 hermes/account-0/.
 
 Output: one Markdown file per session plus an _account.md snapshot
@@ -45,7 +47,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 MAX_DB_BYTES = 2 << 30
 MAX_FILE_BYTES = 64 << 20
 MAX_JSONL_BYTES = 1 << 30
@@ -436,6 +438,25 @@ def extract_backup_zip(source, tmp):
     return root
 
 
+def profile_segment(name):
+    """Output folder for a named profile.
+
+    Slugifying alone merges distinct profiles: "My Bot", "my-bot"
+    and "my_bot" all became profile-my-bot, non-ASCII names both
+    became profile-chat, and long names differing past the slug
+    cut collided — sessions and snapshots overwrote each other.
+    A name that already is its slug keeps the plain folder;
+    anything slugified lossily carries a hash of the raw name.
+    Plain names cannot contain "~", so they cannot mimic a
+    hashed segment.
+    """
+    base = slug(name)
+    if name == base:
+        return f"profile-{base}"
+    digest = hashlib.sha256(name.encode("utf-8")).hexdigest()[:16]
+    return f"profile-{base.rstrip('-') or 'chat'}~{digest}"
+
+
 def find_homes(root):
     """[(account_segment, home_dir)] for a Hermes home or backup tree."""
     homes = []
@@ -446,7 +467,7 @@ def find_homes(root):
         for profile in sorted(profiles.iterdir()):
             if profile.is_dir() and not profile.is_symlink() \
                     and (profile / "state.db").is_file():
-                homes.append((f"profile-{slug(profile.name)}", profile))
+                homes.append((profile_segment(profile.name), profile))
     # Backup zips may nest the home under a top folder (e.g. .hermes/).
     if not homes:
         for db in sorted(root.rglob("state.db")):
@@ -455,9 +476,26 @@ def find_homes(root):
             parent = db.parent
             segment = "account-0"
             if parent.parent.name == "profiles":
-                segment = f"profile-{slug(parent.name)}"
+                segment = profile_segment(parent.name)
             homes.append((segment, parent))
-    return homes
+    # Two homes mapping to one segment (e.g. a backup tree nesting
+    # two homes) must not merge into one folder and overwrite each
+    # other; later duplicates carry a hash of their relative path.
+    seen = set()
+    unique = []
+    for segment, home in homes:
+        if segment in seen:
+            try:
+                rel = home.relative_to(root).as_posix()
+            except ValueError:
+                rel = str(home)
+            digest = hashlib.sha256(rel.encode("utf-8")).hexdigest()[:16]
+            segment = f"{segment}~{digest}"
+            while segment in seen:
+                segment += "~dup"
+        seen.add(segment)
+        unique.append((segment, home))
+    return unique
 
 
 def read_text_file(path):
