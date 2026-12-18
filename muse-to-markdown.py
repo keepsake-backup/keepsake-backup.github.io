@@ -20,7 +20,9 @@ overwriting each other. Files end with a "## Your notes" section;
 re-running preserves notes and replaces older generated copies of the
 same transcript. Existing files this script did not generate are never
 overwritten unless --force is given. Symlinks are never followed, and
-archive paths that escape the export are refused.
+archive paths that escape the export are refused. Odd field types and
+lone surrogates (legal in JSON) are cleaned rather than crashing the
+conversion, and an unwritable output folder is a clean error.
 """
 import argparse
 import hashlib
@@ -36,7 +38,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 MAX_MANIFEST_BYTES = 512 << 20
 MAX_FILE_BYTES = 2 << 30
 NOTES_HEADING = "## Your notes"
@@ -70,15 +72,18 @@ def read_entries(source):
     entries = {}
     if source.is_dir():
         root = source.resolve()
-        for path in sorted(source.rglob("*")):
-            if path.is_symlink() or not path.is_file():
-                continue
-            if root not in path.resolve().parents:
-                continue
-            name = safe_member_name(path.relative_to(source).as_posix())
-            if path.stat().st_size > MAX_FILE_BYTES:
-                raise ExportError(f"file too large in export: {name}")
-            entries[name] = path.read_bytes()
+        try:
+            for path in sorted(source.rglob("*")):
+                if path.is_symlink() or not path.is_file():
+                    continue
+                if root not in path.resolve().parents:
+                    continue
+                name = safe_member_name(path.relative_to(source).as_posix())
+                if path.stat().st_size > MAX_FILE_BYTES:
+                    raise ExportError(f"file too large in export: {name}")
+                entries[name] = path.read_bytes()
+        except OSError as exc:
+            raise ExportError(f"cannot read export folder: {exc}") from exc
     elif source.is_file():
         try:
             with zipfile.ZipFile(source) as zf:
@@ -130,8 +135,21 @@ def load_manifest(entries):
     return manifest
 
 
+def clean_text(value):
+    """Str with lone surrogates replaced; non-strings become "".
+
+    Lone surrogates are legal in JSON (e.g. "\ud800" from a truncated
+    emoji) but crash every later UTF-8 encode; one bad turn must not
+    lose the whole conversion.
+    """
+    if not isinstance(value, str):
+        return ""
+    return "".join("\ufffd" if 0xD800 <= ord(c) <= 0xDFFF else c
+                   for c in value)
+
+
 def clean_title(text, fallback):
-    title = re.sub(r"\s+", " ", text or "").strip()
+    title = re.sub(r"\s+", " ", clean_text(text)).strip()
     title = re.sub(r"[#>*_`\[\]]", "", title)[:80].strip(" .-")
     return title or fallback
 
@@ -145,7 +163,7 @@ def slug(text):
 
 
 def yaml_quote(value):
-    return json.dumps(str(value), ensure_ascii=False)
+    return json.dumps(clean_text(str(value)), ensure_ascii=False)
 
 
 def group_turns(manifest):
@@ -166,7 +184,7 @@ def group_turns(manifest):
                 continue
             seen_ids.add(key)
         transcript = turn.get("transcript_file") or "main"
-        groups[str(transcript)].append(turn)
+        groups[clean_text(str(transcript))].append(turn)
     for turns in groups.values():
         turns.sort(key=lambda t: parse_time(t.get("created_at"), "turn created_at"))
     return groups
@@ -177,8 +195,15 @@ def render(transcript, turns, exported_at):
     title = clean_title(first_user, "Muse chat")
     created = parse_time(turns[0].get("created_at"), "turn created_at")
     updated = parse_time(turns[-1].get("created_at"), "turn created_at")
-    channels = sorted({c for t in turns for c in (t.get("channels") or [])
-                       if isinstance(c, str)})
+    def turn_channels(turn):
+        raw = turn.get("channels")
+        if isinstance(raw, str):
+            raw = [raw]
+        if not isinstance(raw, (list, tuple)):
+            return []
+        return [clean_text(c) for c in raw if isinstance(c, str)]
+
+    channels = sorted({c for t in turns for c in turn_channels(t) if c})
     digest = hashlib.sha256(transcript.encode()).hexdigest()[:12]
     lines = [
         "---",
@@ -198,7 +223,7 @@ def render(transcript, turns, exported_at):
         when = parse_time(turn.get("created_at"), "turn created_at")
         who = "User" if turn["role"] == "user" else "Assistant"
         lines += [f"## Turn · {when.strftime('%Y-%m-%d %H:%M:%S')}", "",
-                  f"**{who}**", "", turn["content"].strip() or
+                  f"**{who}**", "", clean_text(turn["content"]).strip() or
                   "[Muse message has no exported text]", ""]
     lines += [GENERATED_MARKER, NOTES_MARKER, NOTES_HEADING, ""]
     filename = f"{created.strftime('%Y-%m-%d')} {slug(title)} ({digest}).md"
@@ -235,16 +260,19 @@ def atomic_write(path, data):
 
 
 def write_generated(path, text, force):
-    if path.exists() and not force:
-        existing = path.read_bytes().decode("utf-8", "replace")
-        if GENERATED_MARKER not in existing:
-            raise ExportError(
-                f"refusing to overwrite a file this script did not generate: "
-                f"{path} (use --force)")
-    notes = preserved_notes(path) if path.exists() else ""
-    if notes:
-        text = text.rstrip("\n") + "\n" + notes + "\n"
-    atomic_write(path, text.encode("utf-8"))
+    try:
+        if path.exists() and not force:
+            existing = path.read_bytes().decode("utf-8", "replace")
+            if GENERATED_MARKER not in existing:
+                raise ExportError(
+                    f"refusing to overwrite a file this script did not "
+                    f"generate: {path} (use --force)")
+        notes = preserved_notes(path) if path.exists() else ""
+        if notes:
+            text = text.rstrip("\n") + "\n" + notes + "\n"
+        atomic_write(path, text.encode("utf-8"))
+    except OSError as exc:
+        raise ExportError(f"cannot write {path}: {exc}") from exc
 
 
 def _digest(text):
@@ -315,7 +343,7 @@ def copy_workspace(entries, manifest, out_dir, force, dry_run):
         declared = item.get("size_bytes")
         if isinstance(declared, int) and declared != len(data):
             raise ExportError(f"workspace file size differs from manifest: {member}")
-        identity = str(item.get("workspace_path") or member)
+        identity = clean_text(str(item.get("workspace_path") or member))
         key = (identity, hashlib.sha256(data).hexdigest())
         if key in seen:
             continue
@@ -392,13 +420,17 @@ def convert(source, output, force=False, dry_run=False):
             continue
         # Remove older generated copies of this transcript (title may change).
         if out_dir.is_dir():
-            for old in out_dir.glob(f"*({digest}).md"):
-                if old != target and GENERATED_MARKER in old.read_bytes().decode(
-                        "utf-8", "replace"):
-                    notes = preserved_notes(old)
-                    if notes and not preserved_notes(target):
-                        text = text.rstrip("\n") + "\n" + notes + "\n"
-                    old.unlink()
+            try:
+                for old in out_dir.glob(f"*({digest}).md"):
+                    if old != target and GENERATED_MARKER in \
+                            old.read_bytes().decode("utf-8", "replace"):
+                        notes = preserved_notes(old)
+                        if notes and not preserved_notes(target):
+                            text = text.rstrip("\n") + "\n" + notes + "\n"
+                        old.unlink()
+            except OSError as exc:
+                raise ExportError(
+                    f"cannot update {out_dir}: {exc}") from exc
         write_generated(target, text, force)
         written.append(target)
     copied = copy_workspace(entries, manifest, out_dir, force, dry_run)
@@ -419,7 +451,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         written, copied = convert(args.export, args.output, args.force, args.dry_run)
-    except ExportError as exc:
+    except (ExportError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     verb = "would write" if args.dry_run else "wrote"
