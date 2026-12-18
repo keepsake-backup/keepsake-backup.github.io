@@ -13,11 +13,14 @@ In Muse: Settings -> Data controls -> Download your agent data.
 Output: one Markdown file per transcript under <output>/muse/account-0/,
 grouped by each turn's transcript_file (the export names no conversation
 ids). Workspace files bundled in the export are copied, size-checked
-against the manifest, to muse/account-0/workspace/. Files end with a
-"## Your notes" section; re-running preserves notes and replaces older
-generated copies of the same transcript. Existing files this script did
-not generate are never overwritten unless --force is given. Symlinks are
-never followed, and archive paths that escape the export are refused.
+against the manifest, to muse/account-0/workspace/. Workspace paths
+that would collide after sanitizing (or by case/Unicode folding on
+APFS/NTFS) are kept apart with a "~<hash>" name marker instead of
+overwriting each other. Files end with a "## Your notes" section;
+re-running preserves notes and replaces older generated copies of the
+same transcript. Existing files this script did not generate are never
+overwritten unless --force is given. Symlinks are never followed, and
+archive paths that escape the export are refused.
 """
 import argparse
 import hashlib
@@ -33,7 +36,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 MAX_MANIFEST_BYTES = 512 << 20
 MAX_FILE_BYTES = 2 << 30
 NOTES_HEADING = "## Your notes"
@@ -244,19 +247,61 @@ def write_generated(path, text, force):
     atomic_write(path, text.encode("utf-8"))
 
 
+def _digest(text):
+    return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()[:16]
+
+
+def _mark(segment, marker):
+    """Insert ~<marker> before the extension, capping segment bytes."""
+    stem, dot, ext = segment.rpartition(".")
+    if not dot or not stem or len(ext) > 10 or not ext.isalnum():
+        stem, ext = segment, ""
+    suffix = f"~{marker}" + (f".{ext}" if ext else "")
+    budget = 200 - len(suffix.encode("utf-8"))
+    stem = stem[:200]
+    while len(stem.encode("utf-8")) > budget:
+        stem = stem[:-1]
+    return stem.rstrip(" .") + suffix
+
+
+def safe_segment(raw):
+    # "~" is sanitized away too, so a plain segment can never mimic
+    # the ~<hash> marker a lossy segment carries: "a:b.md" and
+    # "a?b.md" used to both become a-b.md, aborting the copy (or,
+    # under --force, silently keeping only the second file).
+    # Trailing dots/spaces are stripped by Windows; a leading dot
+    # (".gitignore") is a plain safe name and stays untouched.
+    cleaned = re.sub(r'[\x00-\x1f<>:"|?*~]', "-", raw).strip(" ").rstrip(".")
+    reserved = cleaned.split(".", 1)[0].strip().casefold() in WINDOWS_RESERVED
+    if cleaned == raw and not reserved \
+            and len(cleaned.encode("utf-8")) <= 200:
+        return cleaned
+    return _mark(cleaned or "-", _digest(raw))
+
+
 def safe_workspace_path(value):
     parts = []
     for part in str(value).replace("\\", "/").split("/"):
         if part in ("", ".", ".."):
             continue
-        part = re.sub(r'[\x00-\x1f<>:"|?*]', "-", part).strip(" .")
-        if part:
-            parts.append(part)
-    return Path(*parts) if parts else None
+        parts.append(safe_segment(part))
+    if not parts:
+        # e.g. workspace_path ".." — keep the file under a marked
+        # name rather than silently dropping it.
+        parts = [_mark("-", _digest(str(value)))]
+    return Path(*parts)
+
+
+def _fold(rel):
+    # APFS/NTFS fold case (APFS also NFC/NFD): twins name one file.
+    return unicodedata.normalize("NFC", rel.as_posix()).casefold()
 
 
 def copy_workspace(entries, manifest, out_dir, force, dry_run):
-    copied = 0
+    # Collect and validate everything before writing anything, so a
+    # refusal cannot leave a partial workspace copy behind.
+    planned = []  # [identity, rel Path, data]
+    seen = set()
     for item in manifest["workspace_files"]:
         if not isinstance(item, dict):
             continue
@@ -270,20 +315,67 @@ def copy_workspace(entries, manifest, out_dir, force, dry_run):
         declared = item.get("size_bytes")
         if isinstance(declared, int) and declared != len(data):
             raise ExportError(f"workspace file size differs from manifest: {member}")
-        rel = safe_workspace_path(item.get("workspace_path") or member)
-        if rel is None:
+        identity = str(item.get("workspace_path") or member)
+        key = (identity, hashlib.sha256(data).hexdigest())
+        if key in seen:
             continue
-        target = out_dir / "workspace" / rel
-        if dry_run:
-            copied += 1
+        seen.add(key)
+        planned.append([identity, safe_workspace_path(identity), data])
+    # Distinct paths that still fold to one target (case/Unicode
+    # twins, "a\\b.md" vs "a/b.md", "../a.md" vs "a.md"), and one
+    # path declared with distinct content, are kept apart with a
+    # marker hashed from the identity (or the content, when the
+    # identity itself is the duplicate). Every member of a colliding
+    # group is marked, so names do not depend on manifest order.
+    groups = defaultdict(list)
+    for entry in planned:
+        groups[_fold(entry[1])].append(entry)
+    for group in groups.values():
+        if len(group) < 2:
             continue
+        identities = [entry[0] for entry in group]
+        for entry in group:
+            # A duplicated identity needs a content marker; hashing
+            # the identity would mark both copies with the same name.
+            marker = hashlib.sha256(entry[2]).hexdigest()[:16] \
+                if identities.count(entry[0]) > 1 else _digest(entry[0])
+            entry[1] = entry[1].with_name(_mark(entry[1].name, marker))
+    # A file that is also another file's directory ("thing" beside
+    # "thing/inner.md") cannot exist as both; mark the file.
+    ancestors = set()
+    for entry in planned:
+        parts = _fold(entry[1]).split("/")
+        ancestors.update("/".join(parts[:i]) for i in range(1, len(parts)))
+    for entry in planned:
+        if _fold(entry[1]) in ancestors:
+            entry[1] = entry[1].with_name(
+                _mark(entry[1].name, _digest(entry[0])))
+    targets = [(out_dir / "workspace" / rel, data)
+               for _, rel, data in planned]
+    if dry_run:
+        return len(targets)
+    workspace_root = out_dir / "workspace"
+    for target, data in targets:
+        parent = target.parent
+        while parent != workspace_root and workspace_root in parent.parents:
+            if parent.exists() and not parent.is_dir():
+                raise ExportError(
+                    f"workspace folder path is an existing file: {parent}")
+            parent = parent.parent
+        if target.exists() and not target.is_file():
+            raise ExportError(
+                f"workspace target is an existing folder: {target}")
         if target.exists() and not force and target.read_bytes() != data:
             raise ExportError(
                 f"refusing to overwrite changed workspace file: {target} "
                 "(use --force)")
-        atomic_write(target, data)
-        copied += 1
-    return copied
+    for target, data in targets:
+        try:
+            atomic_write(target, data)
+        except OSError as exc:
+            raise ExportError(
+                f"cannot write workspace file {target}: {exc}") from exc
+    return len(targets)
 
 
 def convert(source, output, force=False, dry_run=False):
