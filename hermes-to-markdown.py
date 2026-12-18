@@ -33,7 +33,11 @@ are never overwritten unless --force is given. Symlinks are never
 followed and archive paths that escape the input are refused. Odd
 field types, SQLite BLOB values in text columns, and lone surrogates
 (legal in JSON) are cleaned rather than crashing the conversion, and
-an unwritable output folder is a clean error.
+an unwritable output folder is a clean error. Messages that cannot
+be exported (unsupported shape, or pointing at a session that is not
+in the export) are counted in the summary instead of vanishing
+silently; a bare-string or content-parts message is kept as an
+unknown-role turn.
 """
 import argparse
 import hashlib
@@ -50,7 +54,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 MAX_DB_BYTES = 2 << 30
 MAX_FILE_BYTES = 64 << 20
 MAX_JSONL_BYTES = 1 << 30
@@ -354,7 +358,7 @@ def table_columns(conn, table):
 
 
 def read_state_db(db_path):
-    """Return [(session, [messages])] from a copied state.db."""
+    """Return ([(session, [messages])], orphan_message_count)."""
     try:
         db_size = db_path.stat().st_size
     except OSError as exc:
@@ -405,16 +409,34 @@ def read_state_db(db_path):
             raise ExportError(f"cannot read state.db: {exc}") from exc
         finally:
             conn.close()
+    def matches(key, sid):
+        # A session id stored as TEXT in one table and INTEGER in
+        # the other is the same session; exact match alone would
+        # orphan every message of such a session.
+        return key == sid or (key is not None and sid is not None
+                              and str(key) == str(sid))
+
     result = []
+    matched = set()
     for session in sessions:
-        messages = by_session.get(session.get("id"), [])
+        sid = session.get("id")
+        messages = []
+        for key, rows in by_session.items():
+            if matches(key, sid):
+                matched.add(key)
+                messages.extend(rows)
         # In-place compaction archives old rows (active=0) and keeps
         # the retained context active; exporting both duplicates
         # turns. Prefer active rows when any exist.
         if any(m.get("active") for m in messages):
             messages = [m for m in messages if m.get("active")]
         result.append((session, messages))
-    return result
+    # Messages pointing at a session that is not in the database
+    # (deleted session, partial export) are not exported — but
+    # they must not vanish silently either.
+    orphans = sum(len(rows) for key, rows in by_session.items()
+                  if key not in matched)
+    return result, orphans
 
 
 def read_jsonl_export(path):
@@ -425,6 +447,7 @@ def read_jsonl_export(path):
     if export_size > MAX_JSONL_BYTES:
         raise ExportError(f"sessions export is implausibly large: {path}")
     result = []
+    skipped = 0
     try:
         handle = path.open(encoding="utf-8")
     except OSError as exc:
@@ -448,11 +471,23 @@ def read_jsonl_export(path):
                 raise ExportError(
                     f"line {number} has no messages list — expected a "
                     "`hermes sessions export` JSONL file")
-            result.append((session, [m for m in messages
-                                     if isinstance(m, dict)]))
+            kept = []
+            for message in messages:
+                if isinstance(message, dict):
+                    kept.append(message)
+                elif isinstance(message, (str, list)):
+                    # Bare text / content parts still carry the
+                    # turn; keep it under an unknown role.
+                    kept.append({"role": "unknown",
+                                 "content": message})
+                else:
+                    # No usable content (number, null, bool):
+                    # counted in the summary, never silent.
+                    skipped += 1
+            result.append((session, kept))
     if not result:
         raise ExportError("sessions export contains no sessions")
-    return result
+    return result, skipped
 
 
 def safe_member_name(name):
@@ -622,7 +657,7 @@ def snapshot_account(home, out_dir, force, dry_run):
 
 
 def convert_home(home, out_dir, force, dry_run):
-    sessions = read_state_db(home / "state.db")
+    sessions, skipped = read_state_db(home / "state.db")
     written = 0
     for session, messages in sessions:
         filename, text, digest = render_session(session, messages)
@@ -630,7 +665,7 @@ def convert_home(home, out_dir, force, dry_run):
             write_generated(out_dir / filename, text, force, digest)
         written += 1
     written += snapshot_account(home, out_dir, force, dry_run)
-    return written, len(sessions)
+    return written, len(sessions), skipped
 
 
 def convert(source, output, force=False, dry_run=False):
@@ -638,24 +673,24 @@ def convert(source, output, force=False, dry_run=False):
     out_root = Path(output) / "hermes"
     if source.is_file() and source.suffix == ".jsonl":
         written = 0
-        sessions = read_jsonl_export(source)
+        sessions, skipped = read_jsonl_export(source)
         for session, messages in sessions:
             filename, text, digest = render_session(session, messages)
             if not dry_run:
                 write_generated(out_root / "account-0" / filename,
                                 text, force, digest)
             written += 1
-        return written, len(sessions)
+        return written, len(sessions), skipped
     if source.is_file() and source.name.startswith("state.db"):
         written = 0
-        sessions = read_state_db(source)
+        sessions, skipped = read_state_db(source)
         for session, messages in sessions:
             filename, text, digest = render_session(session, messages)
             if not dry_run:
                 write_generated(out_root / "account-0" / filename,
                                 text, force, digest)
             written += 1
-        return written, len(sessions)
+        return written, len(sessions), skipped
     if source.is_file() and source.suffix == ".zip":
         with tempfile.TemporaryDirectory(prefix="keepsake-hermes-") as tmp:
             root = extract_backup_zip(source, tmp)
@@ -674,13 +709,14 @@ def convert_tree(root, out_root, force, dry_run):
         raise ExportError(
             f"no state.db found under {root} — is this a Hermes home? "
             "(default ~/.hermes, or $HERMES_HOME)")
-    written = sessions_total = 0
+    written = sessions_total = skipped_total = 0
     for segment, home in homes:
-        count, sessions = convert_home(home, out_root / segment,
-                                       force, dry_run)
+        count, sessions, skipped = convert_home(
+            home, out_root / segment, force, dry_run)
         written += count
         sessions_total += sessions
-    return written, sessions_total
+        skipped_total += skipped
+    return written, sessions_total, skipped_total
 
 
 def default_home():
@@ -703,15 +739,19 @@ def main(argv=None):
                         version=f"hermes-to-markdown {__version__}")
     args = parser.parse_args(argv)
     try:
-        written, sessions = convert(args.home, args.output,
-                                    args.force, args.dry_run)
+        written, sessions, skipped = convert(args.home, args.output,
+                                             args.force, args.dry_run)
     except (ExportError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     verb = "would write" if args.dry_run else "wrote"
-    print(f"{verb} {sessions} session file(s) "
-          f"({written} file(s) total) under "
-          f"{Path(args.output) / 'hermes'}")
+    summary = (f"{verb} {sessions} session file(s) "
+               f"({written} file(s) total) under "
+               f"{Path(args.output) / 'hermes'}")
+    if skipped:
+        summary += (f"; {skipped} message(s) skipped "
+                    "(unsupported shape or no matching session)")
+    print(summary)
     return 0
 
 
