@@ -41,7 +41,7 @@ Plain trust terms: this uses Chrome's Developer mode because Keepsake is a direc
 
 No account. No server. No telemetry. Files stay on your machine.
 
-**Gemini Gems end Dec 17.** [Save yours first — free.](https://keepsake-backup.github.io/gemini-gems-rescue.html)
+**Gemini Gems are becoming skills** (personal accounts Dec 17, 2026; Workspace Mar/Jun 2027). [Rescue your instructions and files — free.](https://keepsake-backup.github.io/gemini-gems-rescue.html)
 
 Your browser does not support embedded video. [Download the demo (MP4, 51 seconds)](https://keepsake-backup.github.io/keepsake-demo.mp4).
 

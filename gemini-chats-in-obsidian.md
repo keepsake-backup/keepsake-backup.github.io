@@ -33,7 +33,7 @@ AI Chats/Gemini/
     image-from-a-chat.png
 ```
 
-Gemini notebook chats and chats with your own Gems archive into those `projects/<Name> (<id>)/` folders with a `_project.md` bundle of description, instructions where exposed, and source-file names — new in 0.4.0 and not yet live-proven against real accounts, and ChatGPT/Claude project-file originals download where exposed, Gemini/Grok knowledge files are names only (for Gems, see the [rescue guide](https://keepsake-backup.github.io/gemini-gems-rescue.html) before December 17, 2026).
+Gemini notebook chats and chats with your own Gems archive into those `projects/<Name> (<id>)/` folders with a `_project.md` bundle of description, instructions where exposed, and source-file names — new in 0.4.0 and not yet live-proven against real accounts, and ChatGPT/Claude project-file originals download where exposed, Gemini/Grok knowledge files are names only (for Gems, see the [rescue guide](https://keepsake-backup.github.io/gemini-gems-rescue.html) — personal accounts December 17, 2026, Workspace March and June 2027).
 
 On the paid plan, attachments and generated media are downloaded into `_attachments/` and linked locally (images inline), so a chat that produced an image still shows it in Obsidian years later, with no dependence on a Google URL. On the free plan, attachments are remote links, which can expire — fine for trying the workflow, not for an archive. Details in the [FAQ](https://keepsake-backup.github.io/faq.html).
 

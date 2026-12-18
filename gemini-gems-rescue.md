@@ -5,13 +5,13 @@
 [FAQ](https://keepsake-backup.github.io/faq.html)
 [Privacy](https://keepsake-backup.github.io/privacy.html)
 
-# Save your Gemini Gems before December 17, 2026
+# Gemini Gems are becoming skills — rescue your instructions and files
 
-Google is replacing Gems with skills. On personal Google accounts (18 and over), Gems became read-only on November 17, 2026, and Google says it will remove them from Gemini Apps on **December 17, 2026**, automatically recreating each Gem as a skill. The catch is the files: some knowledge files will not carry over, and after December 17 you will no longer be able to access your Gems or download those files from them. A few minutes per Gem, before the deadline, keeps your own copy no matter what the conversion does.
+Google is replacing Gems with skills. On personal Google accounts (18 and over), Gems became read-only on November 17, 2026, and Google said it would remove them from Gemini Apps on **December 17, 2026**, automatically recreating each Gem as a skill — so if your Gems are still visible, rescue them now, today. Workspace accounts follow later: March 2027 for business, enterprise, and non-profit, June 2027 for education. The catch is the files: some knowledge files do not carry over, and once your Gems are gone you can no longer download those files from them. A few minutes per Gem keeps your own copy no matter what the conversion does.
 
-**Do this first, it is free and it is the part no tool can do for you:** for every Gem you care about, copy its name, description, and instructions into a file you control, and download every knowledge file attached to it. Keepsake backs up your Gemini *conversations*; 0.4.0 also tries to save your own Gems' instructions into a `_project.md` bundle, but that is not yet live-proven and it does not download Gem knowledge files — so do not rely on Keepsake (or any chat backup) for this deadline.
+**Do this first, it is free and it is the part no tool can do for you:** for every Gem you care about, copy its name, description, and instructions into a file you control, and download every knowledge file attached to it. Keepsake backs up your Gemini *conversations*; it also tries to save your own Gems' instructions into a `_project.md` bundle, but that is not yet live-proven and it does not download Gem knowledge files — so do not rely on Keepsake (or any chat backup) for this.
 
-## What Google says will happen
+## What Google says happens, and when
 
 | When | What changes |
 | --- | --- |
@@ -45,9 +45,9 @@ Gems shared with you are a special case: after the transition they appear on you
 
 ## The rescue, Gem by Gem
 
-- On a computer, go to [gemini.google.com](https://gemini.google.com), signed in to the personal account that owns your Gems. Open the sidebar and select **Gems** (click **More** first if Gems is not listed).
+- On a computer, go to [gemini.google.com](https://gemini.google.com), signed in to the account that owns your Gems. Open the sidebar and select **Gems** (click **More** first if Gems is not listed).
 
-- Next to a Gem, click **Edit** to open its details. Gems are read-only now, but you can still view them until December 17.
+- Next to a Gem, click **Edit** to open its details. Gems are read-only, but you can still view them until your account's removal date above.
 
 - **Copy the words.** Copy the Gem's name, description, and full instructions into a plain text or Markdown file in a folder you control — one file per Gem, named after the Gem. This is the part that lets you rebuild it anywhere: as a skill, in another assistant, or by hand in a prompt.
 
@@ -55,9 +55,9 @@ Gems shared with you are a special case: after the transition they appear on you
 
 - Repeat for every Gem, including ones you have not opened in months. The obscure Gem with the one irreplaceable file is exactly the one this deadline bites.
 
-- **Check the skill.** In the Gemini sidebar, open **Customize → Skills** (or **More** first if Customize is hidden) and compare each converted skill against your saved copy — instructions and files, side by side. Google itself recommends opening the Gem and the new skill side by side to find files that did not transfer. Do this while the Gem is still there to compare against.
+- **Check the skill.** In the Gemini sidebar, open **Customize → Skills** (or **More** first if Customize is hidden) and compare each converted skill against your saved copy — instructions and files, side by side. Google itself recommends opening the Gem and the new skill side by side to find files that did not transfer. Do this while the Gem is still there to compare against; if it is already gone, compare the skill against the copy you saved.
 
-Want the skill sooner, or want to fix what the conversion dropped? Google's manual route is: in Gemini, open **Customize → Skills → Create manually**, paste the name, description, and instructions you copied, and click **Create**. To add files, download the skill, put your (supported, under-100-MB) files with it, and upload it back as a replacement skill. The exact clicks are in Google's help page linked below; the copy you saved in step 3 is what makes any of this possible after December 17.
+Want the skill sooner, or want to fix what the conversion dropped? Google's manual route is: in Gemini, open **Customize → Skills → Create manually**, paste the name, description, and instructions you copied, and click **Create**. To add files, download the skill, put your (supported, under-100-MB) files with it, and upload it back as a replacement skill. The exact clicks are in Google's help page linked below; the copy you saved in step 3 is what makes any of this possible after your Gems are gone.
 
 ## And your conversations?
 
