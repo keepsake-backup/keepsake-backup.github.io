@@ -24,7 +24,9 @@ archive paths that escape the export are refused. Odd field types and
 lone surrogates (legal in JSON) are cleaned rather than crashing the
 conversion, and an unwritable output folder is a clean error.
 Workspace entries with no usable shape are counted in the summary
-instead of vanishing silently.
+instead of vanishing silently. A zip carrying two different files
+under one name is refused rather than silently keeping the second,
+and a reused turn_id with different content keeps both turns.
 """
 import argparse
 import hashlib
@@ -40,7 +42,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 MAX_MANIFEST_BYTES = 512 << 20
 MAX_FILE_BYTES = 2 << 30
 NOTES_HEADING = "## Your notes"
@@ -72,6 +74,18 @@ def read_entries(source):
     """Return {member_name: bytes} for a zip or folder export."""
     source = Path(source)
     entries = {}
+
+    def add(name, data):
+        # A zip may carry two members with one name (or names that
+        # collide after normalizing, "./a" vs "a"). Keeping only the
+        # second silently replaced a duplicated manifest.json or
+        # workspace file; identical copies are harmless, distinct
+        # ones are ambiguous, so refuse loudly instead of guessing.
+        if name in entries and entries[name] != data:
+            raise ExportError(
+                f"export contains two different files named {name!r} "
+                "— re-download the export and try again")
+        entries[name] = data
     if source.is_dir():
         root = source.resolve()
         try:
@@ -83,7 +97,7 @@ def read_entries(source):
                 name = safe_member_name(path.relative_to(source).as_posix())
                 if path.stat().st_size > MAX_FILE_BYTES:
                     raise ExportError(f"file too large in export: {name}")
-                entries[name] = path.read_bytes()
+                add(name, path.read_bytes())
         except OSError as exc:
             raise ExportError(f"cannot read export folder: {exc}") from exc
     elif source.is_file():
@@ -95,7 +109,7 @@ def read_entries(source):
                     name = safe_member_name(info.filename)
                     if info.file_size > MAX_FILE_BYTES:
                         raise ExportError(f"file too large in export: {name}")
-                    entries[name] = zf.read(info)
+                    add(name, zf.read(info))
         except ARCHIVE_ERRORS as exc:
             raise ExportError(f"cannot read export zip: {exc}") from exc
     else:
@@ -170,22 +184,40 @@ def yaml_quote(value):
 
 def group_turns(manifest):
     groups = defaultdict(list)
-    seen_ids = set()
+    seen_ids = {}
     for index, turn in enumerate(manifest["turns"]):
         if not isinstance(turn, dict) or turn.get("role") not in ("user", "assistant") \
                 or not isinstance(turn.get("content"), str):
             raise ExportError(f"turn {index} has an unsupported shape")
         turn_id = turn.get("turn_id")
-        # Only a real id dedupes. Absent/null/empty ids are not an
-        # identity: treating them as one kept just the first such
-        # turn and silently dropped every later id-less turn.
+        transcript = turn.get("transcript_file") or "main"
+        # Only a real id dedupes, and only an identical turn: absent/
+        # null/empty ids are not an identity (treating them as one
+        # kept just the first id-less turn), and a reused id with
+        # different content/role/time/transcript is a distinct turn
+        # that deduping on the id alone silently dropped.
         if isinstance(turn_id, (str, int)) and not isinstance(turn_id, bool) \
                 and turn_id != "":
-            key = (type(turn_id).__name__, turn_id)
+            key = (type(turn_id).__name__, turn_id, turn["role"],
+                   turn["content"], str(turn.get("created_at")),
+                   clean_text(str(transcript)))
             if key in seen_ids:
+                # Same turn listed again (e.g. once per channel):
+                # one message, but merge its channels so neither
+                # channel name is lost from the frontmatter.
+                kept = seen_ids[key]
+                merged = []
+                for raw in (kept.get("channels"), turn.get("channels")):
+                    if isinstance(raw, str):
+                        raw = [raw]
+                    if isinstance(raw, (list, tuple)):
+                        merged += [c for c in raw
+                                   if isinstance(c, str) and c not in merged]
+                if merged:
+                    kept["channels"] = merged
                 continue
-            seen_ids.add(key)
-        transcript = turn.get("transcript_file") or "main"
+            turn = dict(turn)
+            seen_ids[key] = turn
         groups[clean_text(str(transcript))].append(turn)
     for turns in groups.values():
         turns.sort(key=lambda t: parse_time(t.get("created_at"), "turn created_at"))
