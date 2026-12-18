@@ -30,7 +30,10 @@ credential patterns inside transcripts are redacted. Files end with
 a "## Your notes" section; re-running preserves notes and replaces
 older generated copies. Existing files this script did not generate
 are never overwritten unless --force is given. Symlinks are never
-followed and archive paths that escape the input are refused.
+followed and archive paths that escape the input are refused. Odd
+field types, SQLite BLOB values in text columns, and lone surrogates
+(legal in JSON) are cleaned rather than crashing the conversion, and
+an unwritable output folder is a clean error.
 """
 import argparse
 import hashlib
@@ -47,7 +50,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 MAX_DB_BYTES = 2 << 30
 MAX_FILE_BYTES = 64 << 20
 MAX_JSONL_BYTES = 1 << 30
@@ -82,8 +85,24 @@ def redact(text):
     return text
 
 
+def clean_text(value):
+    """Str with lone surrogates replaced; bytes decoded; else "".
+
+    Lone surrogates are legal in JSON (e.g. "\ud800" from a truncated
+    emoji) but crash every later UTF-8 encode, and SQLite can hand
+    back BLOB bytes for a text column; one bad field must not lose
+    the whole conversion.
+    """
+    if isinstance(value, bytes):
+        value = value.decode("utf-8", "replace")
+    if not isinstance(value, str):
+        return ""
+    return "".join("\ufffd" if 0xD800 <= ord(c) <= 0xDFFF else c
+                   for c in value)
+
+
 def clean_title(text, fallback):
-    title = re.sub(r"\s+", " ", text or "").strip()
+    title = re.sub(r"\s+", " ", clean_text(text)).strip()
     title = re.sub(r"[#>*_`\[\]]", "", title)[:80].strip(" .-")
     return title or fallback
 
@@ -97,7 +116,9 @@ def slug(text):
 
 
 def yaml_quote(value):
-    return json.dumps(str(value), ensure_ascii=False)
+    if not isinstance(value, (str, bytes)):
+        value = str(value)
+    return json.dumps(clean_text(value), ensure_ascii=False)
 
 
 def epoch_to_dt(value):
@@ -130,8 +151,11 @@ def content_text(content):
     """Message content: plain text, or OpenAI-style part lists as JSON."""
     if content is None:
         return ""
+    if isinstance(content, bytes):
+        content = content.decode("utf-8", "replace")
     if not isinstance(content, str):
-        content = json.dumps(content, ensure_ascii=False)
+        content = json.dumps(content, ensure_ascii=False, default=str)
+    content = clean_text(content)
     stripped = content.strip()
     if stripped.startswith("[") or stripped.startswith("{"):
         try:
@@ -142,11 +166,11 @@ def content_text(content):
         texts = []
         for part in parts:
             if isinstance(part, str):
-                texts.append(part)
+                texts.append(clean_text(part))
             elif isinstance(part, dict):
-                kind = part.get("type", "")
+                kind = clean_text(part.get("type"))
                 if isinstance(part.get("text"), str):
-                    texts.append(part["text"])
+                    texts.append(clean_text(part["text"]))
                 elif kind in ("image_url", "image", "input_image"):
                     texts.append("[image attachment]")
                 elif kind in ("audio", "input_audio"):
@@ -161,6 +185,8 @@ def content_text(content):
 def render_tool_calls(raw):
     if not raw:
         return ""
+    if isinstance(raw, bytes):
+        raw = raw.decode("utf-8", "replace")
     try:
         calls = json.loads(raw) if isinstance(raw, str) else raw
     except json.JSONDecodeError:
@@ -172,10 +198,14 @@ def render_tool_calls(raw):
         if not isinstance(call, dict):
             continue
         fn = call.get("function") if isinstance(call.get("function"), dict) else {}
-        name = fn.get("name") or call.get("name") or "tool"
+        name = clean_text(str(fn.get("name") or call.get("name")
+                              or "tool"))
         args = fn.get("arguments", call.get("arguments", ""))
+        if isinstance(args, bytes):
+            args = args.decode("utf-8", "replace")
         if not isinstance(args, str):
-            args = json.dumps(args, ensure_ascii=False)
+            args = json.dumps(args, ensure_ascii=False, default=str)
+        args = clean_text(args)
         lines.append(f"- Tool call: `{name}`")
         if args and args != "{}":
             lines.append(f"  Arguments: `{redact(args)[:2000]}`")
@@ -187,7 +217,7 @@ def render_session(session, messages):
     raw_id = session.get("id") or session.get("session_id")
     if isinstance(raw_id, (str, int)) and not isinstance(raw_id, bool) \
             and str(raw_id).strip():
-        sid = str(raw_id)
+        sid = clean_text(str(raw_id))
         digest = hashlib.sha256(sid.encode()).hexdigest()[:12]
     else:
         # No real id is not an identity. Hashing a shared
@@ -204,7 +234,8 @@ def render_session(session, messages):
                          if k != "messages"},
              "messages": messages},
             sort_keys=True, ensure_ascii=False, default=str)
-        digest = hashlib.sha256(canonical.encode()).hexdigest()[:12]
+        digest = hashlib.sha256(
+            canonical.encode("utf-8", "surrogatepass")).hexdigest()[:12]
     first_user = next((content_text(m.get("content")) for m in messages
                        if m.get("role") == "user"), "")
     title = clean_title(session.get("title") or first_user, "Hermes chat")
@@ -234,7 +265,7 @@ def render_session(session, messages):
         lines.append(f"compacted_message_count: {compacted}")
     lines += ["---", "", f"# {title}", ""]
     for message in messages:
-        role = str(message.get("role") or "unknown")
+        role = clean_text(str(message.get("role") or "unknown"))
         who = {"user": "User", "assistant": "Assistant",
                "tool": "Tool", "system": "System"}.get(role, role.title())
         when = parse_time(message.get("timestamp"))
@@ -242,7 +273,7 @@ def render_session(session, messages):
         if when:
             heading += f" · {when.strftime('%Y-%m-%d %H:%M:%S')}"
         if message.get("tool_name"):
-            heading += f" ({message['tool_name']})"
+            heading += f" ({clean_text(str(message['tool_name']))})"
         if message.get("compacted"):
             heading += " (compacted)"
         lines += [heading, ""]
@@ -290,6 +321,13 @@ def atomic_write(path, data):
 
 
 def write_generated(path, text, force, digest=None):
+    try:
+        _write_generated(path, text, force, digest)
+    except OSError as exc:
+        raise ExportError(f"cannot write {path}: {exc}") from exc
+
+
+def _write_generated(path, text, force, digest=None):
     if path.exists() and not force:
         existing = path.read_bytes().decode("utf-8", "replace")
         if GENERATED_MARKER not in existing:
@@ -317,17 +355,24 @@ def table_columns(conn, table):
 
 def read_state_db(db_path):
     """Return [(session, [messages])] from a copied state.db."""
-    if db_path.stat().st_size > MAX_DB_BYTES:
+    try:
+        db_size = db_path.stat().st_size
+    except OSError as exc:
+        raise ExportError(f"cannot read state.db: {exc}") from exc
+    if db_size > MAX_DB_BYTES:
         raise ExportError(f"state.db is implausibly large: {db_path}")
     with tempfile.TemporaryDirectory(prefix="keepsake-hermes-") as tmp:
         # Copy db + WAL sidecars so a running Hermes (WAL mode) is
         # read consistently and the original is never modified.
         copy = Path(tmp) / "state.db"
-        shutil.copyfile(db_path, copy)
-        for suffix in ("-wal", "-shm"):
-            sidecar = db_path.with_name(db_path.name + suffix)
-            if sidecar.is_file() and not sidecar.is_symlink():
-                shutil.copyfile(sidecar, Path(str(copy) + suffix))
+        try:
+            shutil.copyfile(db_path, copy)
+            for suffix in ("-wal", "-shm"):
+                sidecar = db_path.with_name(db_path.name + suffix)
+                if sidecar.is_file() and not sidecar.is_symlink():
+                    shutil.copyfile(sidecar, Path(str(copy) + suffix))
+        except OSError as exc:
+            raise ExportError(f"cannot read state.db: {exc}") from exc
         conn = sqlite3.connect(f"file:{copy}?mode=ro", uri=True)
         conn.row_factory = sqlite3.Row
         try:
@@ -373,10 +418,18 @@ def read_state_db(db_path):
 
 
 def read_jsonl_export(path):
-    if path.stat().st_size > MAX_JSONL_BYTES:
+    try:
+        export_size = path.stat().st_size
+    except OSError as exc:
+        raise ExportError(f"cannot read sessions export: {exc}") from exc
+    if export_size > MAX_JSONL_BYTES:
         raise ExportError(f"sessions export is implausibly large: {path}")
     result = []
-    with path.open(encoding="utf-8") as handle:
+    try:
+        handle = path.open(encoding="utf-8")
+    except OSError as exc:
+        raise ExportError(f"cannot read sessions export: {exc}") from exc
+    with handle:
         for number, line in enumerate(handle, 1):
             line = line.strip()
             if not line:
@@ -501,9 +554,12 @@ def find_homes(root):
 def read_text_file(path):
     if not path.is_file() or path.is_symlink():
         return None
-    if path.stat().st_size > MAX_FILE_BYTES:
-        raise ExportError(f"file too large: {path}")
-    return path.read_text(encoding="utf-8", errors="replace")
+    try:
+        if path.stat().st_size > MAX_FILE_BYTES:
+            raise ExportError(f"file too large: {path}")
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        raise ExportError(f"cannot read {path}: {exc}") from exc
 
 
 def snapshot_account(home, out_dir, force, dry_run):
@@ -548,15 +604,19 @@ def snapshot_account(home, out_dir, force, dry_run):
         if dry_run:
             written += 1
             continue
-        if target.exists() and not force \
-                and target.read_bytes() != text.encode("utf-8"):
-            existing = target.read_bytes().decode("utf-8", "replace")
-            if GENERATED_MARKER not in existing:
-                raise ExportError(
-                    f"refusing to overwrite a file this script did not "
-                    f"generate: {target} (use --force)")
-        atomic_write(target, (redact(text).rstrip("\n") +
-                              f"\n\n{GENERATED_MARKER}\n").encode("utf-8"))
+        try:
+            if target.exists() and not force \
+                    and target.read_bytes() != text.encode("utf-8"):
+                existing = target.read_bytes().decode("utf-8", "replace")
+                if GENERATED_MARKER not in existing:
+                    raise ExportError(
+                        f"refusing to overwrite a file this script did "
+                        f"not generate: {target} (use --force)")
+            atomic_write(target, (redact(text).rstrip("\n") +
+                                  f"\n\n{GENERATED_MARKER}\n")
+                         .encode("utf-8"))
+        except OSError as exc:
+            raise ExportError(f"cannot write {target}: {exc}") from exc
         written += 1
     return written
 
@@ -645,7 +705,7 @@ def main(argv=None):
     try:
         written, sessions = convert(args.home, args.output,
                                     args.force, args.dry_run)
-    except ExportError as exc:
+    except (ExportError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     verb = "would write" if args.dry_run else "wrote"
