@@ -23,6 +23,8 @@ overwritten unless --force is given. Symlinks are never followed, and
 archive paths that escape the export are refused. Odd field types and
 lone surrogates (legal in JSON) are cleaned rather than crashing the
 conversion, and an unwritable output folder is a clean error.
+Workspace entries with no usable shape are counted in the summary
+instead of vanishing silently.
 """
 import argparse
 import hashlib
@@ -38,7 +40,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 MAX_MANIFEST_BYTES = 512 << 20
 MAX_FILE_BYTES = 2 << 30
 NOTES_HEADING = "## Your notes"
@@ -330,11 +332,16 @@ def copy_workspace(entries, manifest, out_dir, force, dry_run):
     # refusal cannot leave a partial workspace copy behind.
     planned = []  # [identity, rel Path, data]
     seen = set()
+    skipped = 0
     for item in manifest["workspace_files"]:
         if not isinstance(item, dict):
+            skipped += 1
             continue
         bundled = item.get("bundled_file_path")
         if not isinstance(bundled, str) or not bundled:
+            # Declared in the manifest but nothing to copy from:
+            # counted in the summary, never silent.
+            skipped += 1
             continue
         member = safe_member_name(bundled)
         data = entries.get(member)
@@ -381,7 +388,7 @@ def copy_workspace(entries, manifest, out_dir, force, dry_run):
     targets = [(out_dir / "workspace" / rel, data)
                for _, rel, data in planned]
     if dry_run:
-        return len(targets)
+        return len(targets), skipped
     workspace_root = out_dir / "workspace"
     for target, data in targets:
         parent = target.parent
@@ -403,7 +410,7 @@ def copy_workspace(entries, manifest, out_dir, force, dry_run):
         except OSError as exc:
             raise ExportError(
                 f"cannot write workspace file {target}: {exc}") from exc
-    return len(targets)
+    return len(targets), skipped
 
 
 def convert(source, output, force=False, dry_run=False):
@@ -433,8 +440,9 @@ def convert(source, output, force=False, dry_run=False):
                     f"cannot update {out_dir}: {exc}") from exc
         write_generated(target, text, force)
         written.append(target)
-    copied = copy_workspace(entries, manifest, out_dir, force, dry_run)
-    return written, copied
+    copied, skipped = copy_workspace(entries, manifest, out_dir,
+                                     force, dry_run)
+    return written, copied, skipped
 
 
 def main(argv=None):
@@ -450,14 +458,20 @@ def main(argv=None):
                         version=f"muse-to-markdown {__version__}")
     args = parser.parse_args(argv)
     try:
-        written, copied = convert(args.export, args.output, args.force, args.dry_run)
+        written, copied, skipped = convert(args.export, args.output,
+                                           args.force, args.dry_run)
     except (ExportError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     verb = "would write" if args.dry_run else "wrote"
-    print(f"{verb} {len(written)} conversation file(s) and "
-          f"{copied} workspace file(s) under "
-          f"{Path(args.output) / ARCHIVE_SUBDIR}")
+    summary = (f"{verb} {len(written)} conversation file(s) and "
+               f"{copied} workspace file(s) under "
+               f"{Path(args.output) / ARCHIVE_SUBDIR}")
+    if skipped:
+        noun = "entry" if skipped == 1 else "entries"
+        summary += (f"; {skipped} workspace {noun} skipped "
+                    "(unsupported shape)")
+    print(summary)
     return 0
 
 
