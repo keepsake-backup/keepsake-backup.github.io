@@ -33,7 +33,9 @@ are never overwritten unless --force is given. Symlinks are never
 followed and archive paths that escape the input are refused. Odd
 field types, SQLite BLOB values in text columns, and lone surrogates
 (legal in JSON) are cleaned rather than crashing the conversion, and
-an unwritable output folder is a clean error. Messages that cannot
+an unwritable output folder is a clean error. A backup zip carrying
+two different files under one name is refused rather than silently
+keeping the second. Messages that cannot
 be exported (unsupported shape, or pointing at a session that is not
 in the export) are counted in the summary instead of vanishing
 silently; a bare-string or content-parts message is kept as an
@@ -54,7 +56,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 MAX_DB_BYTES = 2 << 30
 MAX_FILE_BYTES = 64 << 20
 MAX_JSONL_BYTES = 1 << 30
@@ -503,6 +505,7 @@ def safe_member_name(name):
 def extract_backup_zip(source, tmp):
     """Extract only what the converter reads from a hermes backup zip."""
     root = Path(tmp)
+    seen = {}
     try:
         with zipfile.ZipFile(source) as zf:
             for info in zf.infolist():
@@ -518,9 +521,23 @@ def extract_backup_zip(source, tmp):
                     continue
                 if info.file_size > MAX_DB_BYTES:
                     raise ExportError(f"file too large in archive: {name}")
+                data = zf.read(info)
+                # A second, different file under one member name
+                # (or "./a" vs "a" normalizing alike) would silently
+                # overwrite the first extraction — half the backup
+                # gone with exit 0. Identical copies are harmless;
+                # distinct ones are ambiguous, so refuse loudly.
+                digest = hashlib.sha256(data).hexdigest()
+                if name in seen:
+                    if seen[name] != digest:
+                        raise ExportError(
+                            f"backup contains two different files named "
+                            f"{name!r} — re-create the backup and try again")
+                    continue
+                seen[name] = digest
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(zf.read(info))
+                target.write_bytes(data)
     except ARCHIVE_ERRORS as exc:
         raise ExportError(f"cannot read backup zip: {exc}") from exc
     return root

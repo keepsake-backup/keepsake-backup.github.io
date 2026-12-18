@@ -29,7 +29,10 @@ not generate are never overwritten unless --force is given. Only
 media files actually referenced by a chat are copied to
 gemini/<account>/_attachments/; symlinks are never followed. An
 export containing both MyActivity.json and MyActivity.html is read
-from both, with duplicate turns merged (JSON wins).
+from both, with duplicate turns merged (JSON wins). Two different
+activity files under one zip member name are both read and merged;
+a duplicated attachment name with different content is skipped with
+a warning rather than silently keeping one copy.
 """
 import argparse
 import hashlib
@@ -48,7 +51,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
 
-__version__ = "1.3.1"
+__version__ = "1.3.2"
 
 MEDIA_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif",
               ".tiff", ".heic", ".heif", ".avif", ".mp4", ".mov", ".webm",
@@ -636,10 +639,13 @@ def read_capped(stream, limit=MAX_TEXT_BYTES):
 
 class Source:
     """One activity file plus where its referenced media may live."""
-    def __init__(self, label, entries, media_dir=None, zip_path=None, zip_prefix=""):
+    def __init__(self, label, entries, media_dir=None, zip_path=None,
+                 zip_prefix="", warnings=None):
         self.label, self.entries = label, entries
         self.media_dir, self.zip_path, self.zip_prefix = media_dir, zip_path, zip_prefix
+        self.warnings = warnings
         self._available = None  # basename -> [relative paths]
+        self._ambiguous = set()  # rel paths duplicated with distinct bytes
 
     def available_media(self):
         """Map basename -> relative paths of media beside the activity
@@ -648,6 +654,12 @@ class Source:
             return self._available
         found = defaultdict(list)
         if self.zip_path is not None:
+            # Two different files under one member name: opening by
+            # name reads only the last, silently substituting one
+            # attachment for another. Identical copies (same size
+            # and CRC) are harmless; distinct ones are ambiguous
+            # and skipped with a warning instead of guessing.
+            fingerprints = {}
             try:
                 with zipfile.ZipFile(self.zip_path) as archive:
                     for info in archive.infolist():
@@ -657,9 +669,23 @@ class Source:
                         rel = name[len(self.zip_prefix):]
                         if (rel and ".." not in Path(rel).parts
                                 and Path(rel).suffix.lower() in MEDIA_EXTS):
+                            fingerprint = (info.file_size, info.CRC)
+                            if rel in fingerprints:
+                                if fingerprints[rel] != fingerprint:
+                                    self._ambiguous.add(rel)
+                                continue
+                            fingerprints[rel] = fingerprint
                             found[Path(rel).name].append(rel)
             except ARCHIVE_ERRORS:
                 pass
+            if self._ambiguous and self.warnings is not None:
+                for rel in sorted(self._ambiguous):
+                    warning = (
+                        f"{self.zip_path}!{self.zip_prefix}{rel}: duplicate "
+                        "files with different content under one name; "
+                        "attachment skipped — re-download the export")
+                    if warning not in self.warnings:
+                        self.warnings.append(warning)
         elif self.media_dir is not None:
             for root, dirs, files in os.walk(self.media_dir, followlinks=False):
                 dirs[:] = [d for d in dirs
@@ -737,6 +763,8 @@ class Source:
             if Path(ref).name != ref:
                 return None
             rel = ref
+        if rel in self._ambiguous:
+            return None
         if self.zip_path is not None:
             member = self.zip_prefix + rel
             try:
@@ -799,7 +827,7 @@ def discover(src, warnings):
             warnings.append(f"{label}: could not parse ({exc})")
             return
         skipped += skip
-        sources.append(Source(label, entries, **media_kw))
+        sources.append(Source(label, entries, warnings=warnings, **media_kw))
 
     if src.is_file() and src.suffix.lower() == ".zip":
         try:
@@ -809,26 +837,37 @@ def discover(src, warnings):
             return sources, skipped
         with archive:
             try:
-                names = [n for n in archive.namelist()
-                         if Path(n).name.lower() in ("myactivity.json",
-                                                     "myactivity.html",
-                                                     "myactivity.htm")]
+                infos = [info for info in archive.infolist()
+                         if not info.is_dir()
+                         and Path(info.filename).name.lower()
+                         in ("myactivity.json", "myactivity.html",
+                             "myactivity.htm")]
             except ARCHIVE_ERRORS as exc:
                 warnings.append(f"{src}: could not list zip contents ({exc})")
                 return sources, skipped
             # Both formats: a mixed export (JSON for one account/folder,
             # HTML for another) must not silently drop the HTML half.
             # JSON first so duplicate turns keep the JSON rendering.
-            for name in sorted(names,
-                               key=lambda n: (not n.lower().endswith(".json"), n)):
+            # Open by ZipInfo, not name: two different activity files
+            # under one member name must both merge — opening by name
+            # reads only the last and silently drops the first half.
+            seen_names = {}
+            for info in sorted(infos, key=lambda i: (
+                    not i.filename.lower().endswith(".json"),
+                    i.filename, i.header_offset)):
+                name = info.filename
+                seen_names[name] = seen_names.get(name, 0) + 1
+                label = f"{src}!{name}"
+                if seen_names[name] > 1:
+                    label += f" (copy {seen_names[name]})"
                 prefix = name[:len(name) - len(Path(name).name)]
                 try:
-                    with archive.open(name) as stream:
+                    with archive.open(info) as stream:
                         text = read_capped(stream)
                 except (ValueError,) + ARCHIVE_ERRORS as exc:
-                    warnings.append(f"{src}!{name}: could not read ({exc})")
+                    warnings.append(f"{label}: could not read ({exc})")
                     continue
-                add(f"{src}!{name}", text, name.lower().endswith(".json"),
+                add(label, text, name.lower().endswith(".json"),
                     zip_path=src, zip_prefix=prefix)
         return sources, skipped
 
