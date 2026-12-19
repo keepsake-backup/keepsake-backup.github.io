@@ -51,7 +51,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
 
-__version__ = "1.3.2"
+__version__ = "1.3.3"
 
 MEDIA_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif",
               ".tiff", ".heic", ".heif", ".avif", ".mp4", ".mov", ".webm",
@@ -331,9 +331,11 @@ def parse_time(value):
         pass
     m = re.match(r"^(.*?)\s+(GMT|UTC)([+-]\d{1,2})(?::(\d{2}))?$", value)
     if m:
-        offset = timezone(timedelta(hours=int(m.group(3)),
-                                    minutes=int(m.group(4) or 0) *
-                                    (1 if int(m.group(3)) >= 0 else -1)))
+        # The sign applies to the whole offset: GMT-0:30 is behind
+        # UTC even though its hour part parses as 0.
+        sign = -1 if m.group(3).startswith("-") else 1
+        offset = timezone(sign * timedelta(hours=abs(int(m.group(3))),
+                                           minutes=int(m.group(4) or 0)))
         value, fixed_offset = m.group(1), offset
     else:
         fixed_offset = None

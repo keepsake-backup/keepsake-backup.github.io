@@ -16,10 +16,13 @@ ids). Workspace files bundled in the export are copied, size-checked
 against the manifest, to muse/account-0/workspace/. Workspace paths
 that would collide after sanitizing (or by case/Unicode folding on
 APFS/NTFS) are kept apart with a "~<hash>" name marker instead of
-overwriting each other. Files end with a "## Your notes" section;
-re-running preserves notes and replaces older generated copies of the
-same transcript. Existing files this script did not generate are never
-overwritten unless --force is given. Symlinks are never followed, and
+overwriting each other. Filename dates and turn headings use local
+time; frontmatter timestamps stay UTC. Files end with a
+"## Your notes" section; re-running preserves notes (distinct notes
+in older and newer copies merge) and replaces older generated copies
+of the same transcript only after the new file is written. Existing
+files this script did not generate are never overwritten unless
+--force is given. Symlinks are never followed, and
 archive paths that escape the export are refused. Odd field types and
 lone surrogates (legal in JSON) are cleaned rather than crashing the
 conversion, and an unwritable output folder is a clean error.
@@ -42,7 +45,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.5"
+__version__ = "1.0.6"
 MAX_MANIFEST_BYTES = 512 << 20
 MAX_FILE_BYTES = 2 << 30
 NOTES_HEADING = "## Your notes"
@@ -128,6 +131,16 @@ def parse_time(value, label):
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
     return moment.astimezone(timezone.utc)
+
+
+def local_time(moment):
+    """Local rendering of a UTC moment; absurd years (1/9999) can
+    overflow astimezone(), so fall back to the moment itself
+    rather than crashing the conversion."""
+    try:
+        return moment.astimezone()
+    except (OverflowError, OSError, ValueError):
+        return moment
 
 
 def load_manifest(entries):
@@ -256,11 +269,14 @@ def render(transcript, turns, exported_at):
     for turn in turns:
         when = parse_time(turn.get("created_at"), "turn created_at")
         who = "User" if turn["role"] == "user" else "Assistant"
-        lines += [f"## Turn · {when.strftime('%Y-%m-%d %H:%M:%S')}", "",
+        # Headings are local time, like the extension/Takeout;
+        # frontmatter above stays UTC.
+        lines += [f"## Turn · {local_time(when):%Y-%m-%d %H:%M:%S}", "",
                   f"**{who}**", "", clean_text(turn["content"]).strip() or
                   "[Muse message has no exported text]", ""]
     lines += [GENERATED_MARKER, NOTES_MARKER, NOTES_HEADING, ""]
-    filename = f"{created.strftime('%Y-%m-%d')} {slug(title)} ({digest}).md"
+    filename = (f"{local_time(created):%Y-%m-%d} {slug(title)} "
+                f"({digest}).md")
     return filename, "\n".join(lines), digest
 
 
@@ -293,7 +309,7 @@ def atomic_write(path, data):
         raise
 
 
-def write_generated(path, text, force):
+def write_generated(path, text, force, digest=None):
     try:
         if path.exists() and not force:
             existing = path.read_bytes().decode("utf-8", "replace")
@@ -301,10 +317,41 @@ def write_generated(path, text, force):
                 raise ExportError(
                     f"refusing to overwrite a file this script did not "
                     f"generate: {path} (use --force)")
-        notes = preserved_notes(path) if path.exists() else ""
-        if notes:
-            text = text.rstrip("\n") + "\n" + notes + "\n"
+        # Older generated copies of the same transcript (title or
+        # filename date may change between runs, e.g. a copy
+        # written under UTC rerun in a local timezone). Their notes
+        # merge with the current file's — distinct blocks all
+        # survive, identical ones once — and they are removed only
+        # after the new file is safely written, so a refused or
+        # failed write loses nothing.
+        note_blocks = []
+
+        def add_notes(candidate):
+            notes = preserved_notes(candidate)
+            if notes and notes not in note_blocks:
+                note_blocks.append(notes)
+
+        older = []
+        if digest and path.parent.is_dir():
+            for old in sorted(path.parent.glob(f"*({digest}).md")):
+                if old == path:
+                    continue
+                try:
+                    if path.exists() and old.samefile(path):
+                        continue  # case-folded twin of the target itself
+                except OSError:
+                    pass
+                if GENERATED_MARKER in old.read_bytes().decode(
+                        "utf-8", "replace"):
+                    older.append(old)
+                    add_notes(old)
+        if path.exists():
+            add_notes(path)
+        if note_blocks:
+            text = text.rstrip("\n") + "\n" + "\n\n".join(note_blocks) + "\n"
         atomic_write(path, text.encode("utf-8"))
+        for old in older:
+            old.unlink()
     except OSError as exc:
         raise ExportError(f"cannot write {path}: {exc}") from exc
 
@@ -457,20 +504,9 @@ def convert(source, output, force=False, dry_run=False):
         if dry_run:
             written.append(target)
             continue
-        # Remove older generated copies of this transcript (title may change).
-        if out_dir.is_dir():
-            try:
-                for old in out_dir.glob(f"*({digest}).md"):
-                    if old != target and GENERATED_MARKER in \
-                            old.read_bytes().decode("utf-8", "replace"):
-                        notes = preserved_notes(old)
-                        if notes and not preserved_notes(target):
-                            text = text.rstrip("\n") + "\n" + notes + "\n"
-                        old.unlink()
-            except OSError as exc:
-                raise ExportError(
-                    f"cannot update {out_dir}: {exc}") from exc
-        write_generated(target, text, force)
+        # write_generated merges notes from, and only then removes,
+        # older generated copies of this transcript.
+        write_generated(target, text, force, digest)
         written.append(target)
     copied, skipped = copy_workspace(entries, manifest, out_dir,
                                      force, dry_run)

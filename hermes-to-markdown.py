@@ -26,10 +26,13 @@ Output: one Markdown file per session plus an _account.md snapshot
 (SOUL.md, memory files, skill list) and copies of SKILL.md files.
 Secrets are never copied: .env, auth.json, config.yaml, logs, cron
 state, and gateway routing are excluded by design, and common
-credential patterns inside transcripts are redacted. Files end with
-a "## Your notes" section; re-running preserves notes and replaces
-older generated copies. Existing files this script did not generate
-are never overwritten unless --force is given. Symlinks are never
+credential patterns inside transcripts are redacted. Filename dates
+and turn headings use local time; frontmatter timestamps stay UTC.
+Files end with a "## Your notes" section; re-running preserves notes
+(distinct notes in older and newer copies merge) and replaces older
+generated copies only after the new file is written. Existing files
+this script did not generate are never overwritten unless --force
+is given. Symlinks are never
 followed and archive paths that escape the input are refused. Odd
 field types, SQLite BLOB values in text columns, and lone surrogates
 (legal in JSON) are cleaned rather than crashing the conversion, and
@@ -56,7 +59,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.0.5"
+__version__ = "1.0.6"
 MAX_DB_BYTES = 2 << 30
 MAX_FILE_BYTES = 64 << 20
 MAX_JSONL_BYTES = 1 << 30
@@ -151,6 +154,16 @@ def parse_time(value):
             moment = moment.replace(tzinfo=timezone.utc)
         return moment.astimezone(timezone.utc)
     return None
+
+
+def local_time(moment):
+    """Local rendering of a UTC moment; absurd years (1/9999) can
+    overflow astimezone(), so fall back to the moment itself
+    rather than crashing the conversion."""
+    try:
+        return moment.astimezone()
+    except (OverflowError, OSError, ValueError):
+        return moment
 
 
 def content_text(content):
@@ -277,7 +290,9 @@ def render_session(session, messages):
         when = parse_time(message.get("timestamp"))
         heading = f"## {who}"
         if when:
-            heading += f" · {when.strftime('%Y-%m-%d %H:%M:%S')}"
+            # Headings are local time, like the extension/Takeout;
+            # frontmatter above stays UTC.
+            heading += f" · {local_time(when):%Y-%m-%d %H:%M:%S}"
         if message.get("tool_name"):
             heading += f" ({clean_text(str(message['tool_name']))})"
         if message.get("compacted"):
@@ -292,7 +307,7 @@ def render_session(session, messages):
         if not text and not calls:
             lines += ["[message has no exported text]", ""]
     lines += [GENERATED_MARKER, NOTES_MARKER, NOTES_HEADING, ""]
-    date = created.strftime("%Y-%m-%d") if created else "undated"
+    date = local_time(created).strftime("%Y-%m-%d") if created else "undated"
     filename = f"{date} {slug(title)} ({digest}).md"
     return filename, "\n".join(lines), digest
 
@@ -340,19 +355,40 @@ def _write_generated(path, text, force, digest=None):
             raise ExportError(
                 f"refusing to overwrite a file this script did not "
                 f"generate: {path} (use --force)")
-    notes = preserved_notes(path) if path.exists() else ""
-    # Remove older generated copies of the same session (title may
-    # change between runs), carrying their notes forward.
+    # Older generated copies of the same session (title or filename
+    # date may change between runs, e.g. a copy written under UTC
+    # rerun in a local timezone). Their notes merge with the current
+    # file's — distinct blocks all survive, identical ones once —
+    # and they are removed only after the new file is safely
+    # written, so a refused or failed write loses nothing.
+    note_blocks = []
+
+    def add_notes(candidate):
+        notes = preserved_notes(candidate)
+        if notes and notes not in note_blocks:
+            note_blocks.append(notes)
+
+    older = []
     if digest and path.parent.is_dir():
-        for old in path.parent.glob(f"*({digest}).md"):
-            if old != path and GENERATED_MARKER in old.read_bytes().decode(
+        for old in sorted(path.parent.glob(f"*({digest}).md")):
+            if old == path:
+                continue
+            try:
+                if path.exists() and old.samefile(path):
+                    continue  # case-folded twin of the target itself
+            except OSError:
+                pass
+            if GENERATED_MARKER in old.read_bytes().decode(
                     "utf-8", "replace"):
-                if not notes:
-                    notes = preserved_notes(old)
-                old.unlink()
-    if notes:
-        text = text.rstrip("\n") + "\n" + notes + "\n"
+                older.append(old)
+                add_notes(old)
+    if path.exists():
+        add_notes(path)
+    if note_blocks:
+        text = text.rstrip("\n") + "\n" + "\n\n".join(note_blocks) + "\n"
     atomic_write(path, text.encode("utf-8"))
+    for old in older:
+        old.unlink()
 
 
 def table_columns(conn, table):
