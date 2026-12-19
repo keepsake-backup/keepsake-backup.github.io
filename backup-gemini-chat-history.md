@@ -56,7 +56,7 @@ This is what [Keepsake](https://keepsake-backup.github.io/index.html) does, and 
 
 - For the full backup, get the $29 founding one-time lifetime license (regular $39), paste the key in the popup's *Plan* row (or the setup page's *Plan* step), choose *Full sync once, then since last sync*, and set auto-sync to hourly. The first run can take a while if you have thousands of chats; after that, runs only fetch what changed.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.66/keepsake-v0.5.66.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.67/keepsake-v0.5.67.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
