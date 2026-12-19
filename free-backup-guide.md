@@ -55,7 +55,7 @@ Hermes Agent (Nous Research) is self-hosted, so there is no export dance: every 
 
 Convenience, only. Paid Keepsake ($29 founding price once, regular $39; checkout takes card or crypto) syncs automatically while Chrome is open, backfills full history without the Takeout dance, and downloads attachments into your folder. If clicking Sync weekly and running an export now and then sounds fine, stay free — genuinely.
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.64/keepsake-v0.5.64.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.65/keepsake-v0.5.65.zip) [Download converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Keepsake reads through Gemini's internal web API, which Google can change; pacing is deliberately gentle and it stops on warning signals. Files already saved are plain Markdown either way. See the [FAQ](https://keepsake-backup.github.io/faq.html).
 
