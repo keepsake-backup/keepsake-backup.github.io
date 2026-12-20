@@ -20,7 +20,7 @@ Gemini, Grok, ChatGPT, and Claude in one extension, each provider into its own s
 
 You may not need to pay anyone. Official exports cover your old history, our [free converter script](https://keepsake-backup.github.io/takeout-to-markdown.py) turns a Gemini Takeout into Markdown, and free Keepsake syncs the last 7 days when you click Sync. Step by step for all four providers: [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html).
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.84/keepsake-v0.5.84.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.85/keepsake-v0.5.85.zip) [See how Keepsake works](https://keepsake-backup.github.io/index.html) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Related: [Google Takeout Gemini export, explained](https://keepsake-backup.github.io/google-takeout-gemini-export.html) · [Back up your AI chats for free](https://keepsake-backup.github.io/free-backup-guide.html) · [Backup guide](https://keepsake-backup.github.io/backup-gemini-chat-history.html)
 
