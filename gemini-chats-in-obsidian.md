@@ -51,7 +51,7 @@ On the paid plan, attachments and generated media are downloaded into `_attachme
 
 Tools that archive ChatGPT, Claude, and Gemini together, with their own search and desktop apps, are a reasonable choice if you want that system. Keepsake covers Gemini, Grok, ChatGPT, and Claude, each archiving into their own subfolder of the same vault folder, from their account cards on the setup page — but deliberately stops there: no Keepsake search app or database, just files in your vault, set-and-forget. If your vault is the system, that narrowness is the feature. The broader comparison is in [How to back up your Gemini chat history](https://keepsake-backup.github.io/backup-gemini-chat-history.html) and [Export Gemini chats to Markdown](https://keepsake-backup.github.io/export-gemini-chats-to-markdown.html).
 
-[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.94/keepsake-v0.5.94.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
+[Download Keepsake for Chrome — free](https://github.com/keepsake-backup/keepsake-backup.github.io/releases/download/v0.5.95/keepsake-v0.5.95.zip) [Get a founding lifetime license — $29 by card or crypto, then $39](https://www.getly.store/product/keepsake-lifetime-license)
 
 Direct download, no browser store: unzip, turn on Developer mode in Chrome, Edge, Brave, or Arc, and Load unpacked. Free version first; the paid license key unlocks the same install.
 
